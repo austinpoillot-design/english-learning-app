@@ -24,7 +24,7 @@ window.Quiz = (function () {
     score = 0;
     results = [];
     if (!current.length) {
-      el("quiz-area").innerHTML = "<p class='muted'>Pas encore de questions pour ce niveau.</p>";
+      el("view").innerHTML = "<p class='muted'>Pas encore de questions pour ce niveau.</p>";
       return;
     }
     render();
@@ -32,7 +32,7 @@ window.Quiz = (function () {
 
   function render() {
     const q = current[index];
-    const area = el("quiz-area");
+    const area = el("view");
     let body = "";
 
     if (q.type === "mcq" || q.type === "blank" && q.options) {
@@ -149,7 +149,7 @@ window.Quiz = (function () {
     window.Storage.addXp(xp);
     window.Storage.addStat("quiz");
     window.App.refreshHeader();
-    el("quiz-area").innerHTML = `
+    el("view").innerHTML = `
       <div class="card center">
         <h3>Quiz terminé 🎉</h3>
         <p class="big">${score}/${current.length} bonnes réponses</p>

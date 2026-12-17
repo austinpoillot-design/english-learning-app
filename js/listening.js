@@ -17,7 +17,7 @@ window.Listening = (function () {
     pool = window.CONTENT.listening.filter((s) => s.level === level);
     index = 0;
     if (!pool.length) {
-      el("listening-area").innerHTML = "<p class='muted'>Pas encore de contenu pour ce niveau.</p>";
+      el("view").innerHTML = "<p class='muted'>Pas encore de contenu pour ce niveau.</p>";
       return;
     }
     render();
@@ -53,7 +53,7 @@ window.Listening = (function () {
         </div>`;
     }
 
-    el("listening-area").innerHTML = `
+    el("view").innerHTML = `
       <div class="progress-line"><div class="progress-fill" style="width:${(index / pool.length) * 100}%"></div></div>
       <p class="muted small">Phrase ${index + 1}/${pool.length}</p>
       ${body}
@@ -117,7 +117,7 @@ window.Listening = (function () {
       index++;
       if (index < pool.length) render();
       else
-        el("listening-area").innerHTML = `
+        el("view").innerHTML = `
           <div class="card center">
             <h3>Séance terminée 🎧</h3>
             <p class="muted">Tu as travaillé ${pool.length} phrases. Reviens demain pour entretenir ta série !</p>

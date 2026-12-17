@@ -17,7 +17,11 @@ window.Storage = (function () {
     if (cache) return cache;
     try {
       const raw = localStorage.getItem(KEY);
-      cache = raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState);
+      const parsed = raw ? JSON.parse(raw) : {};
+      cache = Object.assign({}, defaultState, parsed);
+      cache.stats = Object.assign({}, defaultState.stats, parsed.stats || {});
+      cache.srs = parsed.srs || {};
+      cache.customWords = parsed.customWords || [];
     } catch (e) {
       cache = Object.assign({}, defaultState);
     }

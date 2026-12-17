@@ -16,7 +16,7 @@ window.Grammar = (function () {
   function start(level) {
     const lessons = lessonsFor(level);
     if (!lessons.length) {
-      el("grammar-area").innerHTML = "<p class='muted'>Pas encore de leçon pour ce niveau.</p>";
+      el("view").innerHTML = "<p class='muted'>Pas encore de leçon pour ce niveau.</p>";
       return;
     }
     lessonIndex = 0;
@@ -24,7 +24,7 @@ window.Grammar = (function () {
   }
 
   function renderList(lessons) {
-    el("grammar-area").innerHTML = `
+    el("view").innerHTML = `
       <div class="lesson-list">
         ${lessons
           .map(
@@ -46,7 +46,7 @@ window.Grammar = (function () {
 
   function renderLesson(lessons) {
     const lesson = lessons[lessonIndex];
-    el("grammar-area").innerHTML = `
+    el("view").innerHTML = `
       <button class="btn link" id="gr-back">← Toutes les leçons</button>
       <div class="card">
         <h3>${esc(lesson.title)}</h3>

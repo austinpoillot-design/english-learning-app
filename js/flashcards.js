@@ -28,7 +28,7 @@ window.Flashcards = (function () {
     deck = buildDeck(level);
     index = 0;
     if (!deck.length) {
-      el("flashcard-area").innerHTML = `
+      el("view").innerHTML = `
         <div class="card center">
           <h3>Aucune carte à réviser 🎉</h3>
           <p class="muted">Toutes les cartes de ce niveau sont à jour. Reviens demain, ou révise un autre niveau.</p>
@@ -42,7 +42,7 @@ window.Flashcards = (function () {
   function render() {
     const word = deck[index];
     const card = window.Storage.getSrsCard(word.en);
-    el("flashcard-area").innerHTML = `
+    el("view").innerHTML = `
       <div class="progress-line"><div class="progress-fill" style="width:${(index / deck.length) * 100}%"></div></div>
       <p class="muted small">Carte ${index + 1}/${deck.length} · Boîte SRS ${card.box}/5</p>
       <div class="flashcard ${revealed ? "revealed" : ""}" id="flashcard">
@@ -88,7 +88,7 @@ window.Flashcards = (function () {
     } else {
       window.Storage.addXp(10);
       window.App.refreshHeader();
-      el("flashcard-area").innerHTML = `
+      el("view").innerHTML = `
         <div class="card center">
           <h3>Séance terminée 💪</h3>
           <p class="muted">${deck.length} cartes révisées. Les cartes oubliées reviendront demain.</p>
