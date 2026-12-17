@@ -778,7 +778,7 @@ button.card:hover {
 .stat:nth-child(4n + 3) { background: var(--pink-soft); border-color: var(--pink); }
 .stat:nth-child(4n + 4) { background: var(--butter-soft); border-color: var(--butter); }
 
-/* ---------- Responsive ---------- */
+/* ---------- Responsive : mobile = tab bar iOS en bas ---------- */
 
 @media (max-width: 860px) {
   .layout {
@@ -788,22 +788,74 @@ button.card:hover {
   .sidebar {
     width: 100%;
     height: auto;
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 20;
     border-right: none;
     border-bottom: 1.5px solid var(--line);
-    padding: 14px 16px;
+    padding: 12px 16px;
     gap: 10px;
   }
 
+  .brand {
+    padding: 0;
+  }
+
   .nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
     flex-direction: row;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1.5px solid var(--line);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     overflow-x: auto;
-    padding-bottom: 4px;
+    scrollbar-width: none;
+    box-shadow: 0 -6px 24px rgba(28, 26, 23, 0.08);
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-btn {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
     white-space: nowrap;
     width: auto;
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-ico {
+    font-size: 1.35rem;
+    width: auto;
+    filter: grayscale(1) opacity(0.55);
+    transition: filter 0.15s ease;
+  }
+
+  .nav-btn:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .nav-btn.active {
+    background: var(--lavender-soft);
+    color: var(--accent-deep);
+  }
+
+  .nav-btn.active .nav-ico {
+    filter: none;
   }
 
   .sidebar-foot {
@@ -815,19 +867,34 @@ button.card:hover {
   .xp-block {
     flex: 1;
     margin-right: 10px;
+    padding: 8px 12px;
+  }
+
+  .xp-line {
+    margin-bottom: 5px;
   }
 
   .level-picker {
     flex-wrap: nowrap;
   }
 
+  .level-pill {
+    min-width: 32px;
+    padding: 6px 0;
+    font-size: 0.72rem;
+  }
+
   .view {
-    padding: 22px 18px 50px;
+    padding: 20px 18px 130px;
   }
 
   .hero {
     flex-direction: column;
     text-align: center;
+  }
+
+  .view h2 {
+    font-size: 1.6rem;
   }
 
   .match-grid {
@@ -836,5 +903,16 @@ button.card:hover {
 
   .fc-en {
     font-size: 1.8rem;
+  }
+}
+
+/* Très petits écrans : réduire encore la tab bar */
+@media (max-width: 420px) {
+  .nav-btn {
+    padding: 6px 9px;
+  }
+
+  .nav-ico {
+    font-size: 1.2rem;
   }
 }

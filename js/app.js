@@ -172,6 +172,12 @@
     document.querySelectorAll(".nav-btn").forEach((b) =>
       b.classList.toggle("active", b.dataset.view === view)
     );
+    if (window.innerWidth <= 860) {
+      const active = nav.querySelector(".nav-btn.active");
+      if (active && active.scrollIntoView) {
+        active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
     renderLevelPicker();
     (views[view] || renderHome)();
     window.scrollTo(0, 0);
