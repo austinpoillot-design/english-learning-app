@@ -3,44 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Learn English — app d'apprentissage de l'anglais : flashcards, quiz, grammaire, écoute et prononciation." />
+  <meta name="description" content="Learn English — app d'apprentissage de l'anglais : flashcards, quiz, grammaire, écoute, prononciation, dictée, lecture et dictionnaire." />
   <title>Learn English · App d'apprentissage de l'anglais</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇬🇧</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-flag">🇬🇧</span>
-      <span class="brand-name">Learn English</span>
-    </div>
-    <div class="header-stats">
-      <span class="stat-chip" title="Points d'expérience">⚡ <span id="xp-value">0</span> XP</span>
-      <span class="stat-chip" title="Série de jours consécutifs">🔥 <span id="streak-value">0</span></span>
-    </div>
-  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">🇬🇧</span>
+        <span class="brand-text">Learn<br />English</span>
+      </div>
 
-  <section class="level-bar">
-    <div id="level-picker" class="level-picker"></div>
-  </section>
+      <nav id="nav" class="nav" data-view="home">
+        <button class="nav-btn active" data-view="home"><span class="nav-ico">🏠</span> Accueil</button>
+        <button class="nav-btn" data-view="dictionary"><span class="nav-ico">🔎</span> Dictionnaire</button>
+        <button class="nav-btn" data-view="vocab"><span class="nav-ico">🃏</span> Flashcards</button>
+        <button class="nav-btn" data-view="quiz"><span class="nav-ico">📝</span> Quiz</button>
+        <button class="nav-btn" data-view="grammar"><span class="nav-ico">📚</span> Grammaire</button>
+        <button class="nav-btn" data-view="listening"><span class="nav-ico">🎧</span> Écoute</button>
+        <button class="nav-btn" data-view="dictation"><span class="nav-ico">✍️</span> Dictée</button>
+        <button class="nav-btn" data-view="speaking"><span class="nav-ico">🎤</span> Prononciation</button>
+        <button class="nav-btn" data-view="reading"><span class="nav-ico">📖</span> Lecture</button>
+        <button class="nav-btn" data-view="progress"><span class="nav-ico">📈</span> Progrès</button>
+      </nav>
 
-  <nav id="nav" class="nav" data-view="home">
-    <button class="nav-btn active" data-view="home">🏠 Accueil</button>
-    <button class="nav-btn" data-view="dictionary">🔎 Dictionnaire</button>
-    <button class="nav-btn" data-view="vocab">🃏 Flashcards</button>
-    <button class="nav-btn" data-view="quiz">📝 Quiz</button>
-    <button class="nav-btn" data-view="grammar">📚 Grammaire</button>
-    <button class="nav-btn" data-view="listening">🎧 Écoute</button>
-    <button class="nav-btn" data-view="dictation">✍️ Dictée</button>
-    <button class="nav-btn" data-view="speaking">🎤 Prononciation</button>
-    <button class="nav-btn" data-view="reading">📖 Lecture</button>
-    <button class="nav-btn" data-view="progress">📈 Progrès</button>
-  </nav>
+      <div class="sidebar-foot">
+        <div class="xp-block">
+          <div class="xp-line"><span>⚡ <strong id="xp-value">0</strong> XP</span><span>🔥 <strong id="streak-value">0</strong> j</span></div>
+          <div class="progress-line"><div class="progress-fill" id="xp-bar" style="width:0%"></div></div>
+        </div>
+        <div id="level-picker" class="level-picker"></div>
+      </div>
+    </aside>
 
-  <main id="view" class="view"></main>
-
-  <footer class="footer">
-    <p class="muted small">Learn English — A1 à C1 · Ta progression est sauvegardée localement dans ton navigateur.</p>
-  </footer>
+    <main id="view" class="view"></main>
+  </div>
 
   <script src="js/data/content.js"></script>
   <script src="js/storage.js"></script>

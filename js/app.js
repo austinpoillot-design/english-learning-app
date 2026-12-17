@@ -28,6 +28,8 @@
     const s = window.Storage.load();
     el("xp-value").textContent = s.xp;
     el("streak-value").textContent = s.streak;
+    const bar = el("xp-bar");
+    if (bar) bar.style.width = (s.xp % 100) + "%";
   }
 
   function renderLevelPicker() {
@@ -35,9 +37,7 @@
     el("level-picker").innerHTML = window.CONTENT.levels
       .map(
         (l) => `
-      <button class="level-pill ${l.id === s.level ? "active" : ""}" data-level="${l.id}" style="--level-color:${l.color}">
-        <span class="lv-id">${l.id}</span><span class="lv-name">${l.name}</span>
-      </button>`
+      <button class="level-pill ${l.id === s.level ? "active" : ""}" data-level="${l.id}" style="--level-color:${l.color}" title="${l.id} — ${l.name}">${l.id}</button>`
       )
       .join("");
     document.querySelectorAll(".level-pill").forEach((btn) =>
@@ -53,55 +53,65 @@
     const s = window.Storage.load();
     const level = window.CONTENT.levels.find((l) => l.id === s.level);
     const cards = window.CONTENT.vocabulary.filter((w) => w.level === s.level).length;
-    const due = window.Flashcards && countDue(s.level);
+    const due = countDue(s.level);
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    const wordsKnown = window.CONTENT.vocabulary.filter((w) => window.Storage.getSrsCard(w.en).box >= 3).length + s.customWords.length;
+    const percent = Math.min(100, Math.round((wordsKnown / window.CONTENT.vocabulary.length) * 100));
+
     el("view").innerHTML = `
-      <h2>Bonjour ! 👋</h2>
-      <p class="muted">Niveau actuel : <strong style="color:${level.color}">${level.id} — ${level.name}</strong></p>
+      <div class="hero">
+        <div>
+          <h2>${greeting} 👋</h2>
+          <p class="sub">Niveau <strong>${level.id}</strong> — ${level.name} · ${due} carte(s) à réviser aujourd'hui</p>
+        </div>
+        <div class="hero-badge">
+          <div>
+            <div class="score">${percent}<span style="font-size:1rem">%</span></div>
+            <div class="score-label">mots acquis</div>
+          </div>
+        </div>
+      </div>
       <div class="home-grid">
-        <a class="card home-card" href="#" data-go="dictionary">
+        <a class="card home-card acc-lav" href="#" data-go="dictionary">
           <span class="home-emoji">🔎</span>
           <span class="home-title">Dictionnaire</span>
-          <span class="muted small">Définitions réelles, IPA, audio natif</span>
+          <span class="tag">audio natif · IPA</span>
         </a>
-        <a class="card home-card" href="#" data-go="vocab">
+        <a class="card home-card acc-mint" href="#" data-go="vocab">
           <span class="home-emoji">🃏</span>
           <span class="home-title">Flashcards</span>
-          <span class="muted small">${cards} mots · ${due} à réviser aujourd'hui</span>
+          <span class="tag">${cards} mots · révision espacée</span>
         </a>
-        <a class="card home-card" href="#" data-go="quiz">
+        <a class="card home-card acc-sky" href="#" data-go="quiz">
           <span class="home-emoji">📝</span>
           <span class="home-title">Quiz</span>
-          <span class="muted small">QCM, phrases à trous, appariement</span>
+          <span class="tag">QCM · trous · paires</span>
         </a>
-        <a class="card home-card" href="#" data-go="grammar">
+        <a class="card home-card acc-peach" href="#" data-go="grammar">
           <span class="home-emoji">📚</span>
           <span class="home-title">Grammaire</span>
-          <span class="muted small">Leçons + exercices corrigés</span>
+          <span class="tag">leçons + exercices</span>
         </a>
-        <a class="card home-card" href="#" data-go="listening">
+        <a class="card home-card acc-pink" href="#" data-go="listening">
           <span class="home-emoji">🎧</span>
           <span class="home-title">Écoute</span>
-          <span class="muted small">Compréhension orale</span>
+          <span class="tag">compréhension orale</span>
         </a>
-        <a class="card home-card" href="#" data-go="dictation">
+        <a class="card home-card acc-butter" href="#" data-go="dictation">
           <span class="home-emoji">✍️</span>
           <span class="home-title">Dictée</span>
-          <span class="muted small">Écris ce que tu entends</span>
+          <span class="tag">écris ce que tu entends</span>
         </a>
-        <a class="card home-card" href="#" data-go="speaking">
+        <a class="card home-card acc-mint" href="#" data-go="speaking">
           <span class="home-emoji">🎤</span>
           <span class="home-title">Prononciation</span>
-          <span class="muted small">Parle et suis ta précision</span>
+          <span class="tag">score de précision</span>
         </a>
-        <a class="card home-card" href="#" data-go="reading">
+        <a class="card home-card acc-sky" href="#" data-go="reading">
           <span class="home-emoji">📖</span>
           <span class="home-title">Lecture</span>
-          <span class="muted small">Textes gradués + compréhension</span>
-        </a>
-        <a class="card home-card" href="#" data-go="progress">
-          <span class="home-emoji">📈</span>
-          <span class="home-title">Progrès</span>
-          <span class="muted small">${s.xp} XP · série de ${s.streak} jour(s)</span>
+          <span class="tag">textes gradués</span>
         </a>
       </div>`;
     document.querySelectorAll("[data-go]").forEach((a) =>
