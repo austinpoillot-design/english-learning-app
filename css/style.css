@@ -503,7 +503,133 @@ button.card:hover {
   text-align: center;
 }
 
-/* ---------- Pied de page ---------- */
+/* ---------- Dictionnaire ---------- */
+
+.dict-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.dict-form .text-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.dict-head .dict-word {
+  font-size: 1.8rem;
+}
+
+.dict-head .ipa {
+  color: var(--accent);
+  font-size: 1.05rem;
+  margin-top: 4px;
+}
+
+.dict-head .translation {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.col-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.small-btn {
+  font-size: 0.85rem;
+  padding: 8px 14px;
+}
+
+.meaning .pos {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.definition {
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.definition p {
+  line-height: 1.5;
+}
+
+.definition .example {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.btn.chip {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  margin: 3px 2px 3px 0;
+}
+
+/* ---------- Dictée ---------- */
+
+.dt-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.dt-form .wide {
+  flex: 1;
+  min-width: 240px;
+}
+
+.dictation-target {
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+.w-ok {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.w-bad {
+  color: var(--bad);
+  font-weight: 600;
+  text-decoration: underline wavy;
+}
+
+/* ---------- Lecture ---------- */
+
+.reading-text {
+  line-height: 2;
+  font-size: 1.02rem;
+}
+
+.word {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 1px;
+  transition: background 0.12s ease;
+}
+
+.word:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* ---------- Footer ---------- */
 
 .footer {
   text-align: center;

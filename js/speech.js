@@ -1,9 +1,11 @@
 window.Speech = (function () {
+  const audioCache = {};
+
   function supportedSpeak() {
     return "speechSynthesis" in window;
   }
 
-  function speak(text, onEnd) {
+  function speak(text, onEnd, rate) {
     if (!supportedSpeak()) {
       if (onEnd) onEnd();
       return;
@@ -11,12 +13,50 @@ window.Speech = (function () {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-GB";
-    utterance.rate = 0.9;
+    utterance.rate = rate || 0.9;
     const voices = window.speechSynthesis.getVoices();
     const enVoice = voices.find((v) => v.lang && v.lang.startsWith("en"));
     if (enVoice) utterance.voice = enVoice;
     if (onEnd) utterance.onend = onEnd;
     window.speechSynthesis.speak(utterance);
+  }
+
+  async function lookupAudio(word) {
+    const key = word.toLowerCase().trim();
+    if (key in audioCache) return audioCache[key];
+    try {
+      const res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(key));
+      if (!res.ok) {
+        audioCache[key] = null;
+        return null;
+      }
+      const data = await res.json();
+      let url = null;
+      for (const entry of data) {
+        for (const ph of entry.phonetics || []) {
+          if (ph.audio) {
+            url = ph.audio;
+            break;
+          }
+        }
+        if (url) break;
+      }
+      audioCache[key] = url;
+      return url;
+    } catch (e) {
+      audioCache[key] = null;
+      return null;
+    }
+  }
+
+  async function speakSmart(word) {
+    const url = await lookupAudio(word);
+    if (url) {
+      const audio = new Audio(url);
+      audio.play().catch(() => speak(word));
+    } else {
+      speak(word);
+    }
   }
 
   function supportedRecognize() {
@@ -67,5 +107,5 @@ window.Speech = (function () {
     return 1 - dp[m][n] / Math.max(m, n);
   }
 
-  return { supportedSpeak, speak, supportedRecognize, recognize, similarity };
+  return { supportedSpeak, speak, speakSmart, lookupAudio, supportedRecognize, recognize, similarity };
 })();

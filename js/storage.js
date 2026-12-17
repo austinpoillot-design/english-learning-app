@@ -6,8 +6,9 @@ window.Storage = (function () {
     xp: 0,
     streak: 0,
     lastActiveDay: null,
-    stats: { quiz: 0, flashcards: 0, grammar: 0, listening: 0 },
-    srs: {}
+    stats: { quiz: 0, flashcards: 0, grammar: 0, listening: 0, reading: 0, dictation: 0 },
+    srs: {},
+    customWords: []
   };
 
   let cache = null;
@@ -80,10 +81,25 @@ window.Storage = (function () {
     return card;
   }
 
+  function addCustomWord(word) {
+    const s = load();
+    if (!word.en) return false;
+    const exists = s.customWords.some((w) => w.en.toLowerCase() === word.en.toLowerCase());
+    if (!exists) {
+      s.customWords.push({ en: word.en, fr: word.fr || "", level: s.level });
+      save();
+    }
+    return !exists;
+  }
+
+  function getCustomWords() {
+    return load().customWords;
+  }
+
   function resetProgress() {
     cache = Object.assign({}, defaultState);
     save();
   }
 
-  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, resetProgress, today };
+  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, resetProgress, today };
 })();

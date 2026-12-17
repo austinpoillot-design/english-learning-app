@@ -1,0 +1,117 @@
+window.Reading = (function () {
+  function el(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function textsFor(level) {
+    const texts = window.CONTENT.reading.filter((t) => t.level === level);
+    return texts.length ? texts : window.CONTENT.reading.filter((t) => t.level === "A2");
+  }
+
+  function start(level) {
+    const texts = textsFor(level);
+    el("view").innerHTML = `
+      <h2>📖 Lecture</h2>
+      <p class="muted">Lis le texte, puis réponds aux questions de compréhension. Clique sur un mot pour le chercher dans le dictionnaire.</p>
+      <div class="lesson-list">
+        ${texts
+          .map(
+            (t, i) => `
+          <button class="card lesson-card" data-i="${i}">
+            <span class="lesson-title">📄 ${esc(t.title)}</span>
+            <span class="muted small">${t.questions.length} questions · niveau ${t.level}</span>
+          </button>`
+          )
+          .join("")}
+      </div>`;
+    document.querySelectorAll(".lesson-card").forEach((btn) =>
+      btn.addEventListener("click", () => renderText(texts[Number(btn.dataset.i)], texts))
+    );
+  }
+
+  function renderText(text, texts) {
+    el("view").innerHTML = `
+      <button class="btn link" id="rd-back">← Autres textes</button>
+      <div class="card">
+        <h3>${esc(text.title)}</h3>
+        <p class="reading-text">${text.text
+          .split(" ")
+          .map((w) => `<span class="word" data-word="${esc(w.replace(/[^A-Za-z'’-]/g, ""))}">${esc(w)}</span>`)
+          .join(" ")}</p>
+        <div class="row-center">
+          <button class="btn" id="rd-listen">🔊 Écouter le texte</button>
+          <button class="btn" id="rd-slow">🐢 Lentement</button>
+        </div>
+      </div>
+      <h4>Questions de compréhension</h4>
+      <div id="rd-questions"></div>
+      <div id="rd-result"></div>`;
+
+    el("rd-back").addEventListener("click", () => start(window.Storage.load().level));
+    el("rd-listen").addEventListener("click", () => window.Speech.speak(text.text));
+    el("rd-slow").addEventListener("click", () => window.Speech.speak(text.text, null, 0.65));
+
+    document.querySelectorAll(".word").forEach((span) => {
+      span.addEventListener("click", () => {
+        const w = span.dataset.word;
+        if (w && w.length > 1) window.Dictionary.search(w);
+      });
+    });
+
+    const qArea = el("rd-questions");
+    let answered = 0;
+    let correct = 0;
+
+    text.questions.forEach((q, qi) => {
+      const card = document.createElement("div");
+      card.className = "card exercise";
+      card.innerHTML = `
+        <p><strong>${qi + 1}.</strong> ${esc(q.question)}</p>
+        <div class="options">
+          ${q.options.map((o) => `<button class="btn option" data-answer="${esc(o)}">${esc(o)}</button>`).join("")}
+        </div>
+        <p class="rd-hint muted small"></p>`;
+      qArea.appendChild(card);
+
+      card.querySelectorAll(".option").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          if (card.dataset.done === "true") return;
+          const ok = btn.dataset.answer === q.answer;
+          card.dataset.done = "true";
+          card.dataset.ok = ok ? "1" : "0";
+          btn.classList.add(ok ? "correct" : "wrong");
+          if (!ok) {
+            card.querySelectorAll(".option").forEach((b) => {
+              if (b.dataset.answer === q.answer) b.classList.add("correct");
+            });
+            card.querySelector(".rd-hint").textContent = `Bonne réponse : ${q.answer}`;
+          }
+          answered++;
+          if (ok) correct++;
+          if (answered === text.questions.length) finish(text, correct);
+        })
+      );
+    });
+  }
+
+  function finish(text, correct) {
+    const xp = correct * 15;
+    window.Storage.addXp(xp);
+    window.Storage.addStat("grammar");
+    window.App.refreshHeader();
+    el("rd-result").innerHTML = `
+      <div class="card center">
+        <p class="big">${correct}/${text.questions.length} bonnes réponses</p>
+        <p class="muted">+${xp} XP</p>
+        <button class="btn primary" id="rd-again">Autre texte</button>
+      </div>`;
+    el("rd-again").addEventListener("click", () => start(window.Storage.load().level));
+    el("rd-result").scrollIntoView({ behavior: "smooth" });
+  }
+
+  return { start };
+})();

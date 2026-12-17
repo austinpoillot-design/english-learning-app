@@ -14,6 +14,9 @@
     grammar: () => window.Grammar.start(currentLevel()),
     listening: () => window.Listening.start(currentLevel(), "listen"),
     speaking: () => window.Listening.start(currentLevel(), "speak"),
+    dictation: () => window.Dictation.start(currentLevel()),
+    reading: () => window.Reading.start(currentLevel()),
+    dictionary: () => window.Dictionary.start(),
     progress: renderProgress
   };
 
@@ -55,6 +58,11 @@
       <h2>Bonjour ! 👋</h2>
       <p class="muted">Niveau actuel : <strong style="color:${level.color}">${level.id} — ${level.name}</strong></p>
       <div class="home-grid">
+        <a class="card home-card" href="#" data-go="dictionary">
+          <span class="home-emoji">🔎</span>
+          <span class="home-title">Dictionnaire</span>
+          <span class="muted small">Définitions réelles, IPA, audio natif</span>
+        </a>
         <a class="card home-card" href="#" data-go="vocab">
           <span class="home-emoji">🃏</span>
           <span class="home-title">Flashcards</span>
@@ -75,10 +83,20 @@
           <span class="home-title">Écoute</span>
           <span class="muted small">Compréhension orale</span>
         </a>
+        <a class="card home-card" href="#" data-go="dictation">
+          <span class="home-emoji">✍️</span>
+          <span class="home-title">Dictée</span>
+          <span class="muted small">Écris ce que tu entends</span>
+        </a>
         <a class="card home-card" href="#" data-go="speaking">
           <span class="home-emoji">🎤</span>
           <span class="home-title">Prononciation</span>
           <span class="muted small">Parle et suis ta précision</span>
+        </a>
+        <a class="card home-card" href="#" data-go="reading">
+          <span class="home-emoji">📖</span>
+          <span class="home-title">Lecture</span>
+          <span class="muted small">Textes gradués + compréhension</span>
         </a>
         <a class="card home-card" href="#" data-go="progress">
           <span class="home-emoji">📈</span>
@@ -98,6 +116,7 @@
     const today = window.Storage.today();
     return window.CONTENT.vocabulary
       .filter((w) => w.level === level)
+      .concat(window.Storage.getCustomWords())
       .filter((w) => window.Storage.getSrsCard(w.en).due <= today).length;
   }
 
@@ -116,8 +135,10 @@
       <div class="stat-grid">
         <div class="card stat"><p class="big">${st.quiz}</p><p class="muted">questions de quiz</p></div>
         <div class="card stat"><p class="big">${st.flashcards}</p><p class="muted">cartes révisées</p></div>
-        <div class="card stat"><p class="big">${st.grammar}</p><p class="muted">exercices de grammaire</p></div>
+        <div class="card stat"><p class="big">${st.grammar}</p><p class="muted">exercices de grammaire/lecture</p></div>
         <div class="card stat"><p class="big">${st.listening}</p><p class="muted">exercices d'écoute/parole</p></div>
+        <div class="card stat"><p class="big">${st.dictation || 0}</p><p class="muted">dictées</p></div>
+        <div class="card stat"><p class="big">${s.customWords.length}</p><p class="muted">mots ajoutés au dico</p></div>
         <div class="card stat"><p class="big">${total}</p><p class="muted">activités au total</p></div>
       </div>
       <div class="card">

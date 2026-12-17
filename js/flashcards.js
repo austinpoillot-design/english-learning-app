@@ -13,8 +13,10 @@ window.Flashcards = (function () {
 
   function buildDeck(level) {
     const today = window.Storage.today();
-    return window.CONTENT.vocabulary
+    const base = window.CONTENT.vocabulary
       .filter((w) => w.level === level)
+      .concat(window.Storage.getCustomWords());
+    return base
       .filter((w) => {
         const card = window.Storage.getSrsCard(w.en);
         return card.due <= today;
@@ -62,7 +64,7 @@ window.Flashcards = (function () {
         render();
       }
     });
-    el("fc-speak").addEventListener("click", () => window.Speech.speak(word.en));
+    el("fc-speak").addEventListener("click", () => window.Speech.speakSmart(word.en));
     if (revealed) {
       el("fc-yes").addEventListener("click", () => grade(true));
       el("fc-no").addEventListener("click", () => grade(false));
