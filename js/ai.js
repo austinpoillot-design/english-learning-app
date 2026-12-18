@@ -125,11 +125,16 @@ window.AI = (function () {
     const cfg = getProviderConfig();
     const model = await pickModel(key);
     const messages = [{ role: "system", content: buildSystemPrompt() }].concat(history.slice(-12)).concat([{ role: "user", content: userMessage }]);
-    const res = await fetch(cfg.chatEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-      body: JSON.stringify({ model: model, messages, max_tokens: 800, temperature: 0.6 })
-    });
+    let res = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      res = await fetch(cfg.chatEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+        body: JSON.stringify({ model: model, messages, max_tokens: 800, temperature: 0.6 })
+      });
+      if (res.status !== 503 || attempt === 2) break;
+      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+    }
     if (res.status === 401) throw new Error("bad-key");
     if (res.status === 404) {
       localStorage.removeItem("ai-model");
