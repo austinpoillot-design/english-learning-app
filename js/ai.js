@@ -91,9 +91,31 @@ window.AI = (function () {
     return choice && choice.message ? choice.message.content : "…";
   }
 
+  async function testKey() {
+    const key = getKey();
+    if (!key) return { ok: false, status: 0, detail: "Aucune clé enregistrée." };
+    try {
+      const res = await fetch("https://api.mistral.ai/v1/models", {
+        headers: { Authorization: "Bearer " + key }
+      });
+      let body = "";
+      try {
+        const j = await res.json();
+        if (j && Array.isArray(j.data)) body = j.data.length + " modèles accessibles ✓";
+        else if (j && j.message) body = j.message;
+        else body = JSON.stringify(j).slice(0, 220);
+      } catch (e) {
+        body = "réponse illisible";
+      }
+      return { ok: res.ok, status: res.status, detail: body };
+    } catch (e) {
+      return { ok: false, status: 0, detail: "Réseau bloqué ou indisponible (" + e.message + ")" };
+    }
+  }
+
   function message(text, role) {
     return { role: role, content: text };
   }
 
-  return { getKey, setKey, hasKey, chat, message, weakWords, buildSystemPrompt, esc };
+  return { getKey, setKey, hasKey, chat, testKey, message, weakWords, buildSystemPrompt, esc };
 })();

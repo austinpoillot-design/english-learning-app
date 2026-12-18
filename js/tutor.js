@@ -74,9 +74,17 @@ window.Tutor = (function () {
   function renderKeyZone() {
     const zone = el("tutor-key-zone");
     if (window.AI.hasKey()) {
-      zone.innerHTML = `<div class="card acc-mint small" style="padding:10px 16px"><p class="muted small">✅ Clé Mistral connectée <button class="btn link" id="tutor-key-reset">modifier</button></p></div>`;
+      zone.innerHTML = `
+        <div class="card acc-mint small" style="padding:10px 16px">
+          <p class="muted small">✅ Clé Mistral enregistrée
+            <button class="btn link" id="tutor-key-test">🧪 Tester la clé</button> ·
+            <button class="btn link" id="tutor-key-reset">modifier</button>
+          </p>
+          <div id="tutor-key-result"></div>
+        </div>`;
       const reset = el("tutor-key-reset");
       if (reset) reset.addEventListener("click", openKeyForm);
+      el("tutor-key-test").addEventListener("click", runKeyTest);
       return;
     }
     zone.innerHTML = `
@@ -89,6 +97,23 @@ window.Tutor = (function () {
         </div>
       </div>`;
     el("tutor-key-open").addEventListener("click", openKeyForm);
+  }
+
+  async function runKeyTest() {
+    const zone = el("tutor-key-result");
+    zone.innerHTML = `<p class="muted small">⏳ Test en cours…</p>`;
+    const result = await window.AI.testKey();
+    if (result.ok) {
+      zone.innerHTML = `<p class="small" style="color:var(--good)"><strong>✓ Clé fonctionnelle</strong> (${window.AI.esc(result.detail)})</p>`;
+    } else {
+      zone.innerHTML = `
+        <div class="feedback bad" style="padding:8px 12px">
+          <p class="small"><strong>✗ La clé est refusée</strong> (HTTP ${result.status || "?"})</p>
+          <p class="small muted">${window.AI.esc(result.detail)}</p>
+          ${String(result.status) === "401" ? `<p class="small">→ Recrée une nouvelle clé sur console.mistral.ai/api-keys, puis colle-la ici.</p>` : ""}
+          ${String(result.status) === "403" || String(result.status) === "402" ? `<p class="small">→ Ton compte Mistral doit être activé : va sur console.mistral.ai, ouvre le menu de ton profil (Austin Poullot / Default Workspace) et accepte le plan gratuit « Experiment » s'il est proposé, ou complète la vérification demandée.</p>` : ""}
+        </div>`;
+    }
   }
 
   function openKeyForm() {
