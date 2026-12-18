@@ -76,6 +76,9 @@ window.Dictation = (function () {
       return `<span class="w-bad">—${esc(w)}—</span>`;
     });
 
+    if (pct < 80) {
+      window.Storage.recordMistake("dictée", item.sentence);
+    }
     window.Storage.addXp(perfect ? 15 : Math.round(pct / 10));
     window.Storage.addStat("listening");
     window.App.refreshHeader();

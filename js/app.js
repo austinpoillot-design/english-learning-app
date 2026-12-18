@@ -17,6 +17,7 @@
     dictation: () => window.Dictation.start(currentLevel()),
     reading: () => window.Reading.start(currentLevel()),
     dictionary: () => window.Dictionary.start(),
+    tutor: () => window.Tutor.start(),
     progress: renderProgress
   };
 
@@ -170,7 +171,7 @@
   function go(view) {
     const nav = el("nav");
     nav.dataset.view = view;
-    const sheetViews = ["grammar", "listening", "dictation", "speaking", "reading", "progress"];
+    const sheetViews = ["grammar", "listening", "dictation", "speaking", "reading", "progress", "tutor"];
     document.querySelectorAll(".nav-btn").forEach((b) =>
       b.classList.toggle("active", b.dataset.view === view)
     );

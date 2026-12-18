@@ -100,7 +100,7 @@ window.Grammar = (function () {
           btn.classList.add(ok ? "correct" : "wrong");
           if (!ok) hint.textContent = `Réponse : ${ex.answer}. ${ex.hint || ""}`;
           else hint.textContent = ex.hint || "";
-          record(ok, wrapper);
+          record(ok, wrapper, ex);
         })
       );
     } else {
@@ -111,12 +111,15 @@ window.Grammar = (function () {
         input.classList.add(ok ? "correct" : "wrong");
         input.disabled = true;
         hint.textContent = ok ? ex.hint || "" : `Réponse : ${ex.answer}. ${ex.hint || ""}`;
-        record(ok, wrapper);
+        record(ok, wrapper, ex);
       });
     }
   }
 
-  function record(ok, wrapper) {
+  function record(ok, wrapper, ex) {
+    if (!ok && ex) {
+      window.Storage.recordMistake("grammaire", ex.question + " → " + ex.answer);
+    }
     wrapper.dataset.done = "true";
     wrapper.dataset.ok = ok ? "1" : "0";
     const all = document.querySelectorAll(".exercise");

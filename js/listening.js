@@ -95,6 +95,9 @@ window.Listening = (function () {
                   <p>Ta prononciation : <strong>${pct}%</strong> — ${verdict}</p>
                   <p class="muted">Entendu : « ${esc(transcript)} »</p>
                 </div>`;
+              if (pct < 80) {
+                window.Storage.recordMistake("prononciation", item.sentence);
+              }
               window.Storage.addXp(pct >= 60 ? 8 : 3);
               window.Storage.addStat("listening");
               window.App.refreshHeader();

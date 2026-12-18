@@ -9,7 +9,8 @@ window.Storage = (function () {
     lastActiveDay: null,
     stats: { quiz: 0, flashcards: 0, grammar: 0, listening: 0, reading: 0, dictation: 0 },
     srs: {},
-    customWords: []
+    customWords: [],
+    mistakes: []
   };
 
   let cache = null;
@@ -30,6 +31,7 @@ window.Storage = (function () {
       cache.stats = Object.assign({}, defaultState.stats, parsed.stats || {});
       cache.srs = parsed.srs || {};
       cache.customWords = parsed.customWords || [];
+      cache.mistakes = parsed.mistakes || [];
     } catch (e) {
       cache = Object.assign({}, defaultState);
     }
@@ -108,10 +110,18 @@ window.Storage = (function () {
     return load().customWords;
   }
 
+  function recordMistake(type, detail) {
+    const s = load();
+    s.mistakes = s.mistakes || [];
+    s.mistakes.unshift({ t: type, d: detail, at: today() });
+    s.mistakes = s.mistakes.slice(0, 20);
+    save();
+  }
+
   function resetProgress() {
     cache = Object.assign({}, defaultState);
     save();
   }
 
-  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, setScope, resetProgress, today };
+  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, recordMistake, setScope, resetProgress, today };
 })();

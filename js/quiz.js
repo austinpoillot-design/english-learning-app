@@ -127,6 +127,9 @@ window.Quiz = (function () {
   }
 
   function finishQuestion(ok, expected, q) {
+    if (!ok) {
+      window.Storage.recordMistake("quiz", (q.question || "appariement de mots") + " → " + (expected || q.answer || ""));
+    }
     const fb = el("quiz-feedback");
     fb.innerHTML = `
       <div class="feedback ${ok ? "good" : "bad"}">
