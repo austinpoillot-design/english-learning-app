@@ -111,7 +111,7 @@ window.Tutor = (function () {
           <p class="small"><strong>✗ La clé est refusée</strong> (HTTP ${result.status || "?"})</p>
           <p class="small muted">${window.AI.esc(result.detail)}</p>
           ${String(result.status) === "401" ? `<p class="small">→ Recrée une nouvelle clé sur console.mistral.ai/api-keys, puis colle-la ici.</p>` : ""}
-          ${String(result.status) === "403" || String(result.status) === "402" ? `<p class="small">→ Ton compte ${window.AI.esc(window.AI.getProviderConfig().name)} n'a pas d'accès API actif. Solution rapide : appuie sur « modifier », choisis <strong>Groq</strong> (gratuit, actif immédiatement) et colle une clé de console.groq.com/keys. Sinon, active le plan gratuit « Experiment » dans ta console ${window.AI.esc(window.AI.getProviderConfig().name)}.</p>` : ""}
+          ${String(result.status) === "403" || String(result.status) === "402" ? `<p class="small">→ Ton compte ${window.AI.esc(window.AI.getProviderConfig().name)} n'a pas d'accès API actif. Sur Mistral : « Passer au Pro » → choisis le plan gratuit <strong>Experiment</strong> (ou vérifie ton téléphone). Plan payant uniquement proposé ? Appuie sur « modifier », choisis <strong>Gemini (Google)</strong> — gratuit, sans carte — et colle une clé de aistudio.google.com/apikey.</p>` : ""}
         </div>`;
     }
   }
@@ -119,11 +119,11 @@ window.Tutor = (function () {
   function openKeyForm() {
     const current = window.AI.getProvider();
     el("tutor-key-form").innerHTML = `
-      <div class="auth-tabs" id="tutor-provider-tabs" style="max-width:280px">
+      <div class="auth-tabs" id="tutor-provider-tabs" style="max-width:340px">
         <button type="button" class="auth-tab ${current === "mistral" ? "active" : ""}" data-p="mistral">Mistral</button>
-        <button type="button" class="auth-tab ${current === "groq" ? "active" : ""}" data-p="groq">Groq (recommandé)</button>
+        <button type="button" class="auth-tab ${current === "gemini" ? "active" : ""}" data-p="gemini">Gemini (Google)</button>
       </div>
-      <p class="muted small" id="tutor-provider-hint">${current === "groq" ? "Crée ta clé gratuite sur console.groq.com/keys — active immédiatement, sans vérification." : "Si Mistral affiche une erreur 402, active le plan gratuit « Experiment » dans sa console, ou choisis Groq."}</p>
+      <p class="muted small" id="tutor-provider-hint">${current === "gemini" ? "Clé gratuite sur aistudio.google.com/apikey — active immédiatement, sans carte bancaire." : "Mistral : active le plan « Experiment » (gratuit) via « Passer au Pro » dans ta console. Erreur 402 = plan non activé."}</p>
       <form id="tutor-key-set" class="gr-form">
         <input type="password" id="tutor-key-input" class="text-input" placeholder="Colle ta clé ici…" autocomplete="off" />
         <button type="submit" class="btn primary">Enregistrer</button>
@@ -194,7 +194,7 @@ window.Tutor = (function () {
         "no-key": "Ajoute d'abord ta clé IA ci-dessus. 🔑",
         "bad-key": "Cette clé n'est pas valide. Recrée-en une puis modifie-la ici. 🔑",
         "rate-limit": "Trop de requêtes à la suite — attends quelques secondes et réessaie. ⏳",
-        "no-plan": "🔒 Ton compte " + providerName + " n'a pas d'accès API actif. 2 solutions :\n\n① " + providerName + " : active le plan gratuit « Experiment » dans ta console (menu profil ou facturation).\n\n② Plus simple : appuie sur « modifier » en haut, choisis Groq (gratuit, actif immédiatement) et colle une clé de console.groq.com/keys.\n\nDétail : " + detail,
+        "no-plan": "🔒 Ton compte " + providerName + " n'a pas d'accès API actif. 2 solutions :\n\n① " + providerName + " : active le plan gratuit « Experiment » dans ta console (menu profil ou facturation).\n\n② Autre fournisseur gratuit : appuie sur « modifier » en haut, choisis Gemini (Google) et colle une clé de aistudio.google.com/apikey.\n\nDétail : " + detail,
         "api": "Le service IA a répondu une erreur. 🛠 Détail : " + detail
       };
       const text = map[kind] || "Oups, une erreur est survenue. Réessaie. 🙏";

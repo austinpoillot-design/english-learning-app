@@ -7,12 +7,12 @@ window.AI = (function () {
       model: "mistral-small-latest",
       keysUrl: "https://console.mistral.ai/api-keys"
     },
-    groq: {
-      name: "Groq",
-      chatEndpoint: "https://api.groq.com/openai/v1/chat/completions",
-      modelsEndpoint: "https://api.groq.com/openai/v1/models",
-      model: "llama-3.3-70b-versatile",
-      keysUrl: "https://console.groq.com/keys"
+    gemini: {
+      name: "Gemini",
+      chatEndpoint: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      modelsEndpoint: "https://generativelanguage.googleapis.com/v1beta/openai/models",
+      model: "gemini-2.0-flash",
+      keysUrl: "https://aistudio.google.com/apikey"
     }
   };
 
