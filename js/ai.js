@@ -29,7 +29,10 @@ window.AI = (function () {
   }
 
   function setProvider(provider) {
-    if (PROVIDERS[provider]) localStorage.setItem("ai-provider", provider);
+    if (PROVIDERS[provider]) {
+      localStorage.setItem("ai-provider", provider);
+      localStorage.removeItem("ai-model");
+    }
   }
 
   function getProviderConfig() {
@@ -47,7 +50,31 @@ window.AI = (function () {
   function setKey(key, provider) {
     if (key) localStorage.setItem("ai-api-key", key.trim());
     else localStorage.removeItem("ai-api-key");
+    localStorage.removeItem("ai-model");
     if (provider) setProvider(provider);
+  }
+
+  async function pickModel(key) {
+    const stored = localStorage.getItem("ai-model");
+    if (stored) return stored;
+    const cfg = getProviderConfig();
+    const priorities = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-lite-latest", "gemini-1.5-flash"];
+    try {
+      const res = await fetch(cfg.modelsEndpoint, { headers: { Authorization: "Bearer " + key } });
+      const j = await res.json();
+      const ids = (j.data || []).map((m) => m.id || m.name || "");
+      for (const p of priorities) {
+        const found = ids.find((id) => id.includes(p));
+        if (found) {
+          const model = found.replace(/^models\//, "");
+          localStorage.setItem("ai-model", model);
+          return model;
+        }
+      }
+    } catch (e) {
+      /* liste indisponible : on garde le modèle par défaut */
+    }
+    return cfg.model;
   }
 
   function hasKey() {
@@ -96,13 +123,18 @@ window.AI = (function () {
     const key = getKey();
     if (!key) throw new Error("no-key");
     const cfg = getProviderConfig();
+    const model = await pickModel(key);
     const messages = [{ role: "system", content: buildSystemPrompt() }].concat(history.slice(-12)).concat([{ role: "user", content: userMessage }]);
     const res = await fetch(cfg.chatEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-      body: JSON.stringify({ model: cfg.model, messages, max_tokens: 800, temperature: 0.6 })
+      body: JSON.stringify({ model: model, messages, max_tokens: 800, temperature: 0.6 })
     });
     if (res.status === 401) throw new Error("bad-key");
+    if (res.status === 404) {
+      localStorage.removeItem("ai-model");
+      throw new Error("api|HTTP 404 — le modèle « " + model + " » n'est plus disponible. Réessaie : l'app en choisira un autre automatiquement.");
+    }
     if (res.status === 429) throw new Error("rate-limit");
     if (!res.ok) {
       let detail = "HTTP " + res.status;
@@ -148,5 +180,5 @@ window.AI = (function () {
     return { role: role, content: text };
   }
 
-  return { PROVIDERS, getProvider, setProvider, getProviderConfig, getKey, setKey, hasKey, chat, testKey, message, weakWords, buildSystemPrompt, esc };
+  return { PROVIDERS, getProvider, setProvider, getProviderConfig, getKey, setKey, hasKey, chat, testKey, pickModel, message, weakWords, buildSystemPrompt, esc };
 })();
