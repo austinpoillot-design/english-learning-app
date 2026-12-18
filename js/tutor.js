@@ -150,13 +150,18 @@ window.Tutor = (function () {
       window.App.refreshHeader();
     } catch (err) {
       el("tutor-typing").remove();
+      const parts = err.message.split("|");
+      const kind = parts[0];
+      const detail = parts[1] || "";
       const map = {
         "no-key": "Ajoute d'abord ta clé Mistral ci-dessus. 🔑",
         "bad-key": "Cette clé n'est pas valide. Vérifie-la sur console.mistral.ai puis modifie-la. 🔑",
         "rate-limit": "Trop de requêtes à la suite — attends quelques secondes et réessaie. ⏳",
-        "api": "Le service IA est momentanément indisponible. Réessaie dans un instant. 🛠"
+        "forbidden": "🔒 Mistral refuse l'accès. Dans la grande majorité des cas, il faut **activer le plan gratuit « Experiment »** dans ta console Mistral (un bandeau te le propose en haut de console.mistral.ai), ou vérifier ton numéro de téléphone. Détail : " + detail,
+        "api": "Le service IA a répondu une erreur. 🛠 Détail : " + detail
       };
-      pushMsg(window.AI.message(map[err.message] || "Oups, une erreur est survenue. Réessaie. 🙏", "assistant"));
+      const text = map[kind] || "Oups, une erreur est survenue. Réessaie. 🙏";
+      pushMsg({ role: "assistant", content: text.replace(/\*\*/g, "") });
     }
   }
 

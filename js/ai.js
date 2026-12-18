@@ -76,8 +76,17 @@ window.AI = (function () {
     });
     if (res.status === 401) throw new Error("bad-key");
     if (res.status === 429) throw new Error("rate-limit");
-    if (!res.ok) throw new Error("api");
-    const data = await res.json();
+    if (!res.ok) {
+      let detail = "HTTP " + res.status;
+      try {
+        const body = await res.json();
+        if (body && body.message) detail += " — " + body.message;
+      } catch (e) {
+        /* réponse non JSON : on garde le code HTTP */
+      }
+      if (res.status === 403) throw new Error("forbidden|" + detail);
+      throw new Error("api|" + detail);
+    }
     const choice = data.choices && data.choices[0];
     return choice && choice.message ? choice.message.content : "…";
   }
