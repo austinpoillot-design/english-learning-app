@@ -56,13 +56,14 @@
     const due = countDue(s.level);
     const hour = new Date().getHours();
     const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    const pseudo = window.Auth && window.Auth.getPseudo ? window.Auth.getPseudo() : "";
     const wordsKnown = window.CONTENT.vocabulary.filter((w) => window.Storage.getSrsCard(w.en).box >= 3).length + s.customWords.length;
     const percent = Math.min(100, Math.round((wordsKnown / window.CONTENT.vocabulary.length) * 100));
 
     el("view").innerHTML = `
       <div class="hero">
         <div>
-          <h2>${greeting} 👋</h2>
+          <h2>${greeting}${pseudo ? ", " + esc(pseudo) : ""} 👋</h2>
           <p class="sub">Niveau <strong>${level.id}</strong> — ${level.name} · ${due} carte(s) à réviser aujourd'hui</p>
         </div>
         <div class="hero-badge">

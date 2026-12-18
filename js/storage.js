@@ -1,5 +1,6 @@
 window.Storage = (function () {
-  const KEY = "english-app-state-v1";
+  const BASE_KEY = "english-app-state-v1";
+  let scopeKey = BASE_KEY;
 
   const defaultState = {
     level: "A1",
@@ -13,10 +14,17 @@ window.Storage = (function () {
 
   let cache = null;
 
+  function setScope(userId) {
+    const next = userId ? BASE_KEY + ":" + userId : BASE_KEY;
+    if (next === scopeKey) return;
+    scopeKey = next;
+    cache = null;
+  }
+
   function load() {
     if (cache) return cache;
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(scopeKey);
       const parsed = raw ? JSON.parse(raw) : {};
       cache = Object.assign({}, defaultState, parsed);
       cache.stats = Object.assign({}, defaultState.stats, parsed.stats || {});
@@ -30,7 +38,7 @@ window.Storage = (function () {
 
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify(cache));
+      localStorage.setItem(scopeKey, JSON.stringify(cache));
     } catch (e) {
       /* stockage indisponible : l'app continue en mémoire */
     }
@@ -105,5 +113,5 @@ window.Storage = (function () {
     save();
   }
 
-  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, resetProgress, today };
+  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, setScope, resetProgress, today };
 })();

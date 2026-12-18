@@ -1,0 +1,199 @@
+window.Auth = (function () {
+  let client = null;
+  let session = null;
+
+  function el(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function configured() {
+    return (
+      window.SUPABASE_CONFIG &&
+      window.SUPABASE_CONFIG.url &&
+      !window.SUPABASE_CONFIG.url.includes("PLACEHOLDER") &&
+      window.SUPABASE_CONFIG.anonKey &&
+      !window.SUPABASE_CONFIG.anonKey.includes("PLACEHOLDER")
+    );
+  }
+
+  function getUserId() {
+    return session ? session.user.id : "";
+  }
+
+  function getPseudo() {
+    if (!session) return "";
+    const meta = session.user.user_metadata || {};
+    return meta.pseudo || (session.user.email || "").split("@")[0];
+  }
+
+  function setSession(newSession) {
+    session = newSession;
+    document.body.classList.toggle("authed", !!session);
+    if (session && window.Storage) {
+      window.Storage.setScope(session.user.id);
+      updateChip();
+      if (window.App) {
+        window.App.refreshHeader();
+        window.App.go("home");
+      }
+    }
+  }
+
+  function updateChip() {
+    const chip = el("user-chip");
+    if (!chip) return;
+    chip.style.display = session ? "flex" : "none";
+    el("user-pseudo").textContent = getPseudo();
+  }
+
+  function renderAuthScreen(mode) {
+    const root = el("auth-root");
+    const isSignup = mode !== "login";
+    root.innerHTML = `
+      <div class="auth-card">
+        <div class="auth-badge">🇬🇧</div>
+        <h1 class="auth-title">Learn English</h1>
+        <p class="auth-sub">Crée ton compte pour sauvegarder ta progression et continuer ton série 🔥</p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab ${isSignup ? "active" : ""}" data-mode="signup">Créer un compte</button>
+          <button class="auth-tab ${!isSignup ? "active" : ""}" data-mode="login">Se connecter</button>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+          ${isSignup ? `
+          <label class="auth-label" for="auth-pseudo">Pseudo</label>
+          <input type="text" id="auth-pseudo" class="text-input" placeholder="Ton pseudo (ex : englishfan_42)" maxlength="24" autocomplete="username" />
+          <p class="auth-hint muted small">3 à 24 caractères : lettres, chiffres, _ ou -</p>` : ""}
+          <label class="auth-label" for="auth-email">Email</label>
+          <input type="email" id="auth-email" class="text-input" placeholder="ton@email.com" autocomplete="email" />
+          <label class="auth-label" for="auth-password">Mot de passe</label>
+          <input type="password" id="auth-password" class="text-input" placeholder="6 caractères minimum" autocomplete="${isSignup ? "new-password" : "current-password"}" />
+          <p id="auth-error" class="auth-error" style="display:none"></p>
+          <p id="auth-info" class="auth-info" style="display:none"></p>
+          <button type="submit" class="btn primary auth-submit" id="auth-submit">
+            ${isSignup ? "Créer mon compte ✨" : "Se connecter →"}
+          </button>
+        </form>
+      </div>`;
+
+    root.querySelectorAll(".auth-tab").forEach((tab) =>
+      tab.addEventListener("click", () => renderAuthScreen(tab.dataset.mode === "signup" ? "signup" : "login"))
+    );
+
+    el("auth-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      submit(isSignup ? "signup" : "login");
+    });
+  }
+
+  function showError(msg) {
+    const box = el("auth-error");
+    box.textContent = msg;
+    box.style.display = "block";
+    el("auth-submit").disabled = false;
+    el("auth-submit").textContent = el("auth-form").dataset.mode === "login" ? "Se connecter →" : "Créer mon compte ✨";
+  }
+
+  function showInfo(msg) {
+    const box = el("auth-info");
+    box.textContent = msg;
+    box.style.display = "block";
+    el("auth-submit").disabled = false;
+  }
+
+  async function submit(mode) {
+    const errorBox = el("auth-error");
+    const infoBox = el("auth-info");
+    errorBox.style.display = "none";
+    infoBox.style.display = "none";
+
+    const email = el("auth-email").value.trim();
+    const password = el("auth-password").value;
+    const pseudo = mode === "signup" ? el("auth-pseudo").value.trim() : "";
+
+    if (mode === "signup") {
+      if (!/^[A-Za-z0-9_-]{3,24}$/.test(pseudo)) {
+        return showError("Pseudo invalide : 3 à 24 caractères (lettres, chiffres, _ ou -).");
+      }
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return showError("Adresse email invalide.");
+    }
+    if (password.length < 6) {
+      return showError("Le mot de passe doit contenir au moins 6 caractères.");
+    }
+
+    const btn = el("auth-submit");
+    btn.disabled = true;
+    btn.textContent = "Un instant…";
+
+    try {
+      if (mode === "signup") {
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: { data: { pseudo } }
+        });
+        if (error) return showError(traduisErreur(error.message));
+        if (data.user && !data.session) {
+          return showInfo("✉️ Compte créé ! Confirme ton email (vérifie ta boîte de réception), puis connecte-toi.");
+        }
+      } else {
+        const { error } = await client.auth.signInWithPassword({ email, password });
+        if (error) return showError(traduisErreur(error.message));
+      }
+    } catch (e) {
+      showError("Connexion à Supabase impossible. Vérifie ta connexion internet.");
+    }
+  }
+
+  function traduisErreur(msg) {
+    const m = (msg || "").toLowerCase();
+    if (m.includes("already registered")) return "Un compte existe déjà avec cet email. Connecte-toi plutôt.";
+    if (m.includes("invalid login credentials")) return "Email ou mot de passe incorrect.";
+    if (m.includes("rate limit")) return "Trop de tentatives. Attends un instant avant de réessayer.";
+    if (m.includes("password")) return "Mot de passe trop faible (6 caractères minimum).";
+    if (m.includes("valid email")) return "Adresse email invalide.";
+    return msg || "Une erreur est survenue.";
+  }
+
+  async function signOut() {
+    if (!client) return;
+    await client.auth.signOut();
+  }
+
+  async function init() {
+    if (!configured()) {
+      console.warn("Supabase non configuré : js/config.js contient encore les placeholders.");
+      return;
+    }
+    document.body.classList.add("auth-locked");
+    renderAuthScreen("signup");
+    client = supabase.createClient(window.SUPABASE_CONFIG.url, window.SUPABASE_CONFIG.anonKey);
+    client.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        setSession(data.session);
+      }
+    });
+    client.auth.onAuthStateChange((event, newSession) => {
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
+        setSession(newSession || session);
+      } else if (event === "SIGNED_OUT") {
+        setSession(null);
+        if (window.App) window.App.go("home");
+        renderAuthScreen("signup");
+      }
+    });
+    const logoutBtn = el("logout-btn");
+    if (logoutBtn) logoutBtn.addEventListener("click", signOut);
+  }
+
+  return { init, getUserId, getPseudo, signOut, configured };
+})();
+
+document.addEventListener("DOMContentLoaded", () => window.Auth.init());
