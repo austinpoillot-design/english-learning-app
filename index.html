@@ -47,6 +47,28 @@
     <main id="view" class="view"></main>
   </div>
 
+  <nav id="tabbar" class="tabbar">
+    <button class="tab-btn active" data-view="home"><span class="tab-ico">🏠</span><span class="tab-label">Accueil</span></button>
+    <button class="tab-btn" data-view="dictionary"><span class="tab-ico">🔎</span><span class="tab-label">Dico</span></button>
+    <button class="tab-btn" data-view="vocab"><span class="tab-ico">🃏</span><span class="tab-label">Cartes</span></button>
+    <button class="tab-btn" data-view="quiz"><span class="tab-ico">📝</span><span class="tab-label">Quiz</span></button>
+    <button class="tab-btn tab-more" data-view="more"><span class="tab-ico">⋯</span><span class="tab-label">Plus</span></button>
+  </nav>
+
+  <div id="tabbar-backdrop" class="tabbar-backdrop"></div>
+  <div id="more-sheet" class="more-sheet">
+    <div class="sheet-handle"></div>
+    <p class="sheet-title">Plus de modules</p>
+    <div class="sheet-grid">
+      <button class="sheet-btn acc-peach" data-view="grammar"><span class="tab-ico">📚</span>Grammaire</button>
+      <button class="sheet-btn acc-pink" data-view="listening"><span class="tab-ico">🎧</span>Écoute</button>
+      <button class="sheet-btn acc-butter" data-view="dictation"><span class="tab-ico">✍️</span>Dictée</button>
+      <button class="sheet-btn acc-mint" data-view="speaking"><span class="tab-ico">🎤</span>Voix</button>
+      <button class="sheet-btn acc-sky" data-view="reading"><span class="tab-ico">📖</span>Lecture</button>
+      <button class="sheet-btn acc-lav" data-view="progress"><span class="tab-ico">📈</span>Progrès</button>
+    </div>
+  </div>
+
   <script src="js/data/content.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/speech.js"></script>

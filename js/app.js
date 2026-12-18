@@ -169,24 +169,45 @@
   function go(view) {
     const nav = el("nav");
     nav.dataset.view = view;
+    const sheetViews = ["grammar", "listening", "dictation", "speaking", "reading", "progress"];
     document.querySelectorAll(".nav-btn").forEach((b) =>
       b.classList.toggle("active", b.dataset.view === view)
     );
-    if (window.innerWidth <= 860) {
-      const active = nav.querySelector(".nav-btn.active");
-      if (active && active.scrollIntoView) {
-        active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-    }
+    document.querySelectorAll(".tab-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.view === view || (b.dataset.view === "more" && sheetViews.includes(view)))
+    );
     renderLevelPicker();
     (views[view] || renderHome)();
     window.scrollTo(0, 0);
+  }
+
+  function closeSheet() {
+    el("more-sheet").classList.remove("open");
+    el("tabbar-backdrop").classList.remove("open");
   }
 
   function init() {
     document.querySelectorAll(".nav-btn").forEach((btn) =>
       btn.addEventListener("click", () => go(btn.dataset.view))
     );
+    document.querySelectorAll(".tab-btn").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (btn.dataset.view === "more") {
+          el("more-sheet").classList.add("open");
+          el("tabbar-backdrop").classList.add("open");
+        } else {
+          closeSheet();
+          go(btn.dataset.view);
+        }
+      })
+    );
+    document.querySelectorAll(".sheet-btn").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        closeSheet();
+        go(btn.dataset.view);
+      })
+    );
+    el("tabbar-backdrop").addEventListener("click", closeSheet);
     refreshHeader();
     go("home");
     if (window.Speech.supportedSpeak()) {
