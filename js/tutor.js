@@ -76,7 +76,7 @@ window.Tutor = (function () {
     if (window.AI.hasKey()) {
       zone.innerHTML = `
         <div class="card acc-mint small" style="padding:10px 16px">
-          <p class="muted small">✅ Clé Mistral enregistrée
+          <p class="muted small">✅ Clé ${window.AI.esc(window.AI.getProviderConfig().name)} enregistrée
             <button class="btn link" id="tutor-key-test">🧪 Tester la clé</button> ·
             <button class="btn link" id="tutor-key-reset">modifier</button>
           </p>
@@ -111,24 +111,35 @@ window.Tutor = (function () {
           <p class="small"><strong>✗ La clé est refusée</strong> (HTTP ${result.status || "?"})</p>
           <p class="small muted">${window.AI.esc(result.detail)}</p>
           ${String(result.status) === "401" ? `<p class="small">→ Recrée une nouvelle clé sur console.mistral.ai/api-keys, puis colle-la ici.</p>` : ""}
-          ${String(result.status) === "403" || String(result.status) === "402" ? `<p class="small">→ Ton compte Mistral doit être activé : va sur console.mistral.ai, ouvre le menu de ton profil (Austin Poullot / Default Workspace) et accepte le plan gratuit « Experiment » s'il est proposé, ou complète la vérification demandée.</p>` : ""}
+          ${String(result.status) === "403" || String(result.status) === "402" ? `<p class="small">→ Ton compte ${window.AI.esc(window.AI.getProviderConfig().name)} n'a pas d'accès API actif. Solution rapide : appuie sur « modifier », choisis <strong>Groq</strong> (gratuit, actif immédiatement) et colle une clé de console.groq.com/keys. Sinon, active le plan gratuit « Experiment » dans ta console ${window.AI.esc(window.AI.getProviderConfig().name)}.</p>` : ""}
         </div>`;
     }
   }
 
   function openKeyForm() {
+    const current = window.AI.getProvider();
     el("tutor-key-form").innerHTML = `
+      <div class="auth-tabs" id="tutor-provider-tabs" style="max-width:280px">
+        <button type="button" class="auth-tab ${current === "mistral" ? "active" : ""}" data-p="mistral">Mistral</button>
+        <button type="button" class="auth-tab ${current === "groq" ? "active" : ""}" data-p="groq">Groq (recommandé)</button>
+      </div>
+      <p class="muted small" id="tutor-provider-hint">${current === "groq" ? "Crée ta clé gratuite sur console.groq.com/keys — active immédiatement, sans vérification." : "Si Mistral affiche une erreur 402, active le plan gratuit « Experiment » dans sa console, ou choisis Groq."}</p>
       <form id="tutor-key-set" class="gr-form">
-        <input type="password" id="tutor-key-input" class="text-input" placeholder="Colle ta clé Mistral ici…" autocomplete="off" />
+        <input type="password" id="tutor-key-input" class="text-input" placeholder="Colle ta clé ici…" autocomplete="off" />
         <button type="submit" class="btn primary">Enregistrer</button>
       </form>`;
+    document.querySelectorAll("#tutor-provider-tabs .auth-tab").forEach((tab) =>
+      tab.addEventListener("click", () => {
+        window.AI.setProvider(tab.dataset.p);
+        openKeyForm();
+      })
+    );
     el("tutor-key-set").addEventListener("submit", (e) => {
       e.preventDefault();
       const key = el("tutor-key-input").value.trim();
       if (!key) return;
       window.AI.setKey(key);
       renderKeyZone();
-      el("tutor-chat").innerHTML += "";
     });
   }
 
@@ -178,11 +189,12 @@ window.Tutor = (function () {
       const parts = err.message.split("|");
       const kind = parts[0];
       const detail = parts[1] || "";
+      const providerName = window.AI.getProviderConfig().name;
       const map = {
-        "no-key": "Ajoute d'abord ta clé Mistral ci-dessus. 🔑",
-        "bad-key": "Cette clé n'est pas valide. Vérifie-la sur console.mistral.ai puis modifie-la. 🔑",
+        "no-key": "Ajoute d'abord ta clé IA ci-dessus. 🔑",
+        "bad-key": "Cette clé n'est pas valide. Recrée-en une puis modifie-la ici. 🔑",
         "rate-limit": "Trop de requêtes à la suite — attends quelques secondes et réessaie. ⏳",
-        "forbidden": "🔒 Mistral refuse l'accès. Dans la grande majorité des cas, il faut **activer le plan gratuit « Experiment »** dans ta console Mistral (un bandeau te le propose en haut de console.mistral.ai), ou vérifier ton numéro de téléphone. Détail : " + detail,
+        "no-plan": "🔒 Ton compte " + providerName + " n'a pas d'accès API actif. 2 solutions :\n\n① " + providerName + " : active le plan gratuit « Experiment » dans ta console (menu profil ou facturation).\n\n② Plus simple : appuie sur « modifier » en haut, choisis Groq (gratuit, actif immédiatement) et colle une clé de console.groq.com/keys.\n\nDétail : " + detail,
         "api": "Le service IA a répondu une erreur. 🛠 Détail : " + detail
       };
       const text = map[kind] || "Oups, une erreur est survenue. Réessaie. 🙏";

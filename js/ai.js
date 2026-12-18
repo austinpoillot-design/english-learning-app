@@ -1,6 +1,20 @@
 window.AI = (function () {
-  const MODEL = "mistral-small-latest";
-  const ENDPOINT = "https://api.mistral.ai/v1/chat/completions";
+  const PROVIDERS = {
+    mistral: {
+      name: "Mistral",
+      chatEndpoint: "https://api.mistral.ai/v1/chat/completions",
+      modelsEndpoint: "https://api.mistral.ai/v1/models",
+      model: "mistral-small-latest",
+      keysUrl: "https://console.mistral.ai/api-keys"
+    },
+    groq: {
+      name: "Groq",
+      chatEndpoint: "https://api.groq.com/openai/v1/chat/completions",
+      modelsEndpoint: "https://api.groq.com/openai/v1/models",
+      model: "llama-3.3-70b-versatile",
+      keysUrl: "https://console.groq.com/keys"
+    }
+  };
 
   function el(id) {
     return document.getElementById(id);
@@ -8,6 +22,18 @@ window.AI = (function () {
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function getProvider() {
+    return localStorage.getItem("ai-provider") || "mistral";
+  }
+
+  function setProvider(provider) {
+    if (PROVIDERS[provider]) localStorage.setItem("ai-provider", provider);
+  }
+
+  function getProviderConfig() {
+    return PROVIDERS[getProvider()] || PROVIDERS.mistral;
   }
 
   function getKey() {
@@ -18,9 +44,10 @@ window.AI = (function () {
     return "";
   }
 
-  function setKey(key) {
+  function setKey(key, provider) {
     if (key) localStorage.setItem("ai-api-key", key.trim());
     else localStorage.removeItem("ai-api-key");
+    if (provider) setProvider(provider);
   }
 
   function hasKey() {
@@ -68,11 +95,12 @@ window.AI = (function () {
   async function chat(history, userMessage) {
     const key = getKey();
     if (!key) throw new Error("no-key");
+    const cfg = getProviderConfig();
     const messages = [{ role: "system", content: buildSystemPrompt() }].concat(history.slice(-12)).concat([{ role: "user", content: userMessage }]);
-    const res = await fetch(ENDPOINT, {
+    const res = await fetch(cfg.chatEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-      body: JSON.stringify({ model: MODEL, messages, max_tokens: 800, temperature: 0.6 })
+      body: JSON.stringify({ model: cfg.model, messages, max_tokens: 800, temperature: 0.6 })
     });
     if (res.status === 401) throw new Error("bad-key");
     if (res.status === 429) throw new Error("rate-limit");
@@ -80,13 +108,15 @@ window.AI = (function () {
       let detail = "HTTP " + res.status;
       try {
         const body = await res.json();
-        if (body && body.message) detail += " — " + body.message;
+        const msg = body && body.error && body.error.message ? body.error.message : body && body.message;
+        if (msg) detail += " — " + msg;
       } catch (e) {
         /* réponse non JSON : on garde le code HTTP */
       }
-      if (res.status === 403) throw new Error("forbidden|" + detail);
+      if (res.status === 402 || res.status === 403) throw new Error("no-plan|" + detail);
       throw new Error("api|" + detail);
     }
+    const data = await res.json();
     const choice = data.choices && data.choices[0];
     return choice && choice.message ? choice.message.content : "…";
   }
@@ -95,7 +125,8 @@ window.AI = (function () {
     const key = getKey();
     if (!key) return { ok: false, status: 0, detail: "Aucune clé enregistrée." };
     try {
-      const res = await fetch("https://api.mistral.ai/v1/models", {
+      const cfg = getProviderConfig();
+      const res = await fetch(cfg.modelsEndpoint, {
         headers: { Authorization: "Bearer " + key }
       });
       let body = "";
@@ -117,5 +148,5 @@ window.AI = (function () {
     return { role: role, content: text };
   }
 
-  return { getKey, setKey, hasKey, chat, testKey, message, weakWords, buildSystemPrompt, esc };
+  return { PROVIDERS, getProvider, setProvider, getProviderConfig, getKey, setKey, hasKey, chat, testKey, message, weakWords, buildSystemPrompt, esc };
 })();
