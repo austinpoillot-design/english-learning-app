@@ -1,12 +1,5 @@
 window.AI = (function () {
   const PROVIDERS = {
-    mistral: {
-      name: "Mistral",
-      chatEndpoint: "https://api.mistral.ai/v1/chat/completions",
-      modelsEndpoint: "https://api.mistral.ai/v1/models",
-      model: "mistral-small-latest",
-      keysUrl: "https://console.mistral.ai/api-keys"
-    },
     gemini: {
       name: "Gemini",
       chatEndpoint: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
@@ -25,7 +18,7 @@ window.AI = (function () {
   }
 
   function getProvider() {
-    return localStorage.getItem("ai-provider") || "mistral";
+    return "gemini";
   }
 
   function setProvider(provider) {
@@ -36,14 +29,12 @@ window.AI = (function () {
   }
 
   function getProviderConfig() {
-    return PROVIDERS[getProvider()] || PROVIDERS.mistral;
+    return PROVIDERS.gemini;
   }
 
   function getKey() {
     const stored = localStorage.getItem("ai-api-key");
     if (stored) return stored;
-    const cfg = window.SUPABASE_CONFIG || {};
-    if (cfg.mistralKey && !cfg.mistralKey.includes("PLACEHOLDER")) return cfg.mistralKey;
     return "";
   }
 

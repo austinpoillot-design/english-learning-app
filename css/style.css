@@ -1007,6 +1007,376 @@ body.auth-locked:not(.authed) .auth-root {
   min-width: 200px;
 }
 
+
+/* ---------- Identité : logo ---------- */
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--lavender);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: -0.5px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--lavender) 60%, transparent);
+}
+
+.user-chip {
+  border: none;
+  background: var(--lavender-soft);
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-align: left;
+}
+
+.user-chip:hover {
+  background: var(--lavender);
+}
+
+.logout-ico {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  padding: 4px;
+}
+
+/* ---------- Icônes SVG ---------- */
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.28em;
+  flex-shrink: 0;
+}
+
+.nav-ico .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  vertical-align: middle;
+}
+
+.tab-ico .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  filter: grayscale(1) opacity(0.5);
+  transition: filter 0.15s ease;
+}
+
+.tab-btn.active .tab-ico .icon {
+  filter: none;
+}
+
+.sheet-btn .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.home-ico .icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--accent-deep);
+}
+
+.sel-ico .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent-deep);
+}
+
+.theme-chip .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.cont-ico .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--accent-deep);
+}
+
+/* ---------- Badge bêta ---------- */
+
+.beta-badge {
+  display: inline-block;
+  background: var(--butter-soft);
+  border: 1.5px solid var(--butter);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+/* ---------- Dashboard ---------- */
+
+.hero-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.goal-ring {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--pct, 0) * 1%), var(--line) 0);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.goal-ring-inner {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.goal-ring-inner .score {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.goal-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.goal-ring-inner .score-label {
+  font-size: 0.6rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-badge {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hero-badge .score {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hero-badge .score-label {
+  font-size: 0.62rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.home-sub {
+  margin-top: 22px;
+}
+
+.continue-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.continue-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.cont-arrow {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+/* ---------- Onboarding ---------- */
+
+.ob-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ob-wrap h2 {
+  margin-bottom: 14px;
+}
+
+.ob-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0 18px;
+}
+
+.ob-dot {
+  width: 26px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background 0.2s ease;
+}
+
+.ob-dot.on {
+  background: var(--accent);
+}
+
+.ob-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+  text-align: left;
+}
+
+.ob-grid.avatars {
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+
+.ob-avatar {
+  font-size: 2rem;
+  padding: 14px 0;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ob-avatar.selected {
+  border-color: var(--accent);
+  background: var(--lavender-soft);
+  transform: scale(1.05);
+}
+
+.sel-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.sel-card.selected {
+  border-color: var(--accent);
+  background: var(--lavender-soft);
+}
+
+.sel-card .sel-title {
+  display: block;
+  font-weight: 700;
+}
+
+.sel-card .sel-desc {
+  display: block;
+}
+
+.lv-badge {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.chip-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  justify-content: center;
+}
+
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.theme-chip:hover {
+  border-color: var(--accent);
+}
+
+.theme-chip.selected {
+  background: var(--lavender-soft);
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+/* ---------- Profil ---------- */
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--lavender-soft);
+  border: 1.5px solid var(--lavender);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.3rem;
+}
+
 /* ---------- Tab bar mobile + bottom sheet (masqués sur desktop) ---------- */
 
 .tabbar,

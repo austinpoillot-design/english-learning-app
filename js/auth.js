@@ -24,6 +24,10 @@ window.Auth = (function () {
     return session ? session.user.id : "";
   }
 
+  function getEmail() {
+    return session && session.user ? session.user.email || "" : "";
+  }
+
   function getPseudo() {
     if (!session) return "";
     const meta = session.user.user_metadata || {};
@@ -38,7 +42,7 @@ window.Auth = (function () {
       updateChip();
       if (window.App) {
         window.App.refreshHeader();
-        window.App.go("home");
+        window.App.routeAfterAuth();
       }
     }
   }
@@ -193,7 +197,7 @@ window.Auth = (function () {
     if (logoutBtn) logoutBtn.addEventListener("click", signOut);
   }
 
-  return { init, getUserId, getPseudo, signOut, configured };
+  return { init, getUserId, getPseudo, getEmail, signOut, configured };
 })();
 
 document.addEventListener("DOMContentLoaded", () => window.Auth.init());

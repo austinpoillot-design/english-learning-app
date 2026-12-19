@@ -10,7 +10,10 @@ window.Storage = (function () {
     stats: { quiz: 0, flashcards: 0, grammar: 0, listening: 0, reading: 0, dictation: 0 },
     srs: {},
     customWords: [],
-    mistakes: []
+    mistakes: [],
+    profile: { avatar: "🙂", objective: "", dailyMinutes: 10, themes: [], onboarded: false },
+    dailyXp: { date: "", xp: 0 },
+    lastActivity: ""
   };
 
   let cache = null;
@@ -32,6 +35,9 @@ window.Storage = (function () {
       cache.srs = parsed.srs || {};
       cache.customWords = parsed.customWords || [];
       cache.mistakes = parsed.mistakes || [];
+      cache.profile = Object.assign({}, defaultState.profile, parsed.profile || {});
+      cache.dailyXp = parsed.dailyXp || { date: "", xp: 0 };
+      cache.lastActivity = parsed.lastActivity || "";
     } catch (e) {
       cache = Object.assign({}, defaultState);
     }
@@ -54,6 +60,10 @@ window.Storage = (function () {
     const s = load();
     s.xp += amount;
     const day = today();
+    if (!s.dailyXp || s.dailyXp.date !== day) {
+      s.dailyXp = { date: day, xp: 0 };
+    }
+    s.dailyXp.xp += amount;
     if (s.lastActiveDay !== day) {
       const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
       s.streak = s.lastActiveDay === yesterday ? s.streak + 1 : 1;
@@ -110,6 +120,24 @@ window.Storage = (function () {
     return load().customWords;
   }
 
+  function dailyGoalXp() {
+    const minutes = load().profile.dailyMinutes || 10;
+    return { 5: 30, 10: 60, 20: 120, 30: 200 }[minutes] || 60;
+  }
+
+  function setLastActivity(view) {
+    const s = load();
+    s.lastActivity = view;
+    save();
+  }
+
+  function updateProfile(patch) {
+    const s = load();
+    s.profile = Object.assign({}, s.profile, patch);
+    save();
+    return s.profile;
+  }
+
   function recordMistake(type, detail) {
     const s = load();
     s.mistakes = s.mistakes || [];
@@ -123,5 +151,5 @@ window.Storage = (function () {
     save();
   }
 
-  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, recordMistake, setScope, resetProgress, today };
+  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, recordMistake, dailyGoalXp, setLastActivity, updateProfile, setScope, resetProgress, today };
 })();

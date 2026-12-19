@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf6ef" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="description" content="Learn English — app d'apprentissage de l'anglais : flashcards, quiz, grammaire, écoute, prononciation, dictée, lecture et dictionnaire." />
+  <meta name="description" content="Learn English — app d'apprentissage de l'anglais : flashcards, quiz, grammaire, écoute, prononciation, dictée, lecture, dictionnaire et tuteur IA." />
   <title>Learn English · App d'apprentissage de l'anglais</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇬🇧</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23cabdf5'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-weight='bold' font-size='28' text-anchor='middle' fill='%231c1a17'%3ELE%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -18,62 +18,35 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-badge">🇬🇧</span>
+        <span class="brand-logo">LE</span>
         <span class="brand-text">Learn<br />English</span>
       </div>
 
-      <nav id="nav" class="nav" data-view="home">
-        <button class="nav-btn active" data-view="home"><span class="nav-ico">🏠</span> Accueil</button>
-        <button class="nav-btn" data-view="dictionary"><span class="nav-ico">🔎</span> Dictionnaire</button>
-        <button class="nav-btn" data-view="vocab"><span class="nav-ico">🃏</span> Flashcards</button>
-        <button class="nav-btn" data-view="quiz"><span class="nav-ico">📝</span> Quiz</button>
-        <button class="nav-btn" data-view="grammar"><span class="nav-ico">📚</span> Grammaire</button>
-        <button class="nav-btn" data-view="listening"><span class="nav-ico">🎧</span> Écoute</button>
-        <button class="nav-btn" data-view="dictation"><span class="nav-ico">✍️</span> Dictée</button>
-        <button class="nav-btn" data-view="speaking"><span class="nav-ico">🎤</span> Prononciation</button>
-        <button class="nav-btn" data-view="reading"><span class="nav-ico">📖</span> Lecture</button>
-        <button class="nav-btn" data-view="tutor"><span class="nav-ico">🤖</span> Tuteur IA</button>
-        <button class="nav-btn" data-view="progress"><span class="nav-ico">📈</span> Progrès</button>
-      </nav>
+      <nav id="nav" class="nav" data-view="home"></nav>
 
       <div class="sidebar-foot">
-        <div class="user-chip" id="user-chip" style="display:none">
+        <button class="user-chip" id="user-chip" style="display:none" title="Mon profil">
           <span class="user-avatar" id="user-avatar">🙂</span>
           <span class="user-name" id="user-pseudo"></span>
-          <button id="logout-btn" class="btn small-btn" title="Se déconnecter">⏻</button>
-        </div>
+          <span id="logout-btn" class="logout-ico" title="Se déconnecter">⏻</span>
+        </button>
         <div class="xp-block">
-          <div class="xp-line"><span>⚡ <strong id="xp-value">0</strong> XP</span><span>🔥 <strong id="streak-value">0</strong> j</span></div>
+          <div class="xp-line"><span>⚡ <strong id="xp-value">0</strong>/<span id="xp-goal">60</span> XP</span><span>🔥 <strong id="streak-value">0</strong> j</span></div>
           <div class="progress-line"><div class="progress-fill" id="xp-bar" style="width:0%"></div></div>
         </div>
-        <div id="level-picker" class="level-picker"></div>
       </div>
     </aside>
 
     <main id="view" class="view"></main>
   </div>
 
-  <nav id="tabbar" class="tabbar">
-    <button class="tab-btn active" data-view="home"><span class="tab-ico">🏠</span><span class="tab-label">Accueil</span></button>
-    <button class="tab-btn" data-view="dictionary"><span class="tab-ico">🔎</span><span class="tab-label">Dico</span></button>
-    <button class="tab-btn" data-view="vocab"><span class="tab-ico">🃏</span><span class="tab-label">Cartes</span></button>
-    <button class="tab-btn" data-view="quiz"><span class="tab-ico">📝</span><span class="tab-label">Quiz</span></button>
-    <button class="tab-btn tab-more" data-view="more"><span class="tab-ico">⋯</span><span class="tab-label">Plus</span></button>
-  </nav>
+  <nav id="tabbar" class="tabbar"></nav>
 
   <div id="tabbar-backdrop" class="tabbar-backdrop"></div>
   <div id="more-sheet" class="more-sheet">
     <div class="sheet-handle"></div>
     <p class="sheet-title">Plus de modules</p>
-    <div class="sheet-grid">
-      <button class="sheet-btn acc-peach" data-view="grammar"><span class="tab-ico">📚</span>Grammaire</button>
-      <button class="sheet-btn acc-pink" data-view="listening"><span class="tab-ico">🎧</span>Écoute</button>
-      <button class="sheet-btn acc-butter" data-view="dictation"><span class="tab-ico">✍️</span>Dictée</button>
-      <button class="sheet-btn acc-mint" data-view="speaking"><span class="tab-ico">🎤</span>Voix</button>
-      <button class="sheet-btn acc-sky" data-view="reading"><span class="tab-ico">📖</span>Lecture</button>
-      <button class="sheet-btn acc-lav" data-view="progress"><span class="tab-ico">📈</span>Progrès</button>
-      <button class="sheet-btn acc-peach" data-view="tutor"><span class="tab-ico">🤖</span>Tuteur IA</button>
-    </div>
+    <div class="sheet-grid"></div>
   </div>
 
   <div id="auth-root" class="auth-root"></div>
@@ -81,6 +54,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="js/config.js"></script>
   <script src="js/data/content.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/auth.js"></script>
@@ -93,6 +67,8 @@
   <script src="js/reading.js"></script>
   <script src="js/ai.js"></script>
   <script src="js/tutor.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/profile.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

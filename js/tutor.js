@@ -37,7 +37,7 @@ window.Tutor = (function () {
   function start() {
     loadHistory();
     el("view").innerHTML = `
-      <h2>🤖 Tuteur IA</h2>
+      <h2>🤖 Tuteur IA <span class="beta-badge">Bêta</span></h2>
       <p class="muted">Un tuteur qui connaît ton niveau (${window.Storage.load().level}), tes mots faibles et tes erreurs récentes.</p>
       <div id="tutor-key-zone"></div>
       <div id="tutor-chat" class="chat-window"></div>
@@ -117,33 +117,22 @@ window.Tutor = (function () {
   }
 
   function openKeyForm() {
-    const current = window.AI.getProvider();
     el("tutor-key-form").innerHTML = `
-      <div class="auth-tabs" id="tutor-provider-tabs" style="max-width:340px">
-        <button type="button" class="auth-tab ${current === "mistral" ? "active" : ""}" data-p="mistral">Mistral</button>
-        <button type="button" class="auth-tab ${current === "gemini" ? "active" : ""}" data-p="gemini">Gemini (Google)</button>
-      </div>
-      <p class="muted small" id="tutor-provider-hint">${current === "gemini" ? "Clé gratuite sur aistudio.google.com/apikey — active immédiatement, sans carte bancaire." : "Mistral : active le plan « Experiment » (gratuit) via « Passer au Pro » dans ta console. Erreur 402 = plan non activé."}</p>
+      <p class="muted small">Colle ta clé Google Gemini (gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>) — elle reste sur cet appareil.</p>
       <form id="tutor-key-set" class="gr-form">
-        <input type="password" id="tutor-key-input" class="text-input" placeholder="Colle ta clé ici…" autocomplete="off" />
+        <input type="password" id="tutor-key-input" class="text-input" placeholder="Colle ta clé (AIza…)" autocomplete="off" />
         <button type="submit" class="btn primary">Enregistrer</button>
       </form>`;
-    document.querySelectorAll("#tutor-provider-tabs .auth-tab").forEach((tab) =>
-      tab.addEventListener("click", () => {
-        window.AI.setProvider(tab.dataset.p);
-        openKeyForm();
-      })
-    );
     el("tutor-key-set").addEventListener("submit", (e) => {
       e.preventDefault();
       const key = el("tutor-key-input").value.trim();
       if (!key) return;
-      window.AI.setKey(key);
+      window.AI.setKey(key, "gemini");
       renderKeyZone();
     });
   }
 
-  function renderChat() {
+    function renderChat() {
     const area = el("tutor-chat");
     if (!history.length) {
       area.innerHTML = `
@@ -194,7 +183,7 @@ window.Tutor = (function () {
         "no-key": "Ajoute d'abord ta clé IA ci-dessus. 🔑",
         "bad-key": "Cette clé n'est pas valide. Recrée-en une puis modifie-la ici. 🔑",
         "rate-limit": "Trop de requêtes à la suite — attends quelques secondes et réessaie. ⏳",
-        "no-plan": "🔒 Ton compte " + providerName + " n'a pas d'accès API actif. 2 solutions :\n\n① " + providerName + " : active le plan gratuit « Experiment » dans ta console (menu profil ou facturation).\n\n② Autre fournisseur gratuit : appuie sur « modifier » en haut, choisis Gemini (Google) et colle une clé de aistudio.google.com/apikey.\n\nDétail : " + detail,
+        "no-plan": "🔒 " + providerName + " n'a pas d'accès API actif. 2 solutions :\n\n① " + providerName + " : active le plan gratuit « Experiment » dans ta console (menu profil ou facturation).\n\n② Autre fournisseur gratuit : appuie sur « modifier » en haut, choisis Gemini (Google) et colle une clé de aistudio.google.com/apikey.\n\nDétail : " + detail,
         "api": "Le service IA a répondu une erreur. 🛠 Détail : " + detail
       };
       const text = map[kind] || "Oups, une erreur est survenue. Réessaie. 🙏";
