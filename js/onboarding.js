@@ -1,4 +1,5 @@
 window.Onboarding = (function () {
+  const TOTAL_STEPS = 5;
   let step = 0;
   let draft = { avatar: "🦊", objective: "", dailyMinutes: 10, themes: [], level: "A1" };
 
@@ -55,7 +56,7 @@ window.Onboarding = (function () {
   }
 
   function render() {
-    const total = 5;
+    const total = TOTAL_STEPS;
     el("view").innerHTML = `
       <div class="ob-wrap">
         <div class="ob-dots">${Array.from({ length: total }, (_, i) => `<span class="ob-dot ${i <= step ? "on" : ""}"></span>`).join("")}</div>
@@ -151,7 +152,7 @@ window.Onboarding = (function () {
 
   function next() {
     if (step === 0 && !draft.avatar) return;
-    if (step === total - 1) {
+    if (step === TOTAL_STEPS - 1) {
       window.Storage.updateProfile({
         avatar: draft.avatar,
         objective: draft.objective,
