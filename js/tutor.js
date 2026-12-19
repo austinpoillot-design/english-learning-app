@@ -50,7 +50,7 @@ window.Tutor = (function () {
       <form id="tutor-form" class="chat-form">
         <input type="text" id="tutor-input" class="text-input wide" placeholder="Écris en anglais ou en français…" autocomplete="off" />
         <button type="submit" class="btn primary">Envoyer</button>
-        <button type="button" class="btn icon" id="tutor-clear" title="Effacer la conversation">🗑</button>
+        <button type="button" class="btn btn-ico" id="tutor-clear" title="Effacer la conversation">🗑</button>
       </form>`;
 
     renderKeyZone();

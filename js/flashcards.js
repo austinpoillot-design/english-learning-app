@@ -50,7 +50,7 @@ window.Flashcards = (function () {
         ${revealed ? `<p class="fc-fr">${esc(word.fr)}</p>` : `<p class="fc-hint muted">Clique la carte ou le bouton pour révéler</p>`}
       </div>
       <div class="row-center">
-        <button class="btn icon" id="fc-speak" title="Écouter">🔊</button>
+        <button class="btn btn-ico" id="fc-speak" title="Écouter">🔊</button>
         ${revealed
           ? `<button class="btn danger" id="fc-no">✗ Je ne savais pas</button>
              <button class="btn success" id="fc-yes">✓ Je savais</button>`
