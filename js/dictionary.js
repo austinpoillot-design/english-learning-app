@@ -108,9 +108,9 @@ window.Dictionary = (function () {
 
     const first = entry[0];
     const phonetic = first.phonetic || (first.phonetics || []).find((p) => p.text) || {};
-    const audioUrl = await window.Speech.lookupAudio(word);
+    window.Speech.lookupAudio(word);
     let audioBtn = `<button class="btn icon" id="dict-speak" title="Prononcer">🔊 Écouter</button>`;
-    if (!audioUrl && !window.Speech.supportedSpeak()) audioBtn = "";
+    if (!window.Speech.supportedSpeak()) audioBtn = "";
 
     const meaningsHtml = entry
       .slice(0, 3)
@@ -160,7 +160,7 @@ window.Dictionary = (function () {
       ${synonyms.length ? `<div class="card"><p><strong>Synonymes :</strong> ${synonyms.slice(0, 10).map((s) => `<button class="btn chip" data-word="${esc(s)}">${esc(s)}</button>`).join(" ")}</p></div>` : ""}
       <p class="muted small">Définitions : Free Dictionary API · Traduction : MyMemory. Ajoute des mots inconnus à tes flashcards pour les réviser !</p>`;
 
-    bindActions({ en: first.word, fr: translation ? translation.main : "" }, audioUrl);
+    bindActions({ en: first.word, fr: translation ? translation.main : "" });
   }
 
   async function searchFr(word) {
@@ -173,9 +173,9 @@ window.Dictionary = (function () {
 
     const enWord = translation.main.trim().split(/\s+/).slice(0, 3).join(" ");
     const entry = await fetchJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(enWord));
-    const audioUrl = entry && entry.length ? await window.Speech.lookupAudio(entry[0].word) : null;
+    if (entry && entry.length) window.Speech.lookupAudio(entry[0].word);
     let audioBtn = `<button class="btn icon" id="dict-speak" title="Prononcer">🔊 Écouter</button>`;
-    if (!audioUrl && !window.Speech.supportedSpeak()) audioBtn = "";
+    if (!window.Speech.supportedSpeak()) audioBtn = "";
 
     const phonetic = entry && entry.length ? entry[0].phonetic || (entry[0].phonetics || []).find((p) => p.text) || {} : {};
 
@@ -220,7 +220,7 @@ window.Dictionary = (function () {
       ${altHtml}
       <p class="muted small">Traduction : MyMemory · Définitions : Free Dictionary API. Ajoute le mot à tes flashcards pour le réviser !</p>`;
 
-    bindActions({ en: enWord, fr: word }, audioUrl);
+    bindActions({ en: enWord, fr: word });
   }
 
   function renderSimple({ en, fr, alternatives, note }) {
@@ -238,20 +238,13 @@ window.Dictionary = (function () {
         </div>
       </div>
       ${alternatives && alternatives.length ? `<div class="card"><p><strong>Autres traductions :</strong> ${alternatives.map((t) => `<button class="btn chip" data-word="${esc(t)}" data-lang="fr">${esc(t)}</button>`).join(" ")}</p></div>` : ""}`;
-    bindActions({ en, fr }, null);
+    bindActions({ en, fr });
   }
 
-  function bindActions(pair, audioUrl) {
+  function bindActions(pair) {
     const speakBtn = el("dict-speak");
     if (speakBtn) {
-      speakBtn.addEventListener("click", () => {
-        if (audioUrl) {
-          const audio = new Audio(audioUrl);
-          audio.play().catch(() => window.Speech.speak(pair.en));
-        } else {
-          window.Speech.speak(pair.en);
-        }
-      });
+      speakBtn.addEventListener("click", () => window.Speech.speakSmart(pair.en));
     }
     const addBtn = el("dict-add");
     if (addBtn) {

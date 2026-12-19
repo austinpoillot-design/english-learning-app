@@ -61,13 +61,7 @@ window.Listening = (function () {
 
     if (mode === "listen") {
       el("ls-play").addEventListener("click", () => window.Speech.speak(item.sentence));
-      el("ls-slow").addEventListener("click", () => {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(item.sentence);
-        u.lang = "en-GB";
-        u.rate = 0.55;
-        window.speechSynthesis.speak(u);
-      });
+      el("ls-slow").addEventListener("click", () => window.Speech.speak(item.sentence, null, 0.55));
       el("ls-reveal").addEventListener("click", () => {
         el("ls-hidden").outerHTML = `
           <div>

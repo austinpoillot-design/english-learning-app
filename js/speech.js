@@ -1,6 +1,11 @@
 window.Speech = (function () {
   const audioCache = {};
 
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
   function supportedSpeak() {
     return "speechSynthesis" in window;
   }
@@ -10,15 +15,21 @@ window.Speech = (function () {
       if (onEnd) onEnd();
       return;
     }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-GB";
-    utterance.rate = rate || 0.9;
-    const voices = window.speechSynthesis.getVoices();
-    const enVoice = voices.find((v) => v.lang && v.lang.startsWith("en"));
-    if (enVoice) utterance.voice = enVoice;
-    if (onEnd) utterance.onend = onEnd;
-    window.speechSynthesis.speak(utterance);
+    try {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-GB";
+      utterance.rate = rate || 0.9;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find((v) => v.lang && v.lang.startsWith("en"));
+      if (enVoice) utterance.voice = enVoice;
+      if (onEnd) utterance.onend = onEnd;
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      if (onEnd) onEnd();
+    }
   }
 
   async function lookupAudio(word) {
@@ -49,14 +60,25 @@ window.Speech = (function () {
     }
   }
 
-  async function speakSmart(word) {
-    const url = await lookupAudio(word);
-    if (url) {
+  function playUrl(url, fallbackText) {
+    try {
       const audio = new Audio(url);
-      audio.play().catch(() => speak(word));
-    } else {
-      speak(word);
+      audio.play().catch(() => {
+        if (fallbackText) speak(fallbackText);
+      });
+    } catch (e) {
+      if (fallbackText) speak(fallbackText);
     }
+  }
+
+  function speakSmart(word) {
+    const key = word.toLowerCase().trim();
+    if (key in audioCache && audioCache[key]) {
+      playUrl(audioCache[key], word);
+      return;
+    }
+    speak(word);
+    lookupAudio(word);
   }
 
   function supportedRecognize() {
@@ -107,5 +129,5 @@ window.Speech = (function () {
     return 1 - dp[m][n] / Math.max(m, n);
   }
 
-  return { supportedSpeak, speak, speakSmart, lookupAudio, supportedRecognize, recognize, similarity };
+  return { supportedSpeak, speak, speakSmart, playUrl, lookupAudio, supportedRecognize, recognize, similarity };
 })();
