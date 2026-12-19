@@ -66,10 +66,12 @@ window.Onboarding = (function () {
           ${step > 0 ? '<button class="btn" id="ob-prev">← Retour</button>' : ""}
           <button class="btn primary" id="ob-next">${step === total - 1 ? "Terminer ✨" : "Continuer →"}</button>
         </div>
+        <button class="btn link ob-skip" id="ob-skip">Passer — je configurerai plus tard dans le profil</button>
       </div>`;
 
     renderBody();
     el("ob-next").addEventListener("click", next);
+    el("ob-skip").addEventListener("click", finish);
     const prev = el("ob-prev");
     if (prev) prev.addEventListener("click", () => { step--; render(); });
   }
@@ -137,10 +139,10 @@ window.Onboarding = (function () {
     } else {
       body.innerHTML = `
         <p class="muted">Sois honnête : on ajustera automatiquement selon tes résultats.</p>
-        <div class="ob-grid">
+        <div class="ob-grid ob-rows">
           ${LEVELS.map((l) => `
             <button class="card sel-card ${draft.level === l.id ? "selected" : ""}" data-v="${l.id}">
-              <span class="sel-ico lv-badge">${l.id}</span>
+              <span class="lv-badge">${l.id}</span>
               <span><span class="sel-title">${l.desc}</span></span>
             </button>`).join("")}
         </div>`;
@@ -150,17 +152,27 @@ window.Onboarding = (function () {
     }
   }
 
+  function saveDraft() {
+    window.Storage.updateProfile({
+      avatar: draft.avatar,
+      objective: draft.objective,
+      dailyMinutes: draft.dailyMinutes,
+      themes: draft.themes,
+      onboarded: true
+    });
+    window.Storage.setLevel(draft.level);
+  }
+
+  function finish() {
+    saveDraft();
+    window.App.refreshHeader();
+    window.App.go("home");
+  }
+
   function next() {
     if (step === 0 && !draft.avatar) return;
     if (step === TOTAL_STEPS - 1) {
-      window.Storage.updateProfile({
-        avatar: draft.avatar,
-        objective: draft.objective,
-        dailyMinutes: draft.dailyMinutes,
-        themes: draft.themes,
-        onboarded: true
-      });
-      window.Storage.setLevel(draft.level);
+      saveDraft();
       window.App.refreshHeader();
       window.App.go("home");
       return;
