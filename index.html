@@ -4,6 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#faf6ef" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      function apply() {
+        var t = null;
+        try {
+          t = localStorage.getItem("color-theme");
+        } catch (e) {}
+        var dark = t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-app-theme", t);
+        else document.documentElement.removeAttribute("data-app-theme");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#17141d" : "#faf6ef");
+      }
+      apply();
+      if (window.matchMedia) {
+        try {
+          window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", apply);
+        } catch (e) {}
+      }
+      window.__applyTheme = apply;
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="description" content="Learn English — app d'apprentissage de l'anglais : flashcards, quiz, grammaire, écoute, prononciation, dictée, lecture, dictionnaire et tuteur IA." />

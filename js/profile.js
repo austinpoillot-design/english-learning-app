@@ -85,6 +85,11 @@ window.Profile = (function () {
         <div id="pf-key-form"></div>
       </div>
 
+      <h4>${window.icon("sparkles")} Apparence</h4>
+      <div class="chip-cloud">
+        ${["auto", "light", "dark"].map((m) => `<button class="theme-chip ${getThemeMode() === m ? "selected" : ""}" data-app="${m}">${m === "auto" ? "Auto (système)" : m === "light" ? "Clair" : "Sombre"}</button>`).join("")}
+      </div>
+
       <h4>${window.icon("logout")} Compte</h4>
       <div class="card">
         <div class="row-center" style="margin:0">
@@ -125,6 +130,13 @@ window.Profile = (function () {
       })
     );
 
+    el("view").querySelectorAll("[data-app]").forEach((b) =>
+      b.addEventListener("click", () => {
+        setThemeMode(b.dataset.app);
+        start();
+      })
+    );
+
     el("pf-key-edit").addEventListener("click", openKeyForm);
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
     el("pf-reset").addEventListener("click", () => {
@@ -134,6 +146,24 @@ window.Profile = (function () {
         window.App.go("home");
       }
     });
+  }
+
+  function getThemeMode() {
+    try {
+      return localStorage.getItem("color-theme") || "auto";
+    } catch (e) {
+      return "auto";
+    }
+  }
+
+  function setThemeMode(mode) {
+    try {
+      if (mode === "auto") localStorage.removeItem("color-theme");
+      else localStorage.setItem("color-theme", mode);
+    } catch (e) {}
+    if (mode === "auto") document.documentElement.removeAttribute("data-app-theme");
+    else document.documentElement.setAttribute("data-app-theme", mode);
+    if (typeof window.__applyTheme === "function") window.__applyTheme();
   }
 
   function renderLevelPicker(current) {
