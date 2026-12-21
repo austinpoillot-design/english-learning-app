@@ -1,99 +1,183 @@
 window.Flashcards = (function () {
-  let deck = [];
-  let index = 0;
-  let revealed = false;
+  let queue = [];
+  let done = 0;
+  let total = 0;
+  let firstTry = 0;
+  let attempts = 0;
+  let current = null;
+  let feedback = null;
+  let missed = new Set();
 
   function el(id) {
     return document.getElementById(id);
   }
 
   function esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    return String(s).replace(/[&<>\"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function buildDeck(level) {
-    const today = window.Storage.today();
-    const base = window.CONTENT.vocabulary
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function normalize(s) {
+    return String(s)
+      .toLowerCase()
+      .trim()
+      .replace(/[.!?,;:"']/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function accepts(entry, input) {
+    const n = normalize(input);
+    if (!n) return false;
+    const full = normalize(entry.en);
+    const bare = full.replace(/^to /, "");
+    return n === full || (bare && n === bare);
+  }
+
+  function allWords(level) {
+    return window.CONTENT.vocabulary
       .filter((w) => w.level === level)
       .concat(window.Storage.getCustomWords());
-    return base
-      .filter((w) => {
-        const card = window.Storage.getSrsCard(w.en);
-        return card.due <= today;
-      })
-      .sort((a, b) => window.Storage.getSrsCard(a.en).due - window.Storage.getSrsCard(b.en).due);
+  }
+
+  function buildSession(level) {
+    const today = window.Storage.today();
+    const words = allWords(level);
+    const seen = words.filter((w) => window.Storage.getSrsCard(w.en).reviews > 0);
+    const fresh = words.filter((w) => window.Storage.getSrsCard(w.en).reviews === 0);
+    return shuffle(shuffle(fresh).slice(0, 5).concat(shuffle(seen).filter((w) => window.Storage.getSrsCard(w.en).due <= today).slice(0, 12)));
+  }
+
+  function pickMode() {
+    return Math.random() < 0.5 ? "type" : "mcq";
+  }
+
+  function mcqOptions(word) {
+    const distractors = shuffle(allWords(window.Storage.load().level).filter((w) => w.en !== word.en && w.fr !== word.fr))
+      .slice(0, 3)
+      .map((w) => w.fr);
+    return shuffle([word.fr].concat(distractors));
   }
 
   function start(level) {
-    deck = buildDeck(level);
-    index = 0;
-    if (!deck.length) {
+    queue = buildSession(level);
+    missed = new Set();
+    done = 0;
+    total = queue.length;
+    firstTry = 0;
+    attempts = 0;
+    feedback = null;
+    if (!queue.length) {
       el("view").innerHTML = `
         <div class="card center">
-          <h3>Aucune carte à réviser 🎉</h3>
-          <p class="muted">Toutes les cartes de ce niveau sont à jour. Reviens demain, ou révise un autre niveau.</p>
+          <h3>Aucune révision aujourd'hui 🎉</h3>
+          <p class="muted">Tout est à jour pour ce niveau. Reviens demain, ou travaille avec le quiz, la grammaire ou Pip !</p>
         </div>`;
       return;
     }
-    revealed = false;
+    next();
+  }
+
+  function next() {
+    if (!queue.length) return finishSession();
+    const word = queue.shift();
+    current = { word, mode: missed.has(word.en) ? "type" : pickMode(), first: !missed.has(word.en) };
+    feedback = null;
     render();
   }
 
   function render() {
-    const word = deck[index];
-    const card = window.Storage.getSrsCard(word.en);
+    const word = current.word;
+    const input = current.mode === "type";
     el("view").innerHTML = `
-      <div class="progress-line"><div class="progress-fill" style="width:${(index / deck.length) * 100}%"></div></div>
-      <p class="muted small">Carte ${index + 1}/${deck.length} · Boîte SRS ${card.box}/5</p>
-      <div class="flashcard ${revealed ? "revealed" : ""}" id="flashcard">
-        <p class="fc-en">${esc(word.en)}</p>
-        ${revealed ? `<p class="fc-fr">${esc(word.fr)}</p>` : `<p class="fc-hint muted">Clique la carte ou le bouton pour révéler</p>`}
+      <div class="progress-line"><div class="progress-fill" style="width:${total ? (done / total) * 100 : 100}%"></div></div>
+      <p class="muted small">Révision ${done + 1}/${total} · ${input ? "traduis en anglais" : "choisis la bonne traduction"}</p>
+      <div class="flashcard" id="fc-card">
+        ${input
+          ? `<p class="fc-fr">${esc(word.fr)}</p><p class="fc-hint muted">Écris le mot anglais</p>`
+          : `<p class="fc-en">${esc(word.en)}</p><p class="fc-hint muted">Que signifie ce mot ?</p>`}
       </div>
       <div class="row-center">
-        <button class="btn btn-ico" id="fc-speak" title="Écouter">🔊</button>
-        ${revealed
-          ? `<button class="btn danger" id="fc-no">✗ Je ne savais pas</button>
-             <button class="btn success" id="fc-yes">✓ Je savais</button>`
-          : `<button class="btn primary" id="fc-reveal">Révéler la traduction</button>`}
+        ${input ? "" : `<button class="btn btn-ico" id="fc-speak" title="Écouter">🔊</button>`}
       </div>
-      <p class="muted small center" id="fc-progress-note">${deck.length - index} carte(s) restante(s) aujourd'hui</p>`;
+      ${feedback ? renderFeedback() : input ? `
+      <form id="fc-form" class="chat-form">
+        <input type="text" id="fc-input" class="text-input wide" placeholder="Ta réponse…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button type="submit" class="btn primary">Valider</button>
+      </form>` : `
+      <div class="gr-options" id="fc-options">
+        ${mcqOptions(word).map((o) => `<button class="btn opt" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}
+      </div>`}
+      <p class="muted small center">${total - done} carte(s) restante(s)</p>`;
 
-    el("flashcard").addEventListener("click", () => {
-      if (!revealed) {
-        revealed = true;
-        render();
-      }
-    });
-    el("fc-speak").addEventListener("click", () => window.Speech.speakSmart(word.en));
-    if (revealed) {
-      el("fc-yes").addEventListener("click", () => grade(true));
-      el("fc-no").addEventListener("click", () => grade(false));
-    } else {
-      el("fc-reveal").addEventListener("click", () => {
-        revealed = true;
-        render();
+    if (feedback) {
+      el("fc-next").addEventListener("click", () => next());
+    } else if (input) {
+      el("fc-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        grade(el("fc-input").value);
       });
+      el("fc-input").focus();
+    } else {
+      el("fc-speak").addEventListener("click", () => window.Speech.speakSmart(word.en));
+      el("fc-options").querySelectorAll("[data-opt]").forEach((b) =>
+        b.addEventListener("click", () => grade(b.dataset.opt))
+      );
     }
   }
 
-  function grade(remembered) {
-    window.Storage.updateSrsCard(deck[index].en, remembered);
-    window.Storage.addXp(remembered ? 5 : 2);
-    window.Storage.addStat("flashcards");
-    index++;
-    if (index < deck.length) {
-      revealed = false;
-      render();
-      window.App.refreshHeader();
+  function renderFeedback() {
+    const ok = feedback.correct;
+    return `
+      <div class="feedback ${ok ? "good" : "bad"}" style="padding:10px 14px">
+        <p><strong>${ok ? "✓ Exact !" : "✗ Presque…"}</strong> <span class="pip-face">${window.icon(ok ? "pip" : "pip-wait")}</span></p>
+        <p class="small"><strong>${esc(feedback.word.en)}</strong> — ${esc(feedback.word.fr)}</p>
+      </div>
+      <div class="row-center" style="margin-top:10px">
+        <button class="btn primary" id="fc-next">Suivant →</button>
+      </div>`;
+  }
+
+  function grade(answer) {
+    const word = current.word;
+    const ok = accepts(word, answer);
+    attempts++;
+    if (ok && current.first) firstTry++;
+    window.Storage.updateSrsCard(word.en, ok);
+    if (ok) {
+      window.Storage.addXp(current.first ? 5 : 2);
+      done++;
+      window.Storage.addStat("flashcards");
+      feedback = { correct: true, word };
     } else {
-      window.Storage.addXp(10);
-      window.App.refreshHeader();
-      el("view").innerHTML = `
-        <div class="card center">
-          <h3>Séance terminée 💪</h3>
-          <p class="muted">${deck.length} cartes révisées. Les cartes oubliées reviendront demain.</p>
-        </div>`;
+      window.Storage.addXp(current.first ? 2 : 0);
+      missed.add(word.en);
+      queue.push(word);
+      total++;
+      feedback = { correct: false, word };
     }
+    render();
+    window.App.refreshHeader();
+  }
+
+  function finishSession() {
+    window.Storage.addXp(10);
+    window.App.refreshHeader();
+    const pct = attempts ? Math.round((firstTry / attempts) * 100) : 0;
+    el("view").innerHTML = `
+      <div class="card center">
+        <p class="win-pip">${window.icon("pip-star")}</p>
+        <h3 class="win-title">Séance terminée !</h3>
+        <p class="muted">${done} carte(s) revues · ${firstTry}/${attempts} du premier coup (${pct}%)</p>
+        <p class="muted small">Les mots ratés reviendront plus souvent — l'app a tout enregistré.</p>
+      </div>`;
   }
 
   return { start };

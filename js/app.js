@@ -10,7 +10,7 @@
   const NAV_ITEMS = [
     { view: "home", label: "Accueil", icon: "home" },
     { view: "dictionary", label: "Dictionnaire", icon: "dictionary" },
-    { view: "vocab", label: "Flashcards", icon: "flashcards" },
+    { view: "vocab", label: "Révision", icon: "flashcards" },
     { view: "quiz", label: "Quiz", icon: "quiz" },
     { view: "grammar", label: "Grammaire", icon: "grammar" },
     { view: "listening", label: "Écoute", icon: "listening" },
@@ -25,7 +25,7 @@
   const TABS = [
     { view: "home", label: "Accueil", icon: "home" },
     { view: "dictionary", label: "Dico", icon: "dictionary" },
-    { view: "vocab", label: "Cartes", icon: "flashcards" },
+    { view: "vocab", label: "Révision", icon: "flashcards" },
     { view: "quiz", label: "Quiz", icon: "quiz" }
   ];
 
@@ -42,7 +42,7 @@
 
   const HOME_MODULES = [
     { view: "dictionary", label: "Dictionnaire", icon: "dictionary", acc: "acc-lav", tag: "définitions · audio natif" },
-    { view: "vocab", label: "Flashcards", icon: "flashcards", acc: "acc-mint", tag: "révision espacée" },
+    { view: "vocab", label: "Révision", icon: "flashcards", acc: "acc-mint", tag: "test auto-corrigé" },
     { view: "quiz", label: "Quiz", icon: "quiz", acc: "acc-sky", tag: "QCM · trous · paires" },
     { view: "grammar", label: "Grammaire", icon: "grammar", acc: "acc-peach", tag: "leçons + exercices" },
     { view: "listening", label: "Écoute", icon: "listening", acc: "acc-pink", tag: "compréhension orale" },
@@ -53,7 +53,7 @@
   ];
 
   const ACTIVITY_LABELS = {
-    dictionary: "Dictionnaire", vocab: "Flashcards", quiz: "Quiz", grammar: "Grammaire",
+    dictionary: "Dictionnaire", vocab: "Révision", quiz: "Quiz", grammar: "Grammaire",
     listening: "Écoute", dictation: "Dictée", speaking: "Prononciation", reading: "Lecture",
     tutor: "Tuteur IA", progress: "Progrès", profile: "Profil", home: "Accueil"
   };
@@ -310,7 +310,7 @@
       </div>
       <div class="stat-grid">
         <div class="card stat"><p class="big">${st.quiz}</p><p class="muted">questions de quiz</p></div>
-        <div class="card stat"><p class="big">${st.flashcards}</p><p class="muted">cartes révisées</p></div>
+        <div class="card stat"><p class="big">${st.flashcards}</p><p class="muted">révisions</p></div>
         <div class="card stat"><p class="big">${st.grammar}</p><p class="muted">exos grammaire/lecture</p></div>
         <div class="card stat"><p class="big">${st.listening}</p><p class="muted">écoute/prononciation</p></div>
         <div class="card stat"><p class="big">${st.dictation || 0}</p><p class="muted">dictées</p></div>
