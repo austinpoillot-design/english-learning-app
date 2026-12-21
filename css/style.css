@@ -2232,10 +2232,19 @@ body[data-view="onboarding"] .view {
   clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
 
-.tile-lav { background: var(--lavender); }
-.tile-butter { background: var(--butter); }
-.tile-sky { background: var(--sky); }
-.tile-mint { background: var(--mint); }
+.tile-lav { background: #CBB3E6; }
+.tile-butter { background: #FFCB1F; }
+.tile-sky { background: #9CCBF2; }
+.tile-mint { background: #45C98B; }
+.tile-pink { background: #F26B93; }
+.tile-peach { background: #F5882E; }
+.tile-teal { background: #2EC4B6; }
+.tile-indigo { background: #5B7FF2; }
+.tile-accent { background: #2438B8; }
+
+.tl-accent .tile-label {
+  color: #F7F1E5;
+}
 
 .tile-label {
   font-family: var(--font-display);

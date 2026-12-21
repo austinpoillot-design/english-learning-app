@@ -41,15 +41,15 @@
   ];
 
   const HOME_MODULES = [
-    { view: "dictionary", label: "Dictionnaire", icon: "dictionary", acc: "acc-lav", tag: "définitions · audio natif" },
-    { view: "vocab", label: "Révision", icon: "flashcards", acc: "acc-mint", tag: "test auto-corrigé" },
-    { view: "quiz", label: "Quiz", icon: "quiz", acc: "acc-sky", tag: "QCM · trous · paires" },
-    { view: "grammar", label: "Grammaire", icon: "grammar", acc: "acc-peach", tag: "leçons + exercices" },
-    { view: "listening", label: "Écoute", icon: "listening", acc: "acc-pink", tag: "compréhension orale" },
-    { view: "dictation", label: "Dictée", icon: "dictation", acc: "acc-butter", tag: "écris ce que tu entends" },
-    { view: "speaking", label: "Prononciation", icon: "speaking", acc: "acc-mint", tag: "score de précision" },
-    { view: "reading", label: "Lecture", icon: "reading", acc: "acc-sky", tag: "textes gradués" },
-    { view: "tutor", label: "Tuteur IA", icon: "tutor", acc: "acc-peach", tag: "personnalisé · bêta" }
+    { view: "dictionary", label: "Dictionnaire", icon: "dictionary", acc: "acc-lav", tag: "définitions · audio natif", tl: "tl-lav" },
+    { view: "vocab", label: "Révision", icon: "flashcards", acc: "acc-mint", tag: "test auto-corrigé", tl: "tl-butter" },
+    { view: "quiz", label: "Quiz", icon: "quiz", acc: "acc-sky", tag: "QCM · trous · paires", tl: "tl-sky" },
+    { view: "grammar", label: "Grammaire", icon: "grammar", acc: "acc-peach", tag: "leçons + exercices", tl: "tl-mint" },
+    { view: "listening", label: "Écoute", icon: "listening", acc: "acc-pink", tag: "compréhension orale", tl: "tl-pink" },
+    { view: "dictation", label: "Dictée", icon: "dictation", acc: "acc-butter", tag: "écris ce que tu entends", tl: "tl-peach" },
+    { view: "speaking", label: "Prononciation", icon: "speaking", acc: "acc-mint", tag: "score de précision", tl: "tl-teal" },
+    { view: "reading", label: "Lecture", icon: "reading", acc: "acc-sky", tag: "textes gradués", tl: "tl-indigo" },
+    { view: "tutor", label: "Tuteur IA", icon: "tutor", acc: "acc-peach", tag: "personnalisé · bêta", tl: "tl-accent" }
   ];
 
   const ACTIVITY_LABELS = {
@@ -209,7 +209,6 @@
     const daily = s.dailyXp && s.dailyXp.date === window.Storage.today() ? s.dailyXp.xp : 0;
     const goal = window.Storage.dailyGoalXp();
     const pct = Math.min(100, Math.round((daily / goal) * 100));
-    const tileColors = ["tile-lav", "tile-butter", "tile-sky", "tile-mint"];
 
     el("view").innerHTML = `
       <div class="home-top">
@@ -239,8 +238,8 @@
 
       <div class="tile-grid">
         ${HOME_MODULES.map(
-          (m, i) => `
-        <a class="tile ${tileColors[i % tileColors.length]}" href="#" data-go="${m.view}">
+          (m) => `
+        <a class="tile ${m.tl}" href="#" data-go="${m.view}">
           <span class="tile-label">${m.label}</span>
           <span class="fold"></span>
         </a>`
