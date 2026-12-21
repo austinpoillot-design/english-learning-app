@@ -2232,15 +2232,15 @@ body[data-view="onboarding"] .view {
   clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
 
-.tile-lav { background: #CBB3E6; }
-.tile-butter { background: #FFCB1F; }
-.tile-sky { background: #9CCBF2; }
-.tile-mint { background: #45C98B; }
-.tile-pink { background: #F26B93; }
-.tile-peach { background: #F5882E; }
-.tile-teal { background: #2EC4B6; }
-.tile-indigo { background: #5B7FF2; }
-.tile-accent { background: #2438B8; }
+.tl-lav { background: #CBB3E6; }
+.tl-butter { background: #FFCB1F; }
+.tl-sky { background: #9CCBF2; }
+.tl-mint { background: #45C98B; }
+.tl-pink { background: #F26B93; }
+.tl-peach { background: #F5882E; }
+.tl-teal { background: #2EC4B6; }
+.tl-indigo { background: #5B7FF2; }
+.tl-accent { background: #2438B8; }
 
 .tl-accent .tile-label {
   color: #F7F1E5;
