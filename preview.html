@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aperçu DA — Learn English × Folio V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --creme: #F7F1E5;
+    --encre: #161616;
+    --bleu: #2438B8;
+    --orange: #F5882E;
+    --lilas: #CBB3E6;
+    --jaune: #FFCB1F;
+    --ciel: #9CCBF2;
+    --vert: #45C98B;
+    --rose: #F26B93;
+    --ombre: rgba(22, 22, 22, 0.9);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    background: #26231e;
+    color: #efe9dc;
+    padding: 34px 18px 80px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-family: Anton, sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: 0.01em; text-transform: uppercase; }
+  .sub { opacity: 0.75; margin: 8px 0 30px; max-width: 720px; line-height: 1.5; }
+  h2 { font-family: Anton, sans-serif; text-transform: uppercase; font-size: 1.15rem; letter-spacing: 0.06em; margin: 46px 0 16px; color: var(--jaune); }
+
+  /* ---------- planche marque ---------- */
+  .board {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;
+    background: var(--creme); color: var(--encre);
+    border-radius: 18px; padding: 22px;
+  }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sw { width: 108px; border-radius: 12px; overflow: hidden; border: 2px solid var(--encre); }
+  .sw .c { height: 64px; }
+  .sw .l { padding: 7px 9px; font-size: 0.72rem; line-height: 1.35; background: #fff; }
+  .sw .l b { display: block; font-size: 0.8rem; }
+  .typo {
+    flex: 1; min-width: 260px; border: 2px dashed var(--encre); border-radius: 12px;
+    padding: 18px; display: flex; flex-direction: column; gap: 6px; justify-content: center;
+  }
+  .typo .anton { font-family: Anton, sans-serif; font-size: 2.6rem; text-transform: uppercase; line-height: 1.05; }
+  .typo .dm { font-size: 0.95rem; opacity: 0.85; }
+  .signature { flex-basis: 100%; font-size: 0.9rem; opacity: 0.8; }
+
+  /* ---------- rangée de maquettes ---------- */
+  .row { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
+  .phone {
+    width: 330px; border-radius: 38px; padding: 12px;
+    background: #111; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    flex-shrink: 0;
+  }
+  .screen {
+    border-radius: 28px; overflow: hidden; height: 640px;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .cap { text-align: center; font-size: 0.85rem; opacity: 0.8; margin-top: 12px; }
+
+  /* fond accueil : grain riso + quadrillage */
+  .grain {
+    background-color: var(--creme);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(22,22,22,0.055) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(22,22,22,0.055) 0 1px, transparent 1px 26px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+  .plain { background: var(--creme); }
+
+  /* ---------- maquette accueil ---------- */
+  .m-head { padding: 18px 18px 6px; display: flex; justify-content: space-between; align-items: center; }
+  .m-logo { font-family: Anton, sans-serif; font-size: 1.25rem; text-transform: uppercase; color: var(--encre); }
+  .m-logo span { color: var(--bleu); }
+  .m-chip { font-size: 0.72rem; font-weight: 700; background: var(--encre); color: var(--creme); border-radius: 999px; padding: 5px 10px; }
+  .m-title { font-family: Anton, sans-serif; font-size: 2rem; text-transform: uppercase; line-height: 1.02; color: var(--encre); padding: 10px 18px 2px; }
+  .m-title em { font-style: normal; color: var(--bleu); }
+  .m-sub { font-size: 0.85rem; padding: 0 18px; color: rgba(22,22,22,0.65); }
+  .m-body { flex: 1; overflow: hidden; padding: 14px 18px 10px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* fiche avec coin plié */
+  .fiche {
+    position: relative; background: #fffdf7; border: 2px solid var(--encre);
+    border-radius: 14px; padding: 13px 15px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .fiche .fold {
+    position: absolute; top: -2px; right: -2px; width: 0; height: 0;
+    border-top: 20px solid rgba(22,22,22,0.18); border-left: 20px solid transparent;
+  }
+  .fiche .t { font-family: Anton, sans-serif; font-size: 1.02rem; text-transform: uppercase; letter-spacing: 0.02em; }
+  .fiche .n { font-size: 0.78rem; font-weight: 700; color: rgba(22,22,22,0.6); }
+  .fiche.lilas { background: var(--lilas); }
+  .fiche.jaune { background: var(--jaune); }
+  .fiche.ciel { background: var(--ciel); }
+
+  .stack { position: relative; border: none; clip-path: none; padding: 0; height: 84px; }
+  .stack .sheet {
+    position: absolute; left: 8px; right: 8px; background: #fffdf7; border: 2px solid var(--encre); border-radius: 12px;
+    height: 64px; top: 12px;
+  }
+  .stack .sheet.s2 { transform: rotate(1.2deg); top: 7px; opacity: 0.85; }
+  .stack .sheet.s3 { transform: rotate(-1.6deg); top: 2px; opacity: 0.6; }
+  .stack .top {
+    position: absolute; left: 0; right: 0; top: 6px; background: var(--lilas); border: 2px solid var(--encre);
+    border-radius: 12px; height: 66px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 15px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  }
+  .stack .top .t { font-family: Anton, sans-serif; text-transform: uppercase; font-size: 1.05rem; }
+  .stack .top .n { font-size: 0.78rem; font-weight: 700; color: rgba(22,22,22,0.65); }
+
+  .cta {
+    display: block; text-align: center; background: var(--orange); color: var(--encre);
+    font-family: Anton, sans-serif; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 0.04em;
+    border: 2px solid var(--encre); border-radius: 999px; padding: 13px; margin: 4px 18px 16px;
+    box-shadow: 3px 3px 0 var(--encre);
+  }
+  .m-tabbar { display: flex; border-top: 2px solid var(--encre); background: var(--creme); }
+  .m-tab { flex: 1; text-align: center; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 9px 0 11px; color: rgba(22,22,22,0.55); }
+  .m-tab.on { color: var(--bleu); }
+  .m-tab .dot { display: block; width: 22px; height: 5px; border-radius: 3px; background: var(--bleu); margin: 3px auto 0; opacity: 0; }
+  .m-tab.on .dot { opacity: 1; }
+
+  /* ---------- maquette exercice (calme) ---------- */
+  .q-word { font-family: Anton, sans-serif; font-size: 2.6rem; text-transform: uppercase; text-align: center; color: var(--encre); padding: 30px 18px 4px; }
+  .q-sub { text-align: center; font-size: 0.85rem; color: rgba(22,22,22,0.6); padding-bottom: 14px; }
+  .q-card {
+    margin: 0 18px 10px; background: #fffdf7; border: 2px solid var(--encre); border-radius: 14px;
+    padding: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .q-card .k { font-size: 0.7rem; color: rgba(22,22,22,0.45); font-weight: 700; }
+  .q-card.sel { background: var(--ciel); box-shadow: 3px 3px 0 var(--encre); }
+  .q-verify { background: var(--orange); box-shadow: 3px 3px 0 var(--encre); margin: 8px 18px 16px; }
+  .pip-mini { display: flex; align-items: center; gap: 8px; padding: 6px 18px 0; font-size: 0.78rem; color: rgba(22,22,22,0.65); }
+
+  /* ---------- maquette réussite ---------- */
+  .win-badge {
+    margin: 26px auto 8px; width: 92px; height: 92px; border-radius: 50%;
+    background: var(--vert); border: 2px solid var(--encre); display: grid; place-items: center;
+    font-size: 2.2rem;
+  }
+  .win-title { font-family: Anton, sans-serif; font-size: 2.2rem; text-transform: uppercase; text-align: center; color: var(--bleu); }
+  .win-sub { text-align: center; font-size: 0.9rem; padding: 6px 24px 0; color: rgba(22,22,22,0.7); }
+  .win-card { margin: 18px 18px 0; background: #fffdf7; border: 2px solid var(--encre); border-radius: 14px; padding: 16px; text-align: center; }
+  .win-card .en { font-family: Anton, sans-serif; font-size: 1.7rem; text-transform: uppercase; }
+  .win-card .fr { font-size: 0.9rem; color: rgba(22,22,22,0.6); margin-top: 3px; }
+  .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; opacity: 0.9; }
+  .rule {
+    margin-top: 26px; background: rgba(247, 241, 229, 0.08); border: 1px solid rgba(247, 241, 229, 0.25);
+    border-radius: 14px; padding: 18px 20px; font-size: 0.92rem; line-height: 1.6;
+  }
+  .rule b { color: var(--jaune); }
+  .note { margin-top: 14px; font-size: 0.85rem; opacity: 0.7; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Aperçu — Learn English <span style="color:var(--orange)">×</span> Folio V2</h1>
+  <p class="sub">Simulation de la direction artistique de ton folio appliquée à l'app. <strong>Rien n'est changé dans l'app</strong> : cette page est une simple prévisualisation statique pour valider le rendu avant d'implémenter.</p>
+
+  <h2>1 · La marque</h2>
+  <div class="board">
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#F7F1E5"></div><div class="l"><b>Crème</b>#F7F1E5 · fond</div></div>
+      <div class="sw"><div class="c" style="background:#161616"></div><div class="l"><b>Encre</b>#161616 · texte</div></div>
+      <div class="sw"><div class="c" style="background:#2438B8"></div><div class="l"><b>Bleu</b>#2438B8 · marque, Pip</div></div>
+      <div class="sw"><div class="c" style="background:#F5882E"></div><div class="l"><b>Orange</b>#F5882E · action</div></div>
+      <div class="sw"><div class="c" style="background:#CBB3E6"></div><div class="l"><b>Lilas</b>dossier</div></div>
+      <div class="sw"><div class="c" style="background:#FFCB1F"></div><div class="l"><b>Jaune</b>dossier</div></div>
+      <div class="sw"><div class="c" style="background:#9CCBF2"></div><div class="l"><b>Ciel</b>dossier</div></div>
+      <div class="sw"><div class="c" style="background:#45C98B"></div><div class="l"><b>Vert</b>juste</div></div>
+      <div class="sw"><div class="c" style="background:#F26B93"></div><div class="l"><b>Rose</b>à revoir</div></div>
+    </div>
+    <div class="typo">
+      <div class="anton">Speak up!</div>
+      <div class="dm"><strong>Anton</strong> pour les titres et les mots · <strong>DM Sans</strong> pour tout le reste</div>
+      <div class="dm">Signature graphique : <strong>le coin plié</strong> — chaque fiche de mot a un coin relevé, la pile s'épaissit à mesure que tu apprends.</div>
+    </div>
+    <div class="signature"><strong>La règle du folio :</strong> « Fête autour, calme pendant » — grain riso + quadrillage sur l'accueil et les couvertures ; pendant un exercice, fond uni, une question, une action.</div>
+  </div>
+
+  <h2>2 · Accueil — « fête autour »</h2>
+  <div class="row">
+    <div class="phone"><div class="screen grain">
+      <div class="m-head"><div class="m-logo">Learn <span>English</span></div><div class="m-chip">🔥 6 j</div></div>
+      <div class="m-title">Ta pile<br /><em>s'épaissit</em></div>
+      <div class="m-sub">39 mots en poche · objectif du jour : 10 min</div>
+      <div class="m-body">
+        <div class="fiche lilas"><div><div class="t">Voyage</div><div class="n">24 mots</div></div><div class="fold"></div></div>
+        <div class="fiche jaune"><div><div class="t">Cuisine</div><div class="n">10 mots</div></div><div class="fold"></div></div>
+        <div class="fiche ciel"><div><div class="t">Sport</div><div class="n">5 mots</div></div><div class="fold"></div></div>
+        <div class="fiche stack">
+          <div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet"></div>
+          <div class="top"><div class="t">Réviser</div><div class="n">8 dues</div></div>
+        </div>
+      </div>
+      <div class="cta">Réviser 5 minutes</div>
+      <div class="m-tabbar"><div class="m-tab on">Accueil<i class="dot"></i></div><div class="m-tab">Mes mots<i class="dot"></i></div><div class="m-tab">Exercices<i class="dot"></i></div><div class="m-tab">Profil<i class="dot"></i></div></div>
+    </div></div>
+
+    <div class="phone"><div class="screen plain">
+      <div class="m-head"><div class="m-logo">Learn <span>English</span></div><div class="m-chip">Quiz · A2</div></div>
+      <div class="q-word">« Valise »</div>
+      <div class="q-sub">Choisis le mot anglais.</div>
+      <div class="pip-mini">🔵 Pip te regarde faire — prends ton temps.</div>
+      <div class="m-body" style="gap:10px">
+        <div class="q-card"><span>Suitcase</span><span class="k">A</span></div>
+        <div class="q-card sel"><span>Briefcase</span><span class="k">B</span></div>
+        <div class="q-card"><span>Backpack</span><span class="k">C</span></div>
+      </div>
+      <div class="cta q-verify">Vérifier</div>
+      <div class="m-tabbar"><div class="m-tab">Accueil<i class="dot"></i></div><div class="m-tab">Mes mots<i class="dot"></i></div><div class="m-tab on">Exercices<i class="dot"></i></div><div class="m-tab">Profil<i class="dot"></i></div></div>
+    </div></div>
+
+    <div class="phone"><div class="screen grain">
+      <div class="confetti">
+        <i style="background:#F5882E; left:12%; top:8%; transform:rotate(20deg)"></i>
+        <i style="background:#45C98B; left:28%; top:4%; transform:rotate(-15deg)"></i>
+        <i style="background:#2438B8; left:72%; top:6%; transform:rotate(30deg)"></i>
+        <i style="background:#F26B93; left:86%; top:12%; transform:rotate(-25deg)"></i>
+        <i style="background:#FFCB1F; left:50%; top:3%; transform:rotate(10deg)"></i>
+      </div>
+      <div class="win-badge">✓</div>
+      <div class="win-title">Nice one!</div>
+      <div class="win-sub">Ta pile Voyage grandit : 25 mots.</div>
+      <div class="win-card"><div class="en">suitcase</div><div class="fr">valise</div></div>
+      <div style="flex:1"></div>
+      <div class="cta" style="background:var(--bleu); color:#fff">Continuer</div>
+      <div class="m-tabbar"><div class="m-tab on">Accueil<i class="dot"></i></div><div class="m-tab">Mes mots<i class="dot"></i></div><div class="m-tab">Exercices<i class="dot"></i></div><div class="m-tab">Profil<i class="dot"></i></div></div>
+    </div></div>
+  </div>
+  <p class="cap">De gauche à droite : Accueil (grain + quadrillage, piles par dossier) · Exercice (fond uni, une question, une action) · Réussite (retour de la fête, fiche ajoutée à la pile).</p>
+
+  <h2>3 · Ce que ça change concrètement</h2>
+  <div class="rule">
+    <b>Typographie</b> — Fraunces/Sora remplacées par <b>Anton</b> (titres, mots anglais en très grand, tout en capitales) + <b>DM Sans</b> (texte courant).<br />
+    <b>Couleurs</b> — Le violet lavande disparaît au profit du <b>bleu marque #2438B8</b> ; les pastilles des dossiers deviennent lilas / jaune / ciel ; vert = correct, rose = à revoir (quiz, dictée, prononciation).<br />
+    <b>Signature</b> — Le <b>coin plié</b> sur chaque carte/fiche (accueil, dossiers, résultats) remplace les arrondis uniformes actuels.<br />
+    <b>Métaphore</b> — La progression devient une <b>pile de fiches</b> : le dashboard regroupe tes dossiers (thèmes de l'onboarding) avec le nombre de mots, et la pile visible s'épaissit.<br />
+    <b>Tempo</b> — Accueil vivant (grain, quadrillage, confettis) ; écran d'exercice volontairement <b>calme et vide</b> : une question, trois choix, un bouton.<br />
+    <b>Pip</b> — La mascotte bleue accompagne les moments clés (content / hésitant / fier). Dans l'aperçu j'ai mis un simple rond bleu en attendant qu'on reproduise Pip en SVG (ou que tu me fournisses les fichiers du folio en haute qualité).
+  </div>
+  <p class="note">Page d'aperçu uniquement — l'app en ligne reste inchangée. Si tu valides, l'implémentation se fera étape par étape (typo → couleurs → coin plié → piles → Pip) pour pouvoir revenir en arrière à tout moment.</p>
+</div>
+</body>
+</html>
