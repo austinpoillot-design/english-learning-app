@@ -8,12 +8,20 @@ window.Reading = (function () {
   }
 
   function textsFor(level) {
-    const texts = window.CONTENT.reading.filter((t) => t.level === level);
-    return texts.length ? texts : window.CONTENT.reading.filter((t) => t.level === "A2");
+    return window.CONTENT.reading.filter((t) => t.level === level);
   }
 
   function start(level) {
     const texts = textsFor(level);
+    if (!texts.length) {
+      el("view").innerHTML = `
+        <h2>📖 Lecture</h2>
+        <div class="card center">
+          <h3>Pas encore de texte pour le niveau ${level}</h3>
+          <p class="muted">Les lectures pour ce niveau arrivent bientôt. En attendant, essaie les quiz, la grammaire ou les dictées !</p>
+        </div>`;
+      return;
+    }
     el("view").innerHTML = `
       <h2>📖 Lecture</h2>
       <p class="muted">Lis le texte, puis réponds aux questions de compréhension. Clique sur un mot pour le chercher dans le dictionnaire.</p>

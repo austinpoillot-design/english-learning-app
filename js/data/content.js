@@ -415,6 +415,17 @@ window.CONTENT = {
 
   reading: [
     {
+      level: "A1",
+      title: "My Day with Oscar",
+      text: "Hello! My name is Leo. I have a dog. His name is Oscar. Oscar is small and white. Every morning, we walk in the park. Oscar runs and plays with his ball. He likes the park very much. After the park, we go home. Oscar drinks water and sleeps. He is a happy dog.",
+      questions: [
+        { question: "What animal does Leo have?", options: ["A cat", "A dog", "A bird", "A horse"], answer: "A dog" },
+        { question: "What is Oscar like?", options: ["Big and black", "Small and white", "Old and slow", "Small and brown"], answer: "Small and white" },
+        { question: "Where do Leo and Oscar go every morning?", options: ["To school", "To the park", "To the shop", "To the beach"], answer: "To the park" },
+        { question: "What does Oscar do after the park?", options: ["He eats bread", "He drinks water and sleeps", "He plays with a cat", "He runs again"], answer: "He drinks water and sleeps" }
+      ]
+    },
+    {
       level: "A2",
       title: "A Trip to Brighton",
       text: "Last Saturday, Emma and her brother Tom decided to visit Brighton. They took the early train from London and arrived at nine o'clock. The weather was sunny, so they walked along the beach and ate fish and chips on the pier. In the afternoon, they visited the Royal Pavilion, a beautiful palace built for King George IV. Tom wanted to swim, but the water was too cold! They caught the evening train back home, tired but happy. \"We should come again in summer,\" Emma said.",
@@ -445,6 +456,17 @@ window.CONTENT = {
         { question: "According to Schwartz, what do people do when facing too many options?", options: ["They decide instantly", "They procrastinate", "They ask for advice", "They buy everything"], answer: "They procrastinate" },
         { question: "What does \"tormented by the thought\" suggest about choosers?", options: ["They are confident", "They regret their decision", "They are happy", "They forget their choice"], answer: "They regret their decision" },
         { question: "How have some retailers responded?", options: ["By expanding their ranges", "By raising prices", "By offering fewer, curated products", "By banning returns"], answer: "By offering fewer, curated products" }
+      ]
+    },
+    {
+      level: "C1",
+      title: "The Economy of Attention",
+      text: "Few commodities are as hotly contested as human attention. In an era of information abundance, platforms no longer sell content; they sell our gaze to advertisers, meticulously optimised through opaque algorithms. Critics argue that this economy corrodes deliberation: headlines are engineered to provoke rather than inform, and outrage travels faster than nuance. Defenders counter that attention-driven models have democratised access to information, subsidising services that consumers would otherwise pay for. What is seldom disputed is the asymmetry of power: individuals yield their attention with scant awareness of its worth, while intermediaries reap considerable profits. Whether regulation, collective bargaining, or technological remedies will redress this imbalance remains one of the defining questions of the digital age.",
+      questions: [
+        { question: "According to the text, what do platforms ultimately sell?", options: ["Content", "Subscriptions", "Users' attention to advertisers", "Advertising space to users"], answer: "Users' attention to advertisers" },
+        { question: "What criticism is levelled at attention-driven media?", options: ["It is too expensive", "It prioritises provocation over information", "It lacks technological innovation", "It appeals only to specialists"], answer: "It prioritises provocation over information" },
+        { question: "What do defenders of the model argue?", options: ["It should be banned", "It has made information freely accessible", "Algorithms are fully transparent", "Attention has no value"], answer: "It has made information freely accessible" },
+        { question: "What asymmetry does the author highlight?", options: ["Advertisers pay users directly", "Individuals undervalue their attention while platforms profit", "Platforms cannot profit from attention", "Users know the exact worth of their data"], answer: "Individuals undervalue their attention while platforms profit" }
       ]
     }
   ],
