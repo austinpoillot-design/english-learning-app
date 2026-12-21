@@ -74,15 +74,11 @@ window.Profile = (function () {
       </div>
       ${themes.length ? `<p class="muted small">Le tuteur IA utilisera : ${esc(themes.join(", "))}.</p>` : ""}
 
-      <h4>${window.icon("key")} Clé IA (Gemini)</h4>
-      <div class="card acc-${window.AI.hasKey() ? "mint" : "butter"}" style="padding:12px 16px">
-        <p class="small ${window.AI.hasKey() ? "" : "muted"}">${
-          window.AI.hasKey()
-            ? "✅ Clé Gemini connectée sur cet appareil"
-            : "Aucune clé — le tuteur IA est en attente (https://aistudio.google.com/apikey)"
-        }
-        <button class="btn link" id="pf-key-edit">${window.AI.hasKey() ? "modifier" : "coller une clé"}</button></p>
-        <div id="pf-key-form"></div>
+      <h4>${window.icon("cpu")} Pip — ton IA</h4>
+      <div class="card acc-lav">
+        <p class="small">💬 <strong>Pip</strong> est ton tuteur IA personnel. Il tourne côté serveur (Supabase + Gemini) : aucune clé à gérer, il est déjà relié à ton compte.</p>
+        <div class="row-center" style="margin:8px 0 0"><button class="btn primary small-btn" id="pf-pip-go">Discuter avec Pip</button></div>
+        <p class="muted small" style="margin-top:8px">Pas encore branché ? Déploie la fonction <strong>ai-chat</strong> : Edge Functions de Supabase → créer « ai-chat » → coller le code de <code>supabase/functions/ai-chat/index.ts</code> → secret <code>GEMINI_API_KEY</code> = ta clé Google AI Studio.</p>
       </div>
 
       <h4>${window.icon("progress")} Sauvegarde cloud</h4>
@@ -150,7 +146,7 @@ window.Profile = (function () {
         renderSyncStatus();
       });
     }
-    el("pf-key-edit").addEventListener("click", openKeyForm);
+    el("pf-pip-go").addEventListener("click", () => window.App.go("tutor"));
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
     el("pf-reset").addEventListener("click", () => {
       if (confirm("Effacer toute ta progression (XP, série, flashcards) ?")) {
@@ -215,22 +211,6 @@ window.Profile = (function () {
         window.App.refreshHeader();
       })
     );
-  }
-
-  function openKeyForm() {
-    el("pf-key-form").innerHTML = `
-      <form id="pf-key-set" class="gr-form">
-        <input type="password" id="pf-key-input" class="text-input" placeholder="Colle ta clé Gemini (AIza…)" autocomplete="off" />
-        <button type="submit" class="btn primary">Enregistrer</button>
-      </form>
-      <p class="muted small">Gratuite sur aistudio.google.com/apikey — stockée sur cet appareil uniquement.</p>`;
-    el("pf-key-set").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const key = el("pf-key-input").value.trim();
-      if (!key) return;
-      window.AI.setKey(key, "gemini");
-      start();
-    });
   }
 
   return { start };

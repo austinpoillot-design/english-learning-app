@@ -11,7 +11,7 @@ window.Storage = (function () {
     srs: {},
     customWords: [],
     mistakes: [],
-    profile: { avatar: "🙂", objective: "", dailyMinutes: 10, themes: [], onboarded: false },
+    profile: { avatar: "🙂", objective: "", dailyMinutes: 10, themes: [], onboarded: false, aiIntroSeen: false },
     dailyXp: { date: "", xp: 0 },
     lastActivity: "",
     updatedAt: 0

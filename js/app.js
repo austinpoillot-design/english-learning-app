@@ -253,8 +253,8 @@
         </div>
         <div class="goal-ring" style="--pct:${pct}">
           <div class="goal-ring-inner">
-            <div class="score">${daily}<span class="goal-sub">/${goal} XP</span></div>
-            <div class="score-label">aujourd'hui</div>
+            <div class="score">${daily}<span class="goal-sub">/${goal}</span></div>
+            <div class="score-xp">XP</div>
           </div>
         </div>
       </div>

@@ -35,6 +35,10 @@ window.Auth = (function () {
     return session && session.user ? session.user.email || "" : "";
   }
 
+  function getAccessToken() {
+    return session ? session.access_token || "" : "";
+  }
+
   function getPseudo() {
     if (!session) return "";
     const meta = session.user.user_metadata || {};
@@ -214,7 +218,7 @@ window.Auth = (function () {
     if (logoutBtn) logoutBtn.addEventListener("click", signOut);
   }
 
-  return { init, setSession, getClient, getUserId, getPseudo, getEmail, isFreshSignup, signOut, configured };
+  return { init, setSession, getClient, getUserId, getEmail, getAccessToken, getPseudo, isFreshSignup, signOut, configured };
 })();
 
 document.addEventListener("DOMContentLoaded", () => window.Auth.init());

@@ -5,10 +5,6 @@ window.Tutor = (function () {
     return document.getElementById(id);
   }
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
   function chatKey() {
     return "ai-chat:" + (window.Auth.getUserId() || "anon");
   }
@@ -35,32 +31,63 @@ window.Tutor = (function () {
   }
 
   function start() {
+    const s = window.Storage.load();
+    if (!s.profile.aiIntroSeen) return renderIntro();
+    renderChatScreen();
+  }
+
+  function renderIntro() {
+    el("view").innerHTML = `
+      <div class="pip-intro">
+        <div class="pip-hero">${window.icon("pip")}</div>
+        <h2 class="pip-title">Salut, moi c'est <span class="hl">Pip</span></h2>
+        <p class="pip-sub">Je suis ta bulle d'anglais personnelle. Je connais ton niveau, tes mots faibles et tes erreurs récentes — et je m'adapte à toi.</p>
+        <div class="pip-points">
+          <div class="card pip-point"><p><strong>🏋️ Exercices sur mesure</strong><span class="muted small"> — générés avec tes mots faibles, corrigés en direct</span></p></div>
+          <div class="card pip-point"><p><strong>💬 Conversation libre</strong><span class="muted small"> — en anglais ou en français, à ton rythme</span></p></div>
+          <div class="card pip-point"><p><strong>🎯 Conseils perso</strong><span class="muted small"> — basés sur tes stats et ton objectif</span></p></div>
+        </div>
+        <button class="btn primary" id="pip-go">${window.icon("sparkles")} Discuter avec Pip</button>
+        <p class="muted small">Pip est déjà connecté à ton compte — aucune clé à configurer. <span class="beta-badge">Bêta</span></p>
+      </div>`;
+    el("pip-go").addEventListener("click", () => {
+      window.Storage.updateProfile({ aiIntroSeen: true });
+      renderChatScreen();
+    });
+  }
+
+  function renderChatScreen() {
     loadHistory();
     el("view").innerHTML = `
-      <h2>🤖 Tuteur IA <span class="beta-badge">Bêta</span></h2>
-      <p class="muted">Un tuteur qui connaît ton niveau (${window.Storage.load().level}), tes mots faibles et tes erreurs récentes.</p>
-      <div id="tutor-key-zone"></div>
-      <div id="tutor-chat" class="chat-window"></div>
-      <div class="chat-chips">
-        <button class="btn chip" data-p="Génère-moi un petit exercice avec mes mots faibles, puis corrige ma réponse.">🏋️ Exercice perso</button>
-        <button class="btn chip" data-p="Fais-moi une petite conversation en anglais adaptée à mon niveau.">💬 Conversation</button>
-        <button class="btn chip" data-p="Explique-moi une règle de grammaire utile pour mon niveau, avec des exemples.">📚 Règle du jour</button>
-        <button class="btn chip" data-p="Donne-moi un conseil personnalisé pour progresser selon mes stats.">🎯 Conseil perso</button>
-      </div>
-      <form id="tutor-form" class="chat-form">
-        <input type="text" id="tutor-input" class="text-input wide" placeholder="Écris en anglais ou en français…" autocomplete="off" />
-        <button type="submit" class="btn primary">Envoyer</button>
-        <button type="button" class="btn btn-ico" id="tutor-clear" title="Effacer la conversation">🗑</button>
-      </form>`;
+      <div class="tutor-full">
+        <div class="tutor-head">
+          <span class="pip-chip">${window.icon("pip")}</span>
+          <div class="tutor-head-txt">
+            <strong>Pip</strong>
+            <span class="muted small">ton tuteur IA · bêta</span>
+          </div>
+          <button type="button" class="btn btn-ico" id="tutor-clear" title="Effacer la conversation">${window.icon("trash")}</button>
+        </div>
+        <div id="tutor-chat" class="tutor-msgs"></div>
+        <div class="chat-chips">
+          <button class="btn chip" data-p="Génère-moi un petit exercice avec mes mots faibles, puis corrige ma réponse.">🏋️ Exercice perso</button>
+          <button class="btn chip" data-p="Fais-moi une petite conversation en anglais adaptée à mon niveau.">💬 Conversation</button>
+          <button class="btn chip" data-p="Explique-moi une règle de grammaire utile pour mon niveau, avec des exemples.">📚 Règle du jour</button>
+          <button class="btn chip" data-p="Donne-moi un conseil personnalisé pour progresser selon mes stats.">🎯 Conseil perso</button>
+        </div>
+        <form id="tutor-form" class="tutor-inputbar">
+          <input type="text" id="tutor-input" class="text-input wide" placeholder="Écris en anglais ou en français…" autocomplete="off" />
+          <button type="submit" class="btn primary">Envoyer</button>
+        </form>
+      </div>`;
 
-    renderKeyZone();
     renderChat();
     el("tutor-clear").addEventListener("click", () => {
       history = [];
       saveHistory();
       renderChat();
     });
-    document.querySelectorAll(".chat-chips .chip").forEach((btn) =>
+    el("view").querySelectorAll(".chat-chips .chip").forEach((btn) =>
       btn.addEventListener("click", () => send(btn.dataset.p))
     );
     el("tutor-form").addEventListener("submit", (e) => {
@@ -71,74 +98,13 @@ window.Tutor = (function () {
     });
   }
 
-  function renderKeyZone() {
-    const zone = el("tutor-key-zone");
-    if (window.AI.hasKey()) {
-      zone.innerHTML = `
-        <div class="card acc-mint small" style="padding:10px 16px">
-          <p class="muted small">✅ Clé ${window.AI.esc(window.AI.getProviderConfig().name)} enregistrée
-            <button class="btn link" id="tutor-key-test">🧪 Tester la clé</button> ·
-            <button class="btn link" id="tutor-key-reset">modifier</button>
-          </p>
-          <div id="tutor-key-result"></div>
-        </div>`;
-      const reset = el("tutor-key-reset");
-      if (reset) reset.addEventListener("click", openKeyForm);
-      el("tutor-key-test").addEventListener("click", runKeyTest);
-      return;
-    }
-    zone.innerHTML = `
-      <div class="card acc-butter">
-        <p><strong>🔑 Pour activer ton tuteur IA</strong></p>
-        <p class="muted small">Colle ta clé API Mistral (gratuite — <a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">console.mistral.ai/api-keys</a>).<br />
-        Elle reste sur ton appareil, jamais publiée dans le code du site.</p>
-        <div id="tutor-key-form">
-          <button class="btn primary small-btn" id="tutor-key-open">Coller ma clé</button>
-        </div>
-      </div>`;
-    el("tutor-key-open").addEventListener("click", openKeyForm);
-  }
-
-  async function runKeyTest() {
-    const zone = el("tutor-key-result");
-    zone.innerHTML = `<p class="muted small">⏳ Test en cours…</p>`;
-    const result = await window.AI.testKey();
-    if (result.ok) {
-      zone.innerHTML = `<p class="small" style="color:var(--good)"><strong>✓ Clé fonctionnelle</strong> (${window.AI.esc(result.detail)})</p>`;
-    } else {
-      zone.innerHTML = `
-        <div class="feedback bad" style="padding:8px 12px">
-          <p class="small"><strong>✗ La clé est refusée</strong> (HTTP ${result.status || "?"})</p>
-          <p class="small muted">${window.AI.esc(result.detail)}</p>
-          ${String(result.status) === "401" ? `<p class="small">→ Recrée une nouvelle clé sur console.mistral.ai/api-keys, puis colle-la ici.</p>` : ""}
-          ${String(result.status) === "403" || String(result.status) === "402" ? `<p class="small">→ Ton compte ${window.AI.esc(window.AI.getProviderConfig().name)} n'a pas d'accès API actif. Sur Mistral : « Passer au Pro » → choisis le plan gratuit <strong>Experiment</strong> (ou vérifie ton téléphone). Plan payant uniquement proposé ? Appuie sur « modifier », choisis <strong>Gemini (Google)</strong> — gratuit, sans carte — et colle une clé de aistudio.google.com/apikey.</p>` : ""}
-        </div>`;
-    }
-  }
-
-  function openKeyForm() {
-    el("tutor-key-form").innerHTML = `
-      <p class="muted small">Colle ta clé Google Gemini (gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>) — elle reste sur cet appareil.</p>
-      <form id="tutor-key-set" class="gr-form">
-        <input type="password" id="tutor-key-input" class="text-input" placeholder="Colle ta clé (AIza…)" autocomplete="off" />
-        <button type="submit" class="btn primary">Enregistrer</button>
-      </form>`;
-    el("tutor-key-set").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const key = el("tutor-key-input").value.trim();
-      if (!key) return;
-      window.AI.setKey(key, "gemini");
-      renderKeyZone();
-    });
-  }
-
-    function renderChat() {
+  function renderChat() {
     const area = el("tutor-chat");
     if (!history.length) {
       area.innerHTML = `
         <div class="chat-msg ai">
-          <p>Hello ! 👋 Je suis ton tuteur personnel. Je connais ton niveau et tes points à travailler.<br />
-          Pose-moi une question en anglais, demande un exercice, ou clique sur une suggestion ci-dessous !</p>
+          <p>Hello ! 👋 Moi c'est Pip, ta bulle d'anglais personnelle.<br />
+          Pose-moi une question, demande un exercice, ou clique sur une suggestion ci-dessous !</p>
         </div>`;
     } else {
       area.innerHTML = history.map(renderMsg).join("");
@@ -155,16 +121,11 @@ window.Tutor = (function () {
   }
 
   async function send(text) {
-    if (!window.AI.hasKey()) {
-      openKeyForm();
-      el("tutor-key-input").focus();
-      return;
-    }
     el("tutor-input").value = "";
     pushMsg(window.AI.message(text, "user"));
 
     const area = el("tutor-chat");
-    area.insertAdjacentHTML("beforeend", `<div class="chat-msg ai typing" id="tutor-typing"><p>⏳ Le tuteur réfléchit…</p></div>`);
+    area.insertAdjacentHTML("beforeend", `<div class="chat-msg ai typing" id="tutor-typing"><p><span class="pip-face">${window.icon("pip-wait")}</span> Pip réfléchit…</p></div>`);
     area.scrollTop = area.scrollHeight;
 
     try {
@@ -178,16 +139,15 @@ window.Tutor = (function () {
       const parts = err.message.split("|");
       const kind = parts[0];
       const detail = parts[1] || "";
-      const providerName = window.AI.getProviderConfig().name;
       const map = {
-        "no-key": "Ajoute d'abord ta clé IA ci-dessus. 🔑",
-        "bad-key": "Cette clé n'est pas valide. Recrée-en une puis modifie-la ici. 🔑",
+        "no-session": "Connecte-toi pour discuter avec Pip — il est relié à ton compte. 🔐",
+        "server-unready": "Pip n'est pas encore branché côté serveur. 🛠\n\nLa fonction Supabase « ai-chat » doit être déployée (voir la carte Pip dans ton Profil pour les étapes).",
         "rate-limit": "Trop de requêtes à la suite — attends quelques secondes et réessaie. ⏳",
-        "no-plan": "🔒 " + providerName + " n'a pas d'accès API actif. 2 solutions :\n\n① " + providerName + " : active le plan gratuit « Experiment » dans ta console (menu profil ou facturation).\n\n② Autre fournisseur gratuit : appuie sur « modifier » en haut, choisis Gemini (Google) et colle une clé de aistudio.google.com/apikey.\n\nDétail : " + detail,
-        "api": "Le service IA a répondu une erreur. 🛠 Détail : " + detail
+        "network": "Connexion impossible. Vérifie ton internet puis réessaie. 📶 Détail : " + detail,
+        "api": "Pip a reçu une erreur du service IA. 🛠 Détail : " + detail
       };
-      const text = map[kind] || "Oups, une erreur est survenue. Réessaie. 🙏";
-      pushMsg({ role: "assistant", content: text.replace(/\*\*/g, "") });
+      const msg = map[kind] || "Oups, une erreur est survenue. Réessaie. 🙏";
+      pushMsg({ role: "assistant", content: msg });
     }
   }
 
