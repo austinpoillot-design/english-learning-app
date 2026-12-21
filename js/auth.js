@@ -1,6 +1,9 @@
 window.Auth = (function () {
   let client = null;
   let session = null;
+  let signupJustNow = false;
+
+  const FRESH_SIGNUP_MS = 15 * 60 * 1000;
 
   function el(id) {
     return document.getElementById(id);
@@ -32,6 +35,13 @@ window.Auth = (function () {
     if (!session) return "";
     const meta = session.user.user_metadata || {};
     return meta.pseudo || (session.user.email || "").split("@")[0];
+  }
+
+  function isFreshSignup() {
+    if (signupJustNow) return true;
+    if (!session || !session.user || !session.user.created_at) return false;
+    const age = Date.now() - new Date(session.user.created_at).getTime();
+    return age >= 0 && age < FRESH_SIGNUP_MS;
   }
 
   function setSession(newSession) {
@@ -147,6 +157,7 @@ window.Auth = (function () {
         if (data.user && !data.session) {
           return showInfo("✉️ Compte créé ! Confirme ton email (vérifie ta boîte de réception), puis connecte-toi.");
         }
+        if (data.session) signupJustNow = true;
       } else {
         const { error } = await client.auth.signInWithPassword({ email, password });
         if (error) return showError(traduisErreur(error.message));
@@ -188,6 +199,7 @@ window.Auth = (function () {
       if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
         setSession(newSession || session);
       } else if (event === "SIGNED_OUT") {
+        signupJustNow = false;
         setSession(null);
         if (window.App) window.App.go("home");
         renderAuthScreen("signup");
@@ -197,7 +209,7 @@ window.Auth = (function () {
     if (logoutBtn) logoutBtn.addEventListener("click", signOut);
   }
 
-  return { init, getUserId, getPseudo, getEmail, signOut, configured };
+  return { init, setSession, getUserId, getPseudo, getEmail, isFreshSignup, signOut, configured };
 })();
 
 document.addEventListener("DOMContentLoaded", () => window.Auth.init());

@@ -181,7 +181,7 @@
 
   function routeAfterAuth() {
     const s = window.Storage.load();
-    if (window.Auth.getUserId() && !s.profile.onboarded) go("onboarding");
+    if (window.Auth.getUserId() && !s.profile.onboarded && window.Auth.isFreshSignup()) go("onboarding");
     else go("home");
   }
 
