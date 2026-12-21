@@ -1,91 +1,97 @@
 :root {
-  --bg: #faf6ef;
-  --ink: #1c1a17;
-  --muted: #7d776c;
-  --card: #ffffff;
-  --line: #e8e2d6;
+  --bg: #F7F1E5;
+  --ink: #161616;
+  --muted: rgba(22, 22, 22, 0.62);
+  --card: #FFFDF7;
+  --line: #161616;
 
-  --lavender: #cabdf5;
-  --lavender-soft: #ece7fb;
-  --mint: #b5e3bb;
-  --mint-soft: #e2f5e5;
-  --sky: #a9d7f5;
-  --sky-soft: #e3f2fc;
-  --peach: #f7c8a8;
-  --peach-soft: #fdeee2;
-  --pink: #f6b8c8;
-  --pink-soft: #fce9ee;
-  --butter: #f2d679;
-  --butter-soft: #fbf3d9;
+  --lavender: #CBB3E6;
+  --lavender-soft: #EAE3F7;
+  --mint: #45C98B;
+  --mint-soft: #DFF4E9;
+  --sky: #9CCBF2;
+  --sky-soft: #E3F1FC;
+  --peach: #F5882E;
+  --peach-soft: #FCE5D2;
+  --pink: #F26B93;
+  --pink-soft: #FBE3EA;
+  --butter: #FFCB1F;
+  --butter-soft: #FFF3C7;
 
-  --accent: #6c5ce7;
-  --accent-deep: #5546c9;
-  --good: #2e9e5b;
-  --bad: #d64545;
+  --accent: #2438B8;
+  --accent-deep: #1B2C99;
+  --good: #45C98B;
+  --bad: #F26B93;
 
-  --radius: 22px;
-  --radius-sm: 14px;
-  --shadow: 0 10px 30px rgba(28, 26, 23, 0.07);
-  --glass: rgba(255, 255, 255, 0.88);
-  --tag-bg: rgba(255, 255, 255, 0.75);
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "Sora", "Segoe UI", system-ui, sans-serif;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 4px 4px 0 rgba(22, 22, 22, 0.85);
+  --glass: rgba(247, 241, 229, 0.92);
+  --tag-bg: #FFFDF7;
+  --fold: rgba(22, 22, 22, 0.16);
+  --grid-line: rgba(22, 22, 22, 0.05);
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 
 /* ---------- Theme sombre ---------- */
 
 :root[data-app-theme="dark"] {
-  --bg: #17141d;
-  --ink: #f0ede8;
-  --muted: #a39da8;
-  --card: #221e2b;
-  --line: #3b3547;
-  --lavender: #55497f;
-  --lavender-soft: #2c2740;
-  --mint: #41684d;
-  --mint-soft: #243328;
-  --sky: #3f6079;
-  --sky-soft: #233240;
-  --peach: #7c5a3d;
-  --peach-soft: #392d22;
-  --pink: #7c4a5c;
-  --pink-soft: #382733;
-  --butter: #7c6c38;
-  --butter-soft: #342e1e;
-  --accent: #948af0;
-  --accent-deep: #b3a8f8;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --glass: rgba(23, 20, 29, 0.88);
-  --tag-bg: rgba(0, 0, 0, 0.3);
+  --bg: #151515;
+  --ink: #F7F1E5;
+  --muted: rgba(247, 241, 229, 0.6);
+  --card: #1F1E1A;
+  --line: #F7F1E5;
+  --lavender: #A98FD6;
+  --lavender-soft: #2C2540;
+  --mint: #45C98B;
+  --mint-soft: #1D332A;
+  --sky: #9CCBF2;
+  --sky-soft: #1D2E3E;
+  --peach: #F5882E;
+  --peach-soft: #3B2A1A;
+  --pink: #F26B93;
+  --pink-soft: #3C242D;
+  --butter: #FFCB1F;
+  --butter-soft: #3B3115;
+  --accent: #8B9AF7;
+  --accent-deep: #B4BFFF;
+  --shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
+  --glass: rgba(21, 21, 21, 0.92);
+  --tag-bg: #2A2822;
+  --fold: rgba(247, 241, 229, 0.22);
+  --grid-line: rgba(247, 241, 229, 0.05);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-app-theme="light"]) {
-    --bg: #17141d;
-    --ink: #f0ede8;
-    --muted: #a39da8;
-    --card: #221e2b;
-    --line: #3b3547;
-    --lavender: #55497f;
-    --lavender-soft: #2c2740;
-    --mint: #41684d;
-    --mint-soft: #243328;
-    --sky: #3f6079;
-    --sky-soft: #233240;
-    --peach: #7c5a3d;
-    --peach-soft: #392d22;
-    --pink: #7c4a5c;
-    --pink-soft: #382733;
-    --butter: #7c6c38;
-    --butter-soft: #342e1e;
-    --accent: #948af0;
-    --accent-deep: #b3a8f8;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    --glass: rgba(23, 20, 29, 0.88);
-    --tag-bg: rgba(0, 0, 0, 0.3);
-    color-scheme: dark;
+    --bg: #151515;
+    --ink: #F7F1E5;
+    --muted: rgba(247, 241, 229, 0.6);
+    --card: #1F1E1A;
+    --line: #F7F1E5;
+    --lavender: #A98FD6;
+    --lavender-soft: #2C2540;
+    --mint: #45C98B;
+    --mint-soft: #1D332A;
+    --sky: #9CCBF2;
+    --sky-soft: #1D2E3E;
+    --peach: #F5882E;
+    --peach-soft: #3B2A1A;
+    --pink: #F26B93;
+    --pink-soft: #3C242D;
+    --butter: #FFCB1F;
+    --butter-soft: #3B3115;
+    --accent: #8B9AF7;
+    --accent-deep: #B4BFFF;
+    --shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
+    --glass: rgba(21, 21, 21, 0.92);
+    --tag-bg: #2A2822;
+    --fold: rgba(247, 241, 229, 0.22);
+    --grid-line: rgba(247, 241, 229, 0.05);
+  color-scheme: dark;
   }
 }
 
@@ -228,7 +234,7 @@ body {
   min-width: 34px;
   padding: 7px 4px;
   border-radius: 10px;
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   background: var(--bg);
   color: var(--muted);
   cursor: pointer;
@@ -283,12 +289,25 @@ body {
 }
 
 .card {
-  background: var(--card);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px 22px;
+  position: relative;
+  background-color: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
   margin: 12px 0;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: transform 0.15s ease;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(to bottom left, var(--fold) 49.5%, transparent 50%);
+  pointer-events: none;
 }
 
 button.card {
@@ -356,7 +375,7 @@ button.card:hover {
   height: 110px;
   border-radius: 50%;
   background: var(--card);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   display: grid;
   place-items: center;
   text-align: center;
@@ -398,7 +417,6 @@ button.card:hover {
 
 .home-card:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow);
 }
 
 .home-emoji {
@@ -415,7 +433,7 @@ button.card:hover {
   display: inline-block;
   align-self: flex-start;
   background: var(--tag-bg);
-  border: 1px solid rgba(28, 26, 23, 0.12);
+  border: 1.5px solid var(--line);
   color: var(--ink);
   padding: 3px 10px;
   border-radius: 999px;
@@ -434,7 +452,7 @@ button.card:hover {
 
 .btn {
   background: var(--card);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   color: var(--ink);
   padding: 10px 18px;
   border-radius: 999px;
@@ -456,10 +474,11 @@ button.card:hover {
 }
 
 .btn.primary {
-  background: var(--ink);
+  background: var(--peach);
   border-color: var(--ink);
-  color: var(--bg);
+  color: var(--ink);
   font-weight: 700;
+  box-shadow: 3px 3px 0 var(--line);
 }
 
 .btn.primary:hover:not(:disabled) {
@@ -554,7 +573,7 @@ button.card:hover {
 
 .text-input {
   background: var(--bg);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   color: var(--ink);
   padding: 11px 14px;
   border-radius: var(--radius-sm);
@@ -878,7 +897,7 @@ body.auth-locked:not(.authed) .auth-root {
 
 .auth-card {
   background: var(--card);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 26px;
   box-shadow: var(--shadow);
   padding: 34px 30px;
@@ -916,7 +935,7 @@ body.auth-locked:not(.authed) .auth-root {
 .auth-tabs {
   display: flex;
   background: var(--bg);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 999px;
   padding: 4px;
   margin-bottom: 18px;
@@ -1024,7 +1043,7 @@ body.auth-locked:not(.authed) .auth-root {
 
 .chat-window {
   background: var(--card);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
   padding: 16px;
   margin: 12px 0;
@@ -1086,9 +1105,10 @@ body.auth-locked:not(.authed) .auth-root {
 .brand-logo {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
-  background: var(--lavender);
-  color: var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
@@ -1171,6 +1191,161 @@ body.auth-locked:not(.authed) .auth-root {
   color: var(--ink);
 }
 
+/* ---------- Titres style folio ---------- */
+
+h2,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fc-en,
+.dict-word,
+.home-big {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.home-big em,
+.hl {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ---------- Grain + quadrillage (accueil et couvertures) ---------- */
+
+body[data-view="home"] .view,
+body[data-view="onboarding"] .view {
+  background-image:
+    repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 26px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* ---------- Piles de fiches (dossiers) ---------- */
+
+.pile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+
+.pile {
+  position: relative;
+  height: 82px;
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+
+.pile .sheet {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 14px;
+  height: 58px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+
+.pile .sheet.s2 {
+  transform: rotate(1.4deg);
+  top: 8px;
+  opacity: 0.7;
+}
+
+.pile .sheet.s3 {
+  transform: rotate(-1.8deg);
+  top: 2px;
+  opacity: 0.4;
+}
+
+.pile .top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 64px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 14px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  transition: transform 0.15s ease;
+}
+
+.pile:hover .top {
+  transform: translateY(-3px);
+}
+
+.pile .top .t {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.pile .top .n {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(22, 22, 22, 0.65);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pile .top .fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(to bottom left, var(--fold) 49.5%, transparent 50%);
+}
+
+.home-cta {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  text-decoration: none;
+  margin: 16px 0 6px;
+}
+
+.win-pip {
+  color: var(--accent);
+}
+
+.win-pip .icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.win-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 2rem;
+}
+
+.pip-face .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  vertical-align: -0.25em;
+}
+
 /* ---------- Badge bêta ---------- */
 
 .beta-badge {
@@ -1202,7 +1377,7 @@ body.auth-locked:not(.authed) .auth-root {
   height: 58px;
   border-radius: 18px;
   background: var(--card);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   display: grid;
   place-items: center;
   font-size: 1.8rem;
@@ -1255,7 +1430,7 @@ body.auth-locked:not(.authed) .auth-root {
   height: 110px;
   border-radius: 50%;
   background: var(--card);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   display: grid;
   place-items: center;
   text-align: center;
@@ -1416,7 +1591,7 @@ body.auth-locked:not(.authed) .auth-root {
   align-items: center;
   gap: 6px;
   background: var(--card);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 999px;
   padding: 8px 16px;
   font-family: var(--font-body);
@@ -1655,7 +1830,7 @@ body.auth-locked:not(.authed) .auth-root {
     align-items: center;
     gap: 10px;
     border-radius: var(--radius-sm);
-    border: 1.5px solid var(--line);
+    border: 2px solid var(--line);
     padding: 14px 16px;
     font-family: var(--font-body);
     font-weight: 700;

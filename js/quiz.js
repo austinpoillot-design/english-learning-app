@@ -133,7 +133,7 @@ window.Quiz = (function () {
     const fb = el("quiz-feedback");
     fb.innerHTML = `
       <div class="feedback ${ok ? "good" : "bad"}">
-        <p><strong>${ok ? "✓ Correct !" : "✗ Presque…"}</strong></p>
+        <p><strong>${ok ? "✓ Correct !" : "✗ Presque…"}</strong> <span class="pip-face">${window.icon(ok ? "pip" : "pip-wait")}</span></p>
         ${!ok && expected ? `<p>Réponse attendue : <strong>${esc(expected)}</strong></p>` : ""}
         ${!ok && !expected && q.answer ? `<p>Réponse : <strong>${esc(q.answer)}</strong></p>` : ""}
         ${q.hint ? `<p class="muted">${esc(q.hint)}</p>` : ""}
@@ -154,9 +154,10 @@ window.Quiz = (function () {
     window.App.refreshHeader();
     el("view").innerHTML = `
       <div class="card center">
-        <h3>Quiz terminé 🎉</h3>
+        <p class="win-pip">${window.icon("pip-star")}</p>
+        <h3 class="win-title">Nice one!</h3>
         <p class="big">${score}/${current.length} bonnes réponses</p>
-        <p class="muted">+${xp} XP</p>
+        <p class="muted">+${xp} XP — ta pile s'épaissit.</p>
         <button class="btn primary" id="quiz-restart">Refaire un quiz</button>
       </div>`;
     el("quiz-restart").addEventListener("click", () => start(window.Storage.load().level));

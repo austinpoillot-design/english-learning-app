@@ -1,10 +1,10 @@
 window.CONTENT = {
   levels: [
-    { id: "A1", name: "Débutant", color: "#4ade80" },
-    { id: "A2", name: "Élémentaire", color: "#38bdf8" },
-    { id: "B1", name: "Intermédiaire", color: "#818cf8" },
-    { id: "B2", name: "Avancé", color: "#f472b6" },
-    { id: "C1", name: "Autonome", color: "#fbbf24" }
+    { id: "A1", name: "Débutant", color: "#45C98B" },
+    { id: "A2", name: "Élémentaire", color: "#9CCBF2" },
+    { id: "B1", name: "Intermédiaire", color: "#CBB3E6" },
+    { id: "B2", name: "Avancé", color: "#F5882E" },
+    { id: "C1", name: "Autonome", color: "#FFCB1F" }
   ],
 
   vocabulary: [

@@ -165,6 +165,7 @@
   function go(view) {
     const nav = el("nav");
     nav.dataset.view = view;
+    document.body.dataset.view = view;
     const sheetViews = SHEET_ITEMS.map((s) => s.view);
     document.querySelectorAll(".nav-btn, .tab-btn").forEach((b) => {
       if (b.dataset.view === "more") return;
@@ -216,13 +217,38 @@
     const last = s.lastActivity && ACTIVITY_LABELS[s.lastActivity] && s.lastActivity !== "home" ? s.lastActivity : null;
     const objectiveNames = { voyage: "Voyager", travail: "Travailler en anglais", examens: "Réussir un examen", culture: "Culture & séries" };
 
+    const pileColors = ["lav", "butter", "sky", "lav", "butter"];
+    const pileHtml = window.CONTENT.levels
+      .map((l, i) => {
+        const inLevel = window.CONTENT.vocabulary.filter((w) => w.level === l.id);
+        const acquired = inLevel.filter((w) => window.Storage.getSrsCard(w.en).box >= 3).length;
+        return `
+        <a class="pile" href="#" data-go="vocab" title="Réviser ${l.id}">
+          <span class="sheet s3"></span><span class="sheet s2"></span><span class="sheet"></span>
+          <span class="top acc-${pileColors[i % pileColors.length]}">
+            <span class="t">${l.id} ${l.name}</span>
+            <span class="n">${acquired}/${inLevel.length} mots</span>
+            <span class="fold"></span>
+          </span>
+        </a>`;
+      })
+      .join("") + `
+        <a class="pile" href="#" data-go="dictionary" title="Mes mots ajoutés">
+          <span class="sheet s3"></span><span class="sheet s2"></span><span class="sheet"></span>
+          <span class="top acc-peach">
+            <span class="t">Mes mots</span>
+            <span class="n">${s.customWords.length} mots</span>
+            <span class="fold"></span>
+          </span>
+        </a>`;
+
     el("view").innerHTML = `
-      <div class="hero">
+      <div class="hero acc-lav">
         <div class="hero-left">
           <div class="hero-avatar">${s.profile.avatar || "🙂"}</div>
           <div>
-            <h2>${greeting}, ${esc(pseudo)} 👋</h2>
-            <p class="sub">Niveau <strong>${level.id}</strong> · ${s.profile.objective && objectiveNames[s.profile.objective] ? "Objectif : " + objectiveNames[s.profile.objective] + " · " : ""}${due} carte(s) à réviser</p>
+            <h2 class="home-big">Ta pile <span class="hl">s'épaissit</span></h2>
+            <p class="sub">${greeting}, ${esc(pseudo)} · Niveau <strong>${level.id}</strong> · ${due} carte(s) à réviser</p>
           </div>
         </div>
         <div class="goal-ring" style="--pct:${pct}">
@@ -233,12 +259,9 @@
         </div>
       </div>
 
-      <div class="stat-grid">
-        <div class="card stat"><p class="big">🔥 ${s.streak}</p><p class="muted">jour(s) de série</p></div>
-        <div class="card stat"><p class="big">🧠 ${known}</p><p class="muted">mots acquis</p></div>
-        <div class="card stat"><p class="big">⚡ ${s.xp}</p><p class="muted">XP au total</p></div>
-        <div class="card stat"><p class="big">🎯 ${totalActivities}</p><p class="muted">activités</p></div>
-      </div>
+      <div class="pile-grid">${pileHtml}</div>
+
+      <a class="btn primary home-cta" href="#" data-go="vocab">${window.icon("flashcards")} Réviser 5 minutes</a>
 
       ${last ? `
       <a class="card continue-card" href="#" data-go="${last}">
@@ -247,7 +270,14 @@
         <span class="cont-arrow">→</span>
       </a>` : ""}
 
-      <h4 class="home-sub">Modules d'entraînement</h4>
+      <div class="stat-grid">
+        <div class="card stat"><p class="big">🔥 ${s.streak}</p><p class="muted">jour(s) de série</p></div>
+        <div class="card stat"><p class="big">🧠 ${known}</p><p class="muted">mots acquis</p></div>
+        <div class="card stat"><p class="big">⚡ ${s.xp}</p><p class="muted">XP au total</p></div>
+        <div class="card stat"><p class="big">🎯 ${totalActivities}</p><p class="muted">activités</p></div>
+      </div>
+
+      <h4 class="home-sub">Exercices</h4>
       <div class="home-grid">
         ${HOME_MODULES.map(
           (m) => `
