@@ -66,7 +66,6 @@ window.Tutor = (function () {
             <strong>Pip</strong>
             <span class="muted small">ton tuteur IA · bêta</span>
           </div>
-          <button type="button" class="btn btn-ico" id="tutor-clear" title="Effacer la conversation">${window.icon("trash")}</button>
         </div>
         <div id="tutor-chat" class="tutor-msgs"></div>
         <div class="chat-chips">
@@ -82,11 +81,6 @@ window.Tutor = (function () {
       </div>`;
 
     renderChat();
-    el("tutor-clear").addEventListener("click", () => {
-      history = [];
-      saveHistory();
-      renderChat();
-    });
     el("view").querySelectorAll(".chat-chips .chip").forEach((btn) =>
       btn.addEventListener("click", () => send(btn.dataset.p))
     );
@@ -151,5 +145,14 @@ window.Tutor = (function () {
     }
   }
 
-  return { start };
+  function clearHistory() {
+    history = [];
+    try {
+      localStorage.removeItem(chatKey());
+    } catch (e) {
+      /* stockage indisponible */
+    }
+  }
+
+  return { start, clearHistory };
 })();

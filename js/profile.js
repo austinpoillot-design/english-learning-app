@@ -74,12 +74,11 @@ window.Profile = (function () {
       </div>
       ${themes.length ? `<p class="muted small">Le tuteur IA utilisera : ${esc(themes.join(", "))}.</p>` : ""}
 
-      <h4>${window.icon("cpu")} Pip — ton IA</h4>
-      <div class="card acc-lav">
-        <p class="small">💬 <strong>Pip</strong> est ton tuteur IA personnel. Il tourne côté serveur (Supabase + Gemini) : aucune clé à gérer, il est déjà relié à ton compte.</p>
-        <div class="row-center" style="margin:8px 0 0"><button class="btn primary small-btn" id="pf-pip-go">Discuter avec Pip</button></div>
-        <p class="muted small" style="margin-top:8px">Pas encore branché ? Déploie la fonction <strong>ai-chat</strong> : Edge Functions de Supabase → créer « ai-chat » → coller le code de <code>supabase/functions/ai-chat/index.ts</code> → secret <code>GEMINI_API_KEY</code> = ta clé Google AI Studio.</p>
+      <h4>${window.icon("trash")} Pip</h4>
+      <div class="row-center" style="margin:0">
+        <button class="btn" id="pf-pip-clear">Effacer ma conversation avec Pip</button>
       </div>
+      <p class="muted small center" style="margin-top:6px" id="pf-pip-clear-info"></p>
 
       <h4>${window.icon("progress")} Sauvegarde cloud</h4>
       <div class="card" id="pf-sync-card"></div>
@@ -146,7 +145,10 @@ window.Profile = (function () {
         renderSyncStatus();
       });
     }
-    el("pf-pip-go").addEventListener("click", () => window.App.go("tutor"));
+    el("pf-pip-clear").addEventListener("click", () => {
+      window.Tutor.clearHistory();
+      el("pf-pip-clear-info").textContent = "Conversation effacée ✓ — Pip repart de zéro à ta prochaine visite.";
+    });
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
     el("pf-reset").addEventListener("click", () => {
       if (confirm("Effacer toute ta progression (XP, série, flashcards) ?")) {
