@@ -209,82 +209,40 @@
     const daily = s.dailyXp && s.dailyXp.date === window.Storage.today() ? s.dailyXp.xp : 0;
     const goal = window.Storage.dailyGoalXp();
     const pct = Math.min(100, Math.round((daily / goal) * 100));
-    const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-    const pseudo = window.Auth.getPseudo() || "apprenant";
-    const known = wordsKnown();
-    const totalActivities = Object.values(s.stats).reduce((a, b) => a + b, 0);
-    const last = s.lastActivity && ACTIVITY_LABELS[s.lastActivity] && s.lastActivity !== "home" ? s.lastActivity : null;
-    const objectiveNames = { voyage: "Voyager", travail: "Travailler en anglais", examens: "Réussir un examen", culture: "Culture & séries" };
-
-    const pileColors = ["lav", "butter", "sky", "lav", "butter"];
-    const pileHtml = window.CONTENT.levels
-      .map((l, i) => {
-        const inLevel = window.CONTENT.vocabulary.filter((w) => w.level === l.id);
-        const acquired = inLevel.filter((w) => window.Storage.getSrsCard(w.en).box >= 3).length;
-        return `
-        <a class="pile" href="#" data-go="vocab" title="Réviser ${l.id}">
-          <span class="sheet s3"></span><span class="sheet s2"></span><span class="sheet"></span>
-          <span class="top acc-${pileColors[i % pileColors.length]}">
-            <span class="t">${l.id} ${l.name}</span>
-            <span class="n">${acquired}/${inLevel.length} mots</span>
-            <span class="fold"></span>
-          </span>
-        </a>`;
-      })
-      .join("") + `
-        <a class="pile" href="#" data-go="dictionary" title="Mes mots ajoutés">
-          <span class="sheet s3"></span><span class="sheet s2"></span><span class="sheet"></span>
-          <span class="top acc-peach">
-            <span class="t">Mes mots</span>
-            <span class="n">${s.customWords.length} mots</span>
-            <span class="fold"></span>
-          </span>
-        </a>`;
+    const tileColors = ["tile-lav", "tile-butter", "tile-sky", "tile-mint"];
 
     el("view").innerHTML = `
-      <div class="hero acc-lav">
-        <div class="hero-left">
-          <div class="hero-avatar">${s.profile.avatar || "🙂"}</div>
-          <div>
-            <h2 class="home-big">Ta pile <span class="hl">s'épaissit</span></h2>
-            <p class="sub">${greeting}, ${esc(pseudo)} · Niveau <strong>${level.id}</strong> · ${due} carte(s) à réviser</p>
-          </div>
-        </div>
-        <div class="goal-ring" style="--pct:${pct}">
-          <div class="goal-ring-inner">
-            <div class="score">${daily}<span class="goal-sub">/${goal}</span></div>
-            <div class="score-xp">XP</div>
-          </div>
+      <div class="home-top">
+        <span class="home-brand">Learn English</span>
+        <div class="home-meta">
+          <button class="lvl-pill" data-go="profile" title="Changer de niveau">Niveau ${level.id}</button>
+          <span class="streak-pill">🔥 <strong>${s.streak}</strong> j</span>
+          <button class="avatar-pill" data-go="profile" title="Mon profil">${s.profile.avatar || "🙂"}</button>
         </div>
       </div>
 
-      <div class="pile-grid">${pileHtml}</div>
-
-      <a class="btn primary home-cta" href="#" data-go="vocab">${window.icon("flashcards")} Réviser 5 minutes</a>
-
-      ${last ? `
-      <a class="card continue-card" href="#" data-go="${last}">
-        ${window.icon("refresh", "cont-ico")}
-        <span><strong>Continuer : ${ACTIVITY_LABELS[last]}</strong><span class="muted small"> — reprends où tu t'es arrêté(e)</span></span>
-        <span class="cont-arrow">→</span>
-      </a>` : ""}
-
-      <div class="stat-grid">
-        <div class="card stat"><p class="big">🔥 ${s.streak}</p><p class="muted">jour(s) de série</p></div>
-        <div class="card stat"><p class="big">🧠 ${known}</p><p class="muted">mots acquis</p></div>
-        <div class="card stat"><p class="big">⚡ ${s.xp}</p><p class="muted">XP au total</p></div>
-        <div class="card stat"><p class="big">🎯 ${totalActivities}</p><p class="muted">activités</p></div>
+      <div class="hero-wrap">
+        <span class="hero-pip">${window.icon("pip")}</span>
+        <div class="hero-card">
+          <p class="hero-num">${due}</p>
+          <p class="hero-sub">${due > 0 ? (due > 1 ? "cartes t'attendent" : "carte t'attend") : "tout est à jour, bravo !"}</p>
+          <a class="btn hero-btn" href="#" data-go="vocab">Commencer</a>
+        </div>
+        <div class="hero-stack"><span class="s1"></span><span class="s2"></span></div>
       </div>
 
-      <h4 class="home-sub">Exercices</h4>
-      <div class="home-grid">
+      <div class="goal-row">
+        <span>Objectif du jour</span>
+        <span><strong>${daily}</strong> / ${goal} XP</span>
+      </div>
+      <div class="progress-line big"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+      <div class="tile-grid">
         ${HOME_MODULES.map(
-          (m) => `
-        <a class="card home-card ${m.acc}" href="#" data-go="${m.view}">
-          <span class="home-ico">${window.icon(m.icon)}</span>
-          <span class="home-title">${m.label}</span>
-          <span class="tag">${m.tag}</span>
+          (m, i) => `
+        <a class="tile ${tileColors[i % tileColors.length]}" href="#" data-go="${m.view}">
+          <span class="tile-label">${m.label}</span>
+          <span class="fold"></span>
         </a>`
         ).join("")}
       </div>`;
