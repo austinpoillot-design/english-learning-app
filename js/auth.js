@@ -23,6 +23,10 @@ window.Auth = (function () {
     );
   }
 
+  function getClient() {
+    return client;
+  }
+
   function getUserId() {
     return session ? session.user.id : "";
   }
@@ -50,6 +54,7 @@ window.Auth = (function () {
     if (session && window.Storage) {
       window.Storage.setScope(session.user.id);
       updateChip();
+      if (window.Sync) window.Sync.onLogin();
       if (window.App) {
         window.App.refreshHeader();
         window.App.routeAfterAuth();
@@ -209,7 +214,7 @@ window.Auth = (function () {
     if (logoutBtn) logoutBtn.addEventListener("click", signOut);
   }
 
-  return { init, setSession, getUserId, getPseudo, getEmail, isFreshSignup, signOut, configured };
+  return { init, setSession, getClient, getUserId, getPseudo, getEmail, isFreshSignup, signOut, configured };
 })();
 
 document.addEventListener("DOMContentLoaded", () => window.Auth.init());

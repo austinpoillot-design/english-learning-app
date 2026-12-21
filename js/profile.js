@@ -85,6 +85,9 @@ window.Profile = (function () {
         <div id="pf-key-form"></div>
       </div>
 
+      <h4>${window.icon("progress")} Sauvegarde cloud</h4>
+      <div class="card" id="pf-sync-card"></div>
+
       <h4>${window.icon("sparkles")} Apparence</h4>
       <div class="chip-cloud">
         ${["auto", "light", "dark"].map((m) => `<button class="theme-chip ${getThemeMode() === m ? "selected" : ""}" data-app="${m}">${m === "auto" ? "Auto (système)" : m === "light" ? "Clair" : "Sombre"}</button>`).join("")}
@@ -137,6 +140,16 @@ window.Profile = (function () {
       })
     );
 
+    renderSyncStatus();
+    const syncBtn = el("pf-sync-btn");
+    if (syncBtn) {
+      syncBtn.addEventListener("click", async () => {
+        syncBtn.disabled = true;
+        syncBtn.textContent = "Synchronisation…";
+        await window.Sync.push();
+        renderSyncStatus();
+      });
+    }
     el("pf-key-edit").addEventListener("click", openKeyForm);
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
     el("pf-reset").addEventListener("click", () => {
@@ -146,6 +159,28 @@ window.Profile = (function () {
         window.App.go("home");
       }
     });
+  }
+
+  function renderSyncStatus() {
+    const st = window.Sync.getStatus();
+    const box = el("pf-sync-card");
+    let line;
+    if (!st.active) {
+      line = `<p class="muted small">Connecte-toi pour sauvegarder ta progression dans le cloud.</p>`;
+    } else if (st.tableMissing) {
+      line = `<p class="small">☁️ Synchronisation prête, en attente de la table Supabase. Progression locale uniquement pour l'instant.</p><p class="muted small">Crée la table <strong>progress</strong> dans le SQL Editor de Supabase pour activer la synchro entre appareils.</p>`;
+    } else if (st.lastError) {
+      line = `<p class="small">⚠️ Synchronisation en échec : ${esc(st.lastError)}</p>`;
+    } else if (st.lastSync) {
+      const h = st.lastSync.getHours().toString().padStart(2, "0");
+      const m = st.lastSync.getMinutes().toString().padStart(2, "0");
+      line = `<p class="small">✅ Progression sauvegardée dans le cloud à ${h}:${m}</p><p class="muted small">Synchronisée automatiquement sur tous tes appareils (quelques secondes après chaque activité).</p>`;
+    } else {
+      line = `<p class="small">☁️ Synchronisation activée — premier envoi en cours…</p>`;
+    }
+    box.innerHTML = `${line}${st.active && !st.tableMissing ? `<div class="row-center" style="margin:8px 0 0"><button class="btn" id="pf-sync-btn">Synchroniser maintenant</button></div>` : ""}`;
+    const btn = el("pf-sync-btn");
+    if (btn) btn.disabled = false;
   }
 
   function getThemeMode() {

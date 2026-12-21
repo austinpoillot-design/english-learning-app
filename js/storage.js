@@ -13,7 +13,8 @@ window.Storage = (function () {
     mistakes: [],
     profile: { avatar: "🙂", objective: "", dailyMinutes: 10, themes: [], onboarded: false },
     dailyXp: { date: "", xp: 0 },
-    lastActivity: ""
+    lastActivity: "",
+    updatedAt: 0
   };
 
   let cache = null;
@@ -45,11 +46,15 @@ window.Storage = (function () {
   }
 
   function save() {
+    if (cache) cache.updatedAt = Date.now();
     try {
       localStorage.setItem(scopeKey, JSON.stringify(cache));
     } catch (e) {
       /* stockage indisponible : l'app continue en mémoire */
     }
+    try {
+      window.dispatchEvent(new CustomEvent("progress:changed"));
+    } catch (e) {}
   }
 
   function today() {
@@ -146,10 +151,26 @@ window.Storage = (function () {
     save();
   }
 
+  function replaceState(next) {
+    const n = next || {};
+    cache = Object.assign({}, defaultState, n);
+    cache.stats = Object.assign({}, defaultState.stats, n.stats || {});
+    cache.srs = n.srs || {};
+    cache.customWords = n.customWords || [];
+    cache.mistakes = n.mistakes || [];
+    cache.profile = Object.assign({}, defaultState.profile, n.profile || {});
+    cache.dailyXp = n.dailyXp || { date: "", xp: 0 };
+    cache.lastActivity = n.lastActivity || "";
+    cache.updatedAt = n.updatedAt || Date.now();
+    try {
+      localStorage.setItem(scopeKey, JSON.stringify(cache));
+    } catch (e) {}
+  }
+
   function resetProgress() {
     cache = Object.assign({}, defaultState);
     save();
   }
 
-  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, recordMistake, dailyGoalXp, setLastActivity, updateProfile, setScope, resetProgress, today };
+  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, recordMistake, dailyGoalXp, setLastActivity, updateProfile, setScope, replaceState, resetProgress, today };
 })();
