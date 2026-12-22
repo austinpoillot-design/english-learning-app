@@ -100,17 +100,19 @@ window.Sync = (function () {
   }
 
   function adoptAnonymous() {
-    if (isMeaningful(window.Storage.load())) return;
+    const cur = window.Storage.load();
+    let anon = null;
     try {
       const raw = localStorage.getItem(BASE_KEY);
-      if (!raw) return;
-      const anon = JSON.parse(raw);
-      if (isMeaningful(anon)) {
-        applyingRemote = true;
-        window.Storage.replaceState(anon);
-        applyingRemote = false;
-      }
-    } catch (e) {}
+      anon = raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return;
+    }
+    if (anon && (anon.xp || 0) > (cur.xp || 0)) {
+      applyingRemote = true;
+      window.Storage.replaceState(anon);
+      applyingRemote = false;
+    }
   }
 
   async function onLogin() {
@@ -134,7 +136,9 @@ window.Sync = (function () {
       const remote = data && data.data ? data.data : null;
       const local = window.Storage.load();
 
-      if (remote && !isMeaningful(local)) {
+      if (remote && (remote.xp || 0) > (local.xp || 0)) {
+        restore(remote);
+      } else if (remote && !isMeaningful(local)) {
         restore(remote);
       } else if (remote && local.updatedAt > syncedUpdatedAt()) {
         await push();
