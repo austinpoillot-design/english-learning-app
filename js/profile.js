@@ -40,7 +40,7 @@ window.Profile = (function () {
     el("view").innerHTML = `
       <h2>Profil</h2>
       <div class="card profile-head" style="--lvl:${level ? level.color : "#CBB3E6"}">
-        <div class="profile-avatar">${window.avatarHtml(p.avatar)}</div>
+        <div class="profile-avatar" id="profile-avatar-btn" role="button" tabindex="0" title="Changer d'avatar">${window.avatarHtml(p.avatar)}<span class="pa-edit">✎</span></div>
         <div class="profile-head-txt">
           <p class="profile-name">${esc(window.Auth.getPseudo() || "Apprenant")}</p>
           <p class="muted small">${esc(window.Auth.getEmail() || "")}</p>
@@ -50,11 +50,6 @@ window.Profile = (function () {
           <div class="pstat"><strong>${s.xp}</strong><span>XP</span></div>
           <div class="pstat"><strong>${s.streak}</strong><span>🔥 j</span></div>
         </div>
-      </div>
-
-      <h4>${window.icon("profile")} Avatar</h4>
-      <div class="chip-cloud">
-        ${window.AVATARS.map((a) => `<button class="theme-chip avatar-chip ${p.avatar === a.id || p.avatar === a.legacy ? "selected" : ""}" data-avatar="${a.id}" title="${a.label}"><img src="${a.img}" alt="${a.label}" draggable="false"></button>`).join("")}
       </div>
 
       <h4>${window.icon("progress")} Niveau</h4>
@@ -102,13 +97,8 @@ window.Profile = (function () {
 
     renderLevelPicker(s.level);
 
-    el("view").querySelectorAll("[data-avatar]").forEach((b) =>
-      b.addEventListener("click", () => {
-        window.Storage.updateProfile({ avatar: b.dataset.avatar });
-        start();
-        window.App.refreshHeader();
-      })
-    );
+    const avBtn = el("profile-avatar-btn");
+    if (avBtn) avBtn.addEventListener("click", () => openAvatarPicker(p.avatar));
     el("view").querySelectorAll("[data-obj]").forEach((b) =>
       b.addEventListener("click", () => {
         window.Storage.updateProfile({ objective: b.dataset.obj });
@@ -232,6 +222,88 @@ window.Profile = (function () {
         window.App.refreshHeader();
       })
     );
+  }
+
+  function openAvatarPicker(current) {
+    const n = window.AVATARS.length;
+    let idx = Math.max(0, window.AVATARS.findIndex((a) => a.id === window.avatarId(current)));
+    const overlay = document.createElement("div");
+    overlay.className = "avatar-picker";
+    document.body.appendChild(overlay);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function close() {
+      document.removeEventListener("keydown", onKey);
+      overlay.classList.add("closing");
+      setTimeout(() => overlay.remove(), 180);
+      document.body.style.overflow = prevOverflow;
+    }
+
+    function onKey(e) {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") move(-1);
+      if (e.key === "ArrowRight") move(1);
+    }
+
+    function move(d) {
+      idx = (idx + d + n) % n;
+      renderStage(d > 0 ? "ap-right" : "ap-left");
+    }
+
+    function renderStage(anim) {
+      const a = window.AVATARS[idx];
+      overlay.innerHTML = `
+        <div class="ap-top">
+          <button class="btn btn-ico" id="ap-close" title="Fermer">←</button>
+          <span class="head-title">Ton avatar</span>
+        </div>
+        <div class="ap-stage">
+          <button class="btn btn-ico ap-arrow" id="ap-prev" title="Précédent">←</button>
+          <div class="ap-big ${anim || ""}"><img src="${a.img}" alt="${a.label}" draggable="false"></div>
+          <button class="btn btn-ico ap-arrow" id="ap-next" title="Suivant">→</button>
+        </div>
+        <p class="ap-name">${a.label}</p>
+        <div class="ap-strip">
+          ${window.AVATARS.map((x, i) => `<button class="ap-thumb ${i === idx ? "selected" : ""}" data-i="${i}" title="${x.label}"><img src="${x.img}" alt="${x.label}" draggable="false"></button>`).join("")}
+        </div>
+        <div class="row-center ap-actions">
+          <button class="btn primary" id="ap-choose">Choisir cet avatar</button>
+        </div>`;
+
+      el("ap-close").addEventListener("click", close);
+      el("ap-prev").addEventListener("click", () => move(-1));
+      el("ap-next").addEventListener("click", () => move(1));
+      el("ap-choose").addEventListener("click", () => {
+        window.Storage.updateProfile({ avatar: window.AVATARS[idx].id });
+        close();
+        start();
+        window.App.refreshHeader();
+      });
+      overlay.querySelectorAll(".ap-thumb").forEach((t) =>
+        t.addEventListener("click", () => {
+          idx = Number(t.dataset.i);
+          renderStage("ap-right");
+        })
+      );
+      const sel = overlay.querySelector(".ap-thumb.selected");
+      if (sel && sel.scrollIntoView) sel.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    let touchX = null;
+    overlay.addEventListener("touchstart", (e) => {
+      touchX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+    }, { passive: true });
+    overlay.addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchX;
+      const d = endX - touchX;
+      if (Math.abs(d) > 40) move(d < 0 ? 1 : -1);
+      touchX = null;
+    }, { passive: true });
+
+    document.addEventListener("keydown", onKey);
+    renderStage("ap-right");
   }
 
   return { start, applyThemeFromState };
