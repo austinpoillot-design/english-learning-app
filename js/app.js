@@ -162,7 +162,22 @@
     el("tabbar-backdrop").classList.remove("open");
   }
 
+  function renderPageHead(view) {
+    const head = el("page-head");
+    if (!head) return;
+    if (view === "home" || view === "onboarding") {
+      head.innerHTML = "";
+      head.classList.remove("show");
+      return;
+    }
+    head.innerHTML = `<button class="btn btn-ico head-back" id="head-back" title="Retour à l'accueil">←</button><span class="head-title">${esc(ACTIVITY_LABELS[view] || view)}</span>`;
+    head.classList.add("show");
+    const back = el("head-back");
+    if (back) back.addEventListener("click", () => go("home"));
+  }
+
   function go(view) {
+    closeSheet();
     const nav = el("nav");
     nav.dataset.view = view;
     document.body.dataset.view = view;
@@ -177,6 +192,7 @@
     if (moreBtn) moreBtn.classList.toggle("active", moreActive);
     if (view !== "onboarding") window.Storage.setLastActivity(view);
     (views[view] || renderHome)();
+    renderPageHead(view);
     window.scrollTo(0, 0);
   }
 
@@ -209,7 +225,7 @@
     overlay.className = "prank-overlay";
     overlay.innerHTML = `
       <div class="prank-card">
-        <div class="prank-pip">${window.icon("pip")}</div>
+        <div class="prank-pip pip-blink">${window.icon("pip")}</div>
         <h3 class="prank-title">${esc(p.title)}</h3>
         <p class="prank-msg">${p.message}</p>
         <button class="btn primary prank-btn">${esc(p.button || "Fermer")}</button>
@@ -257,9 +273,9 @@
       </div>
 
       <div class="hero-wrap">
-        <span class="hero-pip">${window.icon("pip")}</span>
+        <span class="hero-pip pip-blink">${window.icon("pip")}</span>
         <div class="hero-card">
-          <p class="hero-num">${due}</p>
+          <p class="hero-num" id="hero-num">${due}</p>
           <p class="hero-sub">${due > 0 ? (due > 1 ? "cartes t'attendent" : "carte t'attend") : "tout est à jour, bravo !"}</p>
           <a class="btn hero-btn" href="#" data-go="vocab">Commencer</a>
         </div>
@@ -270,7 +286,7 @@
         <span>Objectif du jour</span>
         <span><strong>${daily}</strong> / ${goal} XP</span>
       </div>
-      <div class="progress-line big"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="progress-line big"><div class="progress-fill" id="goal-bar" style="width:${pct}%"></div></div>
 
       <div class="tile-grid">
         ${HOME_MODULES.map(
@@ -287,6 +303,32 @@
         go(a.dataset.go);
       })
     );
+    animateHome(due, pct);
+  }
+
+  function animateHome(target, pct) {
+    const num = el("hero-num");
+    if (num) {
+      if (typeof requestAnimationFrame === "function" && target > 0) {
+        num.textContent = "0";
+        const t0 = Date.now();
+        const step = () => {
+          const p = Math.min(1, (Date.now() - t0) / 900);
+          num.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      } else {
+        num.textContent = String(target);
+      }
+    }
+    const bar = el("goal-bar");
+    if (bar) {
+      bar.style.width = "0%";
+      setTimeout(() => {
+        bar.style.width = pct + "%";
+      }, 120);
+    }
   }
 
   function renderProgress() {

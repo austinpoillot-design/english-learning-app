@@ -61,7 +61,7 @@ window.Tutor = (function () {
     el("view").innerHTML = `
       <div class="tutor-full">
         <div class="tutor-head">
-          <span class="pip-chip">${window.icon("pip")}</span>
+          <span class="pip-chip pip-blink">${window.icon("pip")}</span>
           <div class="tutor-head-txt">
             <strong>Pip</strong>
             <span class="muted small">ton tuteur IA · bêta</span>
@@ -119,7 +119,7 @@ window.Tutor = (function () {
     pushMsg(window.AI.message(text, "user"));
 
     const area = el("tutor-chat");
-    area.insertAdjacentHTML("beforeend", `<div class="chat-msg ai typing" id="tutor-typing"><p><span class="pip-face">${window.icon("pip-wait")}</span> Pip réfléchit…</p></div>`);
+    area.insertAdjacentHTML("beforeend", `<div class="chat-msg ai typing" id="tutor-typing"><p><span class="pip-face">${window.icon("pip-wait")}</span> <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></p></div>`);
     area.scrollTop = area.scrollHeight;
 
     try {

@@ -17,14 +17,16 @@ window.Dictionary = (function () {
 
   function renderModes() {
     el("dict-modes").innerHTML = `
-      <button class="theme-chip ${mode === "en" ? "selected" : ""}" data-mode="en">🇬🇧 Anglais → Français</button>
-      <button class="theme-chip ${mode === "fr" ? "selected" : ""}" data-mode="fr">🇫🇷 Français → Anglais</button>`;
+      <div class="seg">
+        <button class="seg-btn ${mode === "en" ? "selected" : ""}" data-mode="en">🇬🇧 EN → FR</button>
+        <button class="seg-btn ${mode === "fr" ? "selected" : ""}" data-mode="fr">🇫🇷 FR → EN</button>
+      </div>`;
     el("dict-modes").querySelectorAll("[data-mode]").forEach((b) =>
       b.addEventListener("click", () => {
         mode = b.dataset.mode;
         renderModes();
         el("dict-input").placeholder = placeholder();
-        el("dict-result").innerHTML = "";
+        showWordOfDay();
       })
     );
   }
@@ -40,6 +42,7 @@ window.Dictionary = (function () {
       </form>
       <div id="dict-result"></div>`;
     renderModes();
+    showWordOfDay();
     el("dict-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const word = el("dict-input").value.trim();
@@ -239,6 +242,36 @@ window.Dictionary = (function () {
       </div>
       ${alternatives && alternatives.length ? `<div class="card"><p><strong>Autres traductions :</strong> ${alternatives.map((t) => `<button class="btn chip" data-word="${esc(t)}" data-lang="fr">${esc(t)}</button>`).join(" ")}</p></div>` : ""}`;
     bindActions({ en, fr });
+  }
+
+  function wordOfTheDay() {
+    const words = window.CONTENT.vocabulary.filter((w) => w.level === window.Storage.load().level);
+    if (!words.length) return null;
+    const d = window.Storage.today();
+    let h = 0;
+    for (let i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) >>> 0;
+    return words[h % words.length];
+  }
+
+  function showWordOfDay() {
+    const w = wordOfTheDay();
+    if (!w) return;
+    window.Speech.lookupAudio(w.en);
+    el("dict-result").innerHTML = `
+      <div class="card dict-wotd">
+        <p class="muted small">🌟 Mot du jour</p>
+        <div class="row-between">
+          <div>
+            <h3 class="dict-word">${esc(w.en)}</h3>
+            <p class="translation">🇫🇷 ${esc(w.fr)}</p>
+          </div>
+          <div class="col-gap">
+            ${window.Speech.supportedSpeak() ? `<button class="btn btn-ico" id="dict-speak" title="Prononcer">🔊</button>` : ""}
+            <button class="btn success small-btn" id="dict-add">＋ Ajouter</button>
+          </div>
+        </div>
+      </div>`;
+    bindActions({ en: w.en, fr: w.fr });
   }
 
   function bindActions(pair) {
