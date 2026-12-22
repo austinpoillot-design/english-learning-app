@@ -1,9 +1,8 @@
 window.Onboarding = (function () {
   const TOTAL_STEPS = 5;
   let step = 0;
-  let draft = { avatar: "🦊", objective: "", dailyMinutes: 10, themes: [], level: "A1" };
+  let draft = { avatar: "renard", objective: "", dailyMinutes: 10, themes: [], level: "A1" };
 
-  const AVATARS = ["🦊", "🐼", "🐸", "🦉", "🐳", "🦄", "🐨", "🦋"];
   const OBJECTIVES = [
     { id: "voyage", label: "Voyager", icon: "suitcase", desc: "Partir à l'étranger sereinement" },
     { id: "travail", label: "Travailler en anglais", icon: "briefcase", desc: "CV, réunions, emails" },
@@ -45,7 +44,7 @@ window.Onboarding = (function () {
   function start() {
     const saved = window.Storage.load().profile;
     draft = Object.assign(draft, {
-      avatar: saved.avatar || draft.avatar,
+      avatar: window.avatarId(saved.avatar) || draft.avatar,
       objective: saved.objective || "",
       dailyMinutes: saved.dailyMinutes || 10,
       themes: saved.themes || [],
@@ -92,7 +91,7 @@ window.Onboarding = (function () {
       body.innerHTML = `
         <p class="muted">Il te suivra partout dans l'app.</p>
         <div class="ob-grid avatars">
-          ${AVATARS.map((a) => `<button class="ob-avatar ${draft.avatar === a ? "selected" : ""}" data-v="${a}">${a}</button>`).join("")}
+          ${window.AVATARS.map((a) => `<button class="ob-avatar ${draft.avatar === a.id ? "selected" : ""}" data-v="${a.id}" title="${a.label}"><img src="${a.img}" alt="${a.label}" draggable="false"></button>`).join("")}
         </div>`;
       body.querySelectorAll(".ob-avatar").forEach((b) =>
         b.addEventListener("click", () => { draft.avatar = b.dataset.v; renderBody(); })

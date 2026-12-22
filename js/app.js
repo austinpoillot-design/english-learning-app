@@ -91,7 +91,7 @@
     if (chip) {
       chip.style.display = "flex";
       el("user-pseudo").textContent = window.Auth.getPseudo() || "Apprenant";
-      el("user-avatar").textContent = s.profile.avatar || "🙂";
+      el("user-avatar").innerHTML = window.avatarHtml(s.profile.avatar);
     }
   }
 
@@ -268,7 +268,7 @@
         <div class="home-meta">
           <button class="lvl-pill" data-go="profile" title="Changer de niveau">Niveau ${level.id}</button>
           <span class="streak-pill">🔥 <strong>${s.streak}</strong> j</span>
-          <button class="avatar-pill" data-go="profile" title="Mon profil">${s.profile.avatar || "🙂"}</button>
+          <button class="avatar-pill" data-go="profile" title="Mon profil">${window.avatarHtml(s.profile.avatar)}</button>
         </div>
       </div>
 

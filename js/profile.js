@@ -1,5 +1,4 @@
 window.Profile = (function () {
-  const AVATARS = ["🦊", "🐼", "🐸", "🦉", "🐳", "🦄", "🐨", "🦋"];
   const OBJECTIVES = [
     { id: "voyage", label: "Voyager", icon: "suitcase" },
     { id: "travail", label: "Travailler", icon: "briefcase" },
@@ -41,7 +40,7 @@ window.Profile = (function () {
     el("view").innerHTML = `
       <h2>Profil</h2>
       <div class="card profile-head" style="--lvl:${level ? level.color : "#CBB3E6"}">
-        <div class="profile-avatar">${p.avatar || "🙂"}</div>
+        <div class="profile-avatar">${window.avatarHtml(p.avatar)}</div>
         <div class="profile-head-txt">
           <p class="profile-name">${esc(window.Auth.getPseudo() || "Apprenant")}</p>
           <p class="muted small">${esc(window.Auth.getEmail() || "")}</p>
@@ -55,7 +54,7 @@ window.Profile = (function () {
 
       <h4>${window.icon("profile")} Avatar</h4>
       <div class="chip-cloud">
-        ${AVATARS.map((a) => `<button class="theme-chip avatar-chip ${p.avatar === a ? "selected" : ""}" data-avatar="${a}">${a}</button>`).join("")}
+        ${window.AVATARS.map((a) => `<button class="theme-chip avatar-chip ${p.avatar === a.id || p.avatar === a.legacy ? "selected" : ""}" data-avatar="${a.id}" title="${a.label}"><img src="${a.img}" alt="${a.label}" draggable="false"></button>`).join("")}
       </div>
 
       <h4>${window.icon("progress")} Niveau</h4>
