@@ -147,7 +147,9 @@ window.Flashcards = (function () {
 
   function grade(answer) {
     const word = current.word;
-    const ok = accepts(word, answer);
+    const ok = current.mode === "mcq"
+      ? normalize(answer) === normalize(word.fr)
+      : accepts(word, answer);
     attempts++;
     if (ok && current.first) firstTry++;
     window.Storage.updateSrsCard(word.en, ok);

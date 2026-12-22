@@ -64,7 +64,7 @@ window.Dictionary = (function () {
       (data.matches || []).forEach((m) => {
         const t = m && m.translation ? String(m.translation).trim().toLowerCase() : "";
         const q = parseFloat(m && m.quality);
-        if (t && !seen.has(t) && (!isNaN(q) ? q >= 70 : true) && alternatives.length < 6) {
+        if (t && t.split(/\s+/).length <= 2 && !seen.has(t) && (!isNaN(q) ? q >= 70 : true) && alternatives.length < 6) {
           seen.add(t);
           alternatives.push(m.translation.trim());
         }
