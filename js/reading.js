@@ -47,10 +47,10 @@ window.Reading = (function () {
     "A Trip to Brighton": { s1: "#8FC6F0", s2: "#EAF6FF", ac: "#2EC4B6", mood: "#FFCB1F" },
     "The Rise of Remote Work": { s1: "#5B7FF2", s2: "#232F6E", ac: "#5B7FF2", mood: "#5B7FF2" },
     "The Paradox of Choice": { s1: "#2EC4B6", s2: "#FDFBF5", ac: "#2EC4B6", mood: "#2EC4B6" },
-    "The Economy of Attention": { s1: "#1D1D2E", s2: "#4A4A85", ac: "#F26B93", mood: "#F26B93" },
+    "The Economy of Attention": { s1: "#0C0C24", s2: "#4A4A85", ac: "#F26B93", mood: "#F26B93" },
     "The Red Suitcase": { s1: "#FFD9A0", s2: "#FFF3E0", ac: "#F5882E", mood: "#F5882E" },
-    "The Night Bus": { s1: "#101A38", s2: "#2A3A66", ac: "#FFCB1F", mood: "#2438B8" },
-    "The Lighthouse Message": { s1: "#2C2A5C", s2: "#6A5CA8", ac: "#FFCB1F", mood: "#6A5CA8" },
+    "The Night Bus": { s1: "#0A102E", s2: "#2A3A66", ac: "#FFCB1F", mood: "#2438B8" },
+    "The Lighthouse Message": { s1: "#0D1140", s2: "#4A4390", ac: "#FFCB1F", mood: "#6A5CA8" },
     "The Museum of Lost Things": { s1: "#C9A97A", s2: "#F2E8D5", ac: "#C4314B", mood: "#C9A97A" },
     "The Weather Forecaster": { s1: "#7FA6C9", s2: "#D6E6F2", ac: "#2438B8", mood: "#4A7FB5" }
   };
@@ -72,13 +72,13 @@ window.Reading = (function () {
         <rect x="34" y="96" width="12" height="52" fill="#8A6A42"/>
         <circle cx="40" cy="92" r="15" fill="#F7F1E5" stroke="#161616" stroke-width="3"/>
         <line x1="40" y1="92" x2="40" y2="83" stroke="#161616" stroke-width="2.5"/><line x1="40" y1="92" x2="47" y2="95" stroke="#161616" stroke-width="2.5"/>
-        <g class="rd-train">
+        <g transform="translate(246 93) scale(1.25) translate(-246 -93)"><g class="rd-train">
           <rect x="120" y="66" width="252" height="52" rx="12" fill="#F26B93"/>
           <rect x="120" y="66" width="252" height="10" rx="5" fill="#E05A82"/>
           <rect x="136" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/><rect x="182" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/><rect x="228" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/><rect x="274" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/>
           <rect x="322" y="80" width="16" height="36" rx="4" fill="#2438B8"/>
           <circle cx="164" cy="120" r="9" fill="#161616"/><circle cx="308" cy="120" r="9" fill="#161616"/>
-          <circle cx="136" cy="112" r="5" fill="#FFF3B0" class="rd-glow"/>
+          <circle cx="136" cy="112" r="5" fill="#FFF3B0" class="rd-glow"/></g>
         </g>
       </g>
       <g data-depth="0.6">
@@ -114,13 +114,13 @@ window.Reading = (function () {
         <rect x="0" y="152" width="400" height="48" fill="#0C1128"/>
         <ellipse cx="130" cy="176" rx="30" ry="5" fill="#2A3A66" opacity="0.8"/>
         <ellipse cx="300" cy="186" rx="36" ry="6" fill="#2A3A66" opacity="0.6"/>
-        <g class="rd-float">
+        <g transform="translate(202 114) scale(1.22) translate(-202 -114)"><g class="rd-float">
           <rect x="112" y="82" width="180" height="62" rx="12" fill="#3E6B4F"/>
           <rect x="112" y="82" width="180" height="9" rx="4" fill="#2C4A38"/>
           <rect x="126" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="162" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="198" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="234" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/>
           <rect x="268" y="94" width="20" height="48" rx="4" fill="#2C4A38"/>
           <circle cx="140" cy="146" r="9" fill="#161616"/><circle cx="256" cy="146" r="9" fill="#161616"/>
-          <polygon points="112,128 76,140 76,156 112,140" fill="#FFF3B0" opacity="0.3"/>
+          <polygon points="112,128 76,140 76,156 112,140" fill="#FFF3B0" opacity="0.3"/></g>
         </g>
       </g>`;
     } else if (key === "The Lighthouse Message") {
@@ -128,7 +128,7 @@ window.Reading = (function () {
         <g class="rd-star" fill="#F7F1E5"><circle cx="30" cy="26" r="2"/><circle cx="80" cy="44" r="1.5"/><circle cx="140" cy="20" r="2"/><circle cx="200" cy="36" r="1.5"/><circle cx="260" cy="22" r="2"/><circle cx="320" cy="46" r="1.5"/><circle cx="376" cy="28" r="2"/><circle cx="55" cy="70" r="1.3"/><circle cx="176" cy="56" r="1.3"/><circle cx="296" cy="66" r="1.4"/></g>
         <circle cx="352" cy="30" r="12" fill="#F7F1E5" opacity="0.85"/>
       </g>
-      <g data-depth="0.18" class="rd-beam"><polygon points="192,88 400,52 400,118" fill="#FFCB1F" opacity="0.45"/></g>
+      <g data-depth="0.18" class="rd-beam"><polygon points="192,80 400,30 400,132" fill="#FFCB1F" opacity="0.5"/></g>
       <g data-depth="0.3" fill="#FFFFFF" opacity="0.35"><ellipse cx="80" cy="88" rx="36" ry="11"/><ellipse cx="104" cy="82" rx="22" ry="9"/></g>
       <g data-depth="0.45">
         <path d="M0 168 Q100 152 200 164 T400 158 V200 H0 Z" fill="#1B2C5C"/>
@@ -136,12 +136,12 @@ window.Reading = (function () {
         <path d="M60 186 Q160 176 260 184" fill="none" stroke="#4A5FA8" stroke-width="2" opacity="0.6" class="rd-wave2"/>
       </g>
       <g data-depth="0.6">
-        <ellipse cx="192" cy="172" rx="34" ry="9" fill="#101A38"/>
-        <polygon points="176,170 208,170 202,98 182,98" fill="#F7F1E5"/>
-        <rect x="184" y="110" width="15" height="11" fill="#D64545"/><rect x="186" y="132" width="12" height="11" fill="#D64545"/>
-        <rect x="180" y="86" width="18" height="14" rx="3" fill="#2438B8"/>
-        <circle cx="189" cy="93" r="5" fill="#FFCB1F" class="rd-glow"/>
-        <rect x="171" y="79" width="36" height="7" rx="3.5" fill="#D64545"/>
+        <ellipse cx="190" cy="173" rx="48" ry="12" fill="#101A38"/>
+        <polygon points="166,172 214,172 205,82 175,82" fill="#F7F1E5"/>
+        <rect x="172" y="100" width="36" height="17" fill="#D64545"/><rect x="170" y="132" width="42" height="17" fill="#D64545"/>
+        <rect x="177" y="64" width="26" height="18" rx="4" fill="#2438B8"/>
+        <circle cx="190" cy="73" r="7" fill="#FFCB1F" class="rd-glow"/>
+        <rect x="166" y="55" width="48" height="9" rx="4.5" fill="#D64545"/>
         <g class="rd-float" style="animation-delay:-1.5s">
           <path d="M300 176 L300 152 L316 162 Z" fill="#F7F1E5"/>
           <path d="M298 176 L298 158 L288 166 Z" fill="#CBB3E6"/>
@@ -160,7 +160,7 @@ window.Reading = (function () {
         <rect x="36" y="164" width="328" height="9" rx="4" fill="#8A6A42"/>
         <rect x="42" y="117" width="6" height="47" fill="#7A5C38"/><rect x="352" y="117" width="6" height="47" fill="#7A5C38"/>
       </g>
-      <g data-depth="0.55">
+      <g transform="translate(200 130) scale(1.14) translate(-200 -130)"><g data-depth="0.55">
         <path d="M96 108 Q96 76 122 76 Q148 76 148 108 Z" fill="#2438B8"/>
         <rect x="119" y="76" width="6" height="30" fill="#161616"/>
         <path d="M122 108 Q131 122 122 132 Q113 122 122 108" fill="none" stroke="#8A6A42" stroke-width="4"/>
@@ -176,18 +176,18 @@ window.Reading = (function () {
         <circle cx="316" cy="94" r="2.5" fill="#F26B93"/><circle cx="325" cy="97" r="2" fill="#45C98B"/>
         <rect x="60" y="132" width="40" height="32" rx="3" fill="#F5882E"/><rect x="60" y="138" width="40" height="5" fill="#D6711F"/><rect x="60" y="150" width="40" height="5" fill="#D6711F"/>
         <circle cx="252" cy="158" r="9" fill="#CBB3E6"/><circle cx="246" cy="152" r="6" fill="#CBB3E6"/><circle cx="258" cy="152" r="6" fill="#CBB3E6"/>
-        <circle cx="243" cy="153" r="1.5" fill="#161616"/><circle cx="251" cy="153" r="1.5" fill="#161616"/>
+        <circle cx="243" cy="153" r="1.5" fill="#161616"/><circle cx="251" cy="153" r="1.5" fill="#161616"/></g>
       </g>`;
     } else if (key === "The Weather Forecaster") {
       art = `<g data-depth="0.1">
         <circle cx="296" cy="52" r="24" fill="#FFCB1F" class="rd-pulse"/>
         <g class="rd-drift" fill="#FFFFFF" opacity="0.8"><ellipse cx="330" cy="26" rx="24" ry="9"/></g>
       </g>
-      <g data-depth="0.3">
+      <g transform="translate(122 70) scale(1.2) translate(-122 -70)"><g data-depth="0.3">
         <ellipse cx="118" cy="72" rx="58" ry="24" fill="#FFFFFF" opacity="0.97"/>
         <ellipse cx="166" cy="62" rx="38" ry="19" fill="#FFFFFF" opacity="0.97"/>
         <ellipse cx="74" cy="64" rx="30" ry="16" fill="#EDF2F7" opacity="0.97"/>
-        <ellipse cx="140" cy="52" rx="24" ry="13" fill="#FFFFFF"/>
+        <ellipse cx="140" cy="52" rx="24" ry="13" fill="#FFFFFF"/></g>
       </g>
       <polygon points="128,104 142,104 132,120 146,118 118,146 128,126 116,128" fill="#FFCB1F" class="rd-lightning"/>
       <g class="rd-rain" data-depth="0.45" stroke="#4A7FB5" stroke-width="2.5" stroke-linecap="round">
@@ -210,7 +210,7 @@ window.Reading = (function () {
       </g>
       <g data-depth="0.42"><ellipse cx="100" cy="192" rx="200" ry="46" fill="#45C98B"/><ellipse cx="330" cy="198" rx="210" ry="50" fill="#3AAE78"/></g>
       <g data-depth="0.6">
-        <g class="rd-float">
+        <g transform="translate(262 150) scale(1.2) translate(-262 -150)"><g class="rd-float">
           <ellipse cx="256" cy="168" rx="26" ry="4" fill="#00000018"/>
           <rect x="234" y="140" width="46" height="24" rx="12" fill="#F7F1E5"/>
           <circle cx="286" cy="142" r="13" fill="#F7F1E5"/>
@@ -218,7 +218,7 @@ window.Reading = (function () {
           <rect x="238" y="128" width="9" height="15" rx="4.5" fill="#F7F1E5"/>
           <path d="M234 146 Q222 138 224 128" fill="none" stroke="#F7F1E5" stroke-width="6" stroke-linecap="round"/>
           <circle cx="282" cy="140" r="2.4" fill="#161616"/><circle cx="291" cy="140" r="2.4" fill="#161616"/>
-          <ellipse cx="287" cy="147" rx="4" ry="3" fill="#161616"/>
+          <ellipse cx="287" cy="147" rx="4" ry="3" fill="#161616"/></g>
         </g>
         <circle cx="316" cy="164" r="9" fill="#D64545" class="rd-pulse"/>
         <rect x="307" y="155" width="18" height="4" rx="2" fill="#8E2B2B" transform="rotate(24 316 157)"/>
@@ -230,10 +230,10 @@ window.Reading = (function () {
         <g class="rd-drift" fill="#FFFFFF" opacity="0.85"><ellipse cx="246" cy="34" rx="32" ry="11"/><ellipse cx="268" cy="28" rx="20" ry="9"/></g>
         <g class="rd-bird" stroke="#161616" stroke-width="2" fill="none"><path d="M150 56 q6 -7 12 0 M172 48 q6 -7 12 0 M322 62 q6 -7 12 0"/></g>
       </g>
-      <g data-depth="0.25" class="rd-float" style="animation-delay:-2s">
+      <g transform="translate(198 97) scale(1.3) translate(-198 -97)"><g data-depth="0.25" class="rd-float" style="animation-delay:-2s">
         <path d="M196 108 L196 76 L214 90 Z" fill="#F7F1E5"/>
         <path d="M194 108 L194 82 L182 92 Z" fill="#F26B93"/>
-        <path d="M176 112 Q196 102 220 112 L216 118 L180 118 Z" fill="#8A6A42"/>
+        <path d="M176 112 Q196 102 220 112 L216 118 L180 118 Z" fill="#8A6A42"/></g>
       </g>
       <path d="M0 128 Q100 118 200 128 T400 124 V200 H0 Z" fill="#2EC4B6" class="rd-wave" data-depth="0.35"/>
       <path d="M0 144 Q100 134 200 144 T400 140 V200 H0 Z" fill="#25A99C" class="rd-wave2" data-depth="0.45"/>
@@ -260,10 +260,10 @@ window.Reading = (function () {
       </g>
       <g data-depth="0.55">
         <rect x="0" y="140" width="400" height="60" fill="#1A2460"/>
-        <rect x="146" y="86" width="94" height="60" rx="7" fill="#161616"/>
+        <g transform="translate(193 121) scale(1.18) translate(-193 -121)"><rect x="146" y="86" width="94" height="60" rx="7" fill="#161616"/>
         <rect x="153" y="93" width="80" height="46" rx="4" fill="#9CCBF2"/>
         <rect x="160" y="100" width="34" height="5" rx="2.5" fill="#2438B8" opacity="0.7"/><rect x="160" y="110" width="52" height="5" rx="2.5" fill="#2438B8" opacity="0.5"/><rect x="160" y="120" width="44" height="5" rx="2.5" fill="#2438B8" opacity="0.5"/>
-        <path d="M134 146 L252 146 L260 156 L126 156 Z" fill="#2B2B2B"/>
+        <path d="M134 146 L252 146 L260 156 L126 156 Z" fill="#2B2B2B"/></g>
         <rect x="292" y="118" width="24" height="18" rx="5" fill="#CBB3E6"/>
         <path d="M298 112 q4 -7 0 -13 M308 112 q4 -7 0 -13" stroke="#CBB3E6" stroke-width="2.5" fill="none" class="rd-steam"/>
         <g class="rd-float" style="animation-delay:-1.2s">
@@ -284,7 +284,7 @@ window.Reading = (function () {
         <rect x="28" y="158" width="344" height="8" rx="4" fill="#1A8F85"/>
         <rect x="34" y="112" width="7" height="46" fill="#137A70"/><rect x="359" y="112" width="7" height="46" fill="#137A70"/>
       </g>
-      <g data-depth="0.55">
+      <g transform="translate(200 110) scale(1.13) translate(-200 -110)"><g data-depth="0.55">
         <rect x="56" y="70" width="28" height="34" rx="9" fill="#CBB3E6"/><rect x="56" y="67" width="28" height="7" rx="3.5" fill="#161616"/>
         <rect x="94" y="76" width="28" height="28" rx="9" fill="#FFCB1F"/><rect x="94" y="73" width="28" height="7" rx="3.5" fill="#161616"/>
         <rect x="132" y="70" width="28" height="34" rx="9" fill="#9CCBF2"/><rect x="132" y="67" width="28" height="7" rx="3.5" fill="#161616"/>
@@ -299,7 +299,7 @@ window.Reading = (function () {
         <rect x="180" y="132" width="28" height="26" rx="9" fill="#5B7FF2"/><rect x="180" y="129" width="28" height="7" rx="3.5" fill="#161616"/>
         <g class="rd-float" style="animation-delay:-0.6s">
           <rect x="252" y="126" width="52" height="30" rx="4" fill="#FDFBF5" transform="rotate(-5 278 141)"/>
-          <text x="278" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C4314B" text-anchor="middle" transform="rotate(-5 278 141)">-50%</text>
+          <text x="278" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C4314B" text-anchor="middle" transform="rotate(-5 278 141)">-50%</text></g>
         </g>
       </g>`;
     } else {
@@ -307,13 +307,13 @@ window.Reading = (function () {
         <line x1="200" y1="0" x2="200" y2="32" stroke="#8A6A42" stroke-width="3"/>
         <circle cx="200" cy="38" r="9" fill="#FFF3B0" class="rd-glow"/>
       </g>
-      <g data-depth="0.35">
+      <g transform="translate(200 95) scale(1.2) translate(-200 -95)"><g data-depth="0.35">
         <rect x="60" y="52" width="22" height="86" rx="5" fill="#F26B93" transform="rotate(-9 71 95)"/>
         <rect x="94" y="44" width="22" height="94" rx="5" fill="#45C98B"/>
         <rect x="128" y="56" width="22" height="82" rx="5" fill="#9CCBF2" transform="rotate(7 139 97)"/>
         <rect x="250" y="48" width="22" height="90" rx="5" fill="#FFCB1F" transform="rotate(8 261 93)"/>
         <rect x="284" y="58" width="22" height="80" rx="5" fill="#CBB3E6"/>
-        <rect x="318" y="50" width="22" height="88" rx="5" fill="#5B7FF2" transform="rotate(-6 329 94)"/>
+        <rect x="318" y="50" width="22" height="88" rx="5" fill="#5B7FF2" transform="rotate(-6 329 94)"/></g>
       </g>
       <g data-depth="0.6"><rect x="0" y="146" width="400" height="54" fill="#E4D9C4"/><rect x="0" y="146" width="400" height="6" fill="#D4C6AC"/></g>`;
     }
