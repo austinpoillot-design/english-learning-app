@@ -60,13 +60,16 @@ window.Reading = (function () {
       <div id="rd-result"></div>`;
 
     el("rd-back").addEventListener("click", () => start(window.Storage.load().level));
-    el("rd-listen").addEventListener("click", () => window.Speech.speak(text.text));
-    el("rd-slow").addEventListener("click", () => window.Speech.speak(text.text, null, 0.65));
+    el("rd-listen").addEventListener("click", () => window.Speech.speakChunks(text.text));
+    el("rd-slow").addEventListener("click", () => window.Speech.speakChunks(text.text, null, 0.65));
 
     document.querySelectorAll(".word").forEach((span) => {
       span.addEventListener("click", () => {
         const w = span.dataset.word;
-        if (w && w.length > 1) window.Dictionary.search(w);
+        if (w && w.length > 1) {
+          window.App.go("dictionary");
+          window.Dictionary.search(w);
+        }
       });
     });
 

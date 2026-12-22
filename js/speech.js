@@ -129,5 +129,51 @@ window.Speech = (function () {
     return 1 - dp[m][n] / Math.max(m, n);
   }
 
-  return { supportedSpeak, speak, speakSmart, playUrl, lookupAudio, supportedRecognize, recognize, similarity };
+  let speakSeq = 0;
+
+  function speakChunks(text, onEnd, rate) {
+    if (!supportedSpeak()) {
+      if (onEnd) onEnd();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const seq = ++speakSeq;
+      const sentences = String(text).match(/[^.!?]+[.!?]*[\s\n]*/g) || [String(text)];
+      const parts = [];
+      let cur = "";
+      sentences.forEach((p) => {
+        if ((cur + p).length > 180) {
+          if (cur.trim()) parts.push(cur.trim());
+          cur = p;
+        } else {
+          cur += p;
+        }
+      });
+      if (cur.trim()) parts.push(cur.trim());
+
+      const speakNext = () => {
+        if (seq !== speakSeq) return;
+        if (!parts.length) {
+          if (onEnd) onEnd();
+          return;
+        }
+        const chunk = parts.shift();
+        const utterance = new SpeechSynthesisUtterance(chunk);
+        utterance.lang = "en-GB";
+        utterance.rate = rate || 0.9;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find((v) => v.lang && v.lang.startsWith("en"));
+        if (enVoice) utterance.voice = enVoice;
+        utterance.onend = speakNext;
+        utterance.onerror = () => {};
+        window.speechSynthesis.speak(utterance);
+      };
+      speakNext();
+    } catch (e) {
+      if (onEnd) onEnd();
+    }
+  }
+
+  return { supportedSpeak, speak, speakChunks, speakSmart, playUrl, lookupAudio, supportedRecognize, recognize, similarity };
 })();
