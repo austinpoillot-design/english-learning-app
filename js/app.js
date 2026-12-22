@@ -181,6 +181,15 @@
     }
   }
 
+  function insertModuleHero(view) {
+    const viewEl = el("view");
+    if (!viewEl) return;
+    const old = viewEl.querySelector(".mod-hero");
+    if (old) old.remove();
+    const heroHtml = window.ModuleArt ? window.ModuleArt.hero(view) : "";
+    if (heroHtml) viewEl.insertAdjacentHTML("afterbegin", heroHtml);
+  }
+
   function go(view) {
     closeSheet();
     const nav = el("nav");
@@ -198,6 +207,7 @@
     if (view !== "onboarding") window.Storage.setLastActivity(view);
     (views[view] || renderHome)();
     renderPageHead(view);
+    insertModuleHero(view);
     window.scrollTo(0, 0);
   }
 

@@ -3208,3 +3208,149 @@ body[data-view="reading"] .exercise.card {
     animation: none !important;
   }
 }
+
+/* ===== Univers animes des modules ===== */
+
+.mod-hero {
+  margin: 6px 0 16px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.mod-hero svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 190px;
+}
+
+@media (max-width: 860px) {
+  .mod-hero {
+    margin: 4px -18px 14px;
+    border-radius: 0;
+  }
+
+  .mod-hero svg {
+    max-height: 130px;
+  }
+}
+
+.mw-letter {
+  opacity: 0;
+  animation: mwWrite 0.45s ease forwards;
+}
+
+.mw-pen {
+  animation: mwPen 4s ease-in-out infinite alternate;
+}
+
+.mw-flip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mwFlip 3.6s ease-in-out infinite;
+}
+
+.mw-pop {
+  animation: mwPop 2.8s ease-in-out infinite;
+}
+
+.mw-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rdPulse 2.2s ease-in-out infinite;
+}
+
+.mw-dart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mwDart 3.4s ease-in-out infinite;
+}
+
+.mw-wiggle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mwWiggle 2.6s ease-in-out infinite;
+}
+
+.mw-underline {
+  stroke-dasharray: 230;
+  animation: mwUnderline 4s ease-in-out infinite;
+}
+
+.mw-wave {
+  animation: mwWave 1.6s ease-in-out infinite;
+}
+
+.mw-float {
+  animation: mwFloat 3s ease-in-out infinite alternate;
+}
+
+.mw-rise {
+  animation: mwRise 3.4s ease-in infinite;
+}
+
+@keyframes mwWrite {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mwPen {
+  0% { transform: translate(-88px, 0) rotate(-4deg); }
+  45% { transform: translate(-34px, 0) rotate(2deg); }
+  55% { transform: translate(-30px, -7px) rotate(6deg); }
+  100% { transform: translate(-88px, 0) rotate(-4deg); }
+}
+
+@keyframes mwFlip {
+  0%, 18% { transform: scaleX(1); }
+  32%, 62% { transform: scaleX(0.06); }
+  78%, 100% { transform: scaleX(1); }
+}
+
+@keyframes mwPop {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes mwDart {
+  0%, 100% { transform: translate(26px, -18px) rotate(6deg); }
+  40%, 70% { transform: translate(0, 0) rotate(0deg); }
+  85% { transform: translate(2px, -3px) rotate(-2deg); }
+}
+
+@keyframes mwWiggle {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-2px); }
+}
+
+@keyframes mwUnderline {
+  0%, 15% { stroke-dashoffset: 230; }
+  55%, 75% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 230; }
+}
+
+@keyframes mwWave {
+  0%, 100% { opacity: 0.2; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(4px); }
+}
+
+@keyframes mwFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+@keyframes mwRise {
+  0% { opacity: 0; transform: translateY(14px); }
+  30% { opacity: 1; }
+  70% { opacity: 1; transform: translateY(-10px); }
+  100% { opacity: 0; transform: translateY(-22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mw-letter, .mw-pen, .mw-flip, .mw-pop, .mw-pulse, .mw-dart, .mw-wiggle, .mw-underline, .mw-wave, .mw-float, .mw-rise {
+    animation: none !important;
+  }
+
+  .mw-letter { opacity: 1; }
+  .mw-underline { stroke-dashoffset: 0; }
+}
