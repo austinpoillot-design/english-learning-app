@@ -317,10 +317,10 @@ window.Reading = (function () {
       </g>
       <g data-depth="0.6"><rect x="0" y="146" width="400" height="54" fill="#E4D9C4"/><rect x="0" y="146" width="400" height="6" fill="#D4C6AC"/></g>`;
     }
-    return `<div class="rd-hero" style="--rd-ac:${t.ac}">
-      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration de l'histoire">
+    return `<div class="rd-hero" style="--rd-ac:${t.ac};background:linear-gradient(180deg, ${t.s1}, ${t.s2})">
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustration de l'histoire">
         <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.s1}"/><stop offset="1" stop-color="${t.s2}"/></linearGradient></defs>
-        <rect width="400" height="200" fill="url(#${gid})"/>
+        <rect width="400" height="260" fill="url(#${gid})"/>
         <g transform="translate(0,60)">${art}</g>
       </svg>
     </div>`;
