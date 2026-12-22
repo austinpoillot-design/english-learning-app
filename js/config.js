@@ -9,8 +9,8 @@ window.SUPABASE_CONFIG = {
 // Mets l'email exact du compte (insensible à la casse) et le message.
 // Laisse email vide ("" ) pour désactiver.
 window.PRANK = {
-  email: "anthony.poillot@gmail.com",
+  email: "lion_tigre.25@icloud.com",
   title: "PIP A UN MESSAGE POUR TOI",
-  message: "📬 Rapport confidentiel — dossier Dad1984\n\nAprès 1 847 analyses de ton accent, mon verdict est tombé : ton anglais est si unique que même mon algorithme a demandé un arrêt maladie. 🤖💤\n\nBonne nouvelle : il y a de l'espoir.\nMauvaise nouvelle : pas pour tout de suite.\n\nSigné : Pip, ta bulle d'anglais préférée 💙\n\nP.S. : C'est ton fils qui m'a demandé de dire ça. Moi, je t'adore. 🫧",
+  message: "📬 Rapport confidentiel — dossier lion_tigre.25\n\nAprès 2 300 analyses, mon IA n'a toujours pas tranché : lion ou tigre ? Verdict final — un lion qui ronronne en anglais. 🦁💤\n\nBonne nouvelle : tu roaris de mieux en mieux.\nMauvaise nouvelle : mes capteurs ont détecté du pur miam-miam dans tes \"th\". 😹\n\nSigné : Pip, ta bulle d'anglais préférée 💙\n\nP.S. : C'est ton fils qui m'a demandé de dire ça. Moi, je trouve ta crinière magnifique. 🫧",
   button: "OK OK j'ai compris 😑"
 };
