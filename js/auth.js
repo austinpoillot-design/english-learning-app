@@ -59,6 +59,7 @@ window.Auth = (function () {
       window.Storage.setScope(session.user.id);
       updateChip();
       if (window.Sync) window.Sync.onLogin();
+      if (window.Profile && window.Profile.applyThemeFromState) window.Profile.applyThemeFromState();
       if (window.App) {
         window.App.refreshHeader();
         window.App.routeAfterAuth();
