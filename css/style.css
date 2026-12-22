@@ -2943,17 +2943,60 @@ body[data-view="onboarding"] .view {
 /* ===== Illustrations animees des histoires ===== */
 
 .rd-hero {
-  margin: 4px 0 14px;
-  border: 2px solid var(--ink);
-  border-radius: 20px;
+  margin: 6px 0 0;
+  border: 0;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 5px 5px 0 var(--rd-ac, var(--lavender));
+  box-shadow: none;
 }
 
 .rd-hero svg {
   display: block;
   width: 100%;
   height: auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+
+.rd-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rd-ac, var(--ink));
+  text-align: center;
+  margin: -10px 0 14px;
+}
+
+.rd-body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 2px;
+}
+
+.rd-body .reading-text {
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.rd-body .word {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+.rd-body .word:hover {
+  background: color-mix(in srgb, var(--rd-ac, var(--lavender)) 25%, transparent);
+}
+
+.rd-actions {
+  margin: 18px 0 4px;
+}
+
+body[data-view="reading"] .exercise.card {
+  border-width: 1.5px;
+  border-color: var(--line);
+  box-shadow: none;
 }
 
 .rd-hero [data-depth] {

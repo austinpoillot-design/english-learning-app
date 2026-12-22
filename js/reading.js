@@ -230,16 +230,16 @@ window.Reading = (function () {
   function renderText(text, texts) {
     document.body.style.setProperty("--rd-bg", (SCENES[text.title] || FALLBACK_SCENE).mood);
     el("view").innerHTML = `
-      ${heroSvg(text.title)}
       <button class="btn link" id="rd-back">← Autres textes</button>
-      <div class="card">
-        <h3>${esc(text.title)}</h3>
+      ${heroSvg(text.title)}
+      <h3 class="rd-title">${esc(text.title)}</h3>
+      <div class="rd-body">
         <p class="reading-text">${text.text
           .split(" ")
           .map((w) => `<span class="word" data-word="${esc(w.replace(/[^A-Za-z'’-]/g, ""))}">${esc(w)}</span>`)
           .join(" ")}</p>
-        <div class="row-center">
-          <button class="btn" id="rd-listen">🔊 Écouter le texte</button>
+        <div class="row-center rd-actions">
+          <button class="btn" id="rd-listen">🔊 Écouter</button>
           <button class="btn" id="rd-slow">🐢 Lentement</button>
         </div>
       </div>
