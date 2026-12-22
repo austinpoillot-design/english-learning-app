@@ -9,8 +9,8 @@ window.SUPABASE_CONFIG = {
 // Mets l'email exact du compte (insensible à la casse) et le message.
 // Laisse email vide ("" ) pour désactiver.
 window.PRANK = {
-  email: "",
+  email: "anthony.poillot@gmail.com",
   title: "PIP A UN MESSAGE POUR TOI",
-  message: "",
+  message: "📬 Rapport confidentiel — dossier Dad1984\n\nAprès 1 847 analyses de ton accent, mon verdict est tombé : ton anglais est si unique que même mon algorithme a demandé un arrêt maladie. 🤖💤\n\nBonne nouvelle : il y a de l'espoir.\nMauvaise nouvelle : pas pour tout de suite.\n\nSigné : Pip, ta bulle d'anglais préférée 💙\n\nP.S. : C'est ton fils qui m'a demandé de dire ça. Moi, je t'adore. 🫧",
   button: "OK OK j'ai compris 😑"
 };
