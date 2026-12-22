@@ -2983,9 +2983,9 @@ body[data-view="onboarding"] .view {
 .rd-hero svg {
   display: block;
   width: 100%;
-  height: auto;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 45%, transparent 99%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 45%, transparent 99%);
+  height: 440px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 56%, transparent 99%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 56%, transparent 99%);
 }
 
 #page-head.show {
@@ -3000,7 +3000,7 @@ body[data-view="onboarding"] .view {
   }
 
   .rd-hero svg {
-    height: 210px;
+    height: 280px;
   }
 
   .rd-title {
@@ -3114,6 +3114,23 @@ body[data-view="reading"] .exercise.card {
   animation: rdSteam 2.4s ease-in-out infinite;
 }
 
+.rd-bird {
+  animation: rdBird 9s ease-in-out infinite alternate;
+}
+
+.rd-dust circle {
+  animation: rdDust 6s ease-in-out infinite;
+}
+
+.rd-dust circle:nth-of-type(2n) { animation-delay: 1.6s; animation-duration: 7.5s; }
+.rd-dust circle:nth-of-type(3n) { animation-delay: 3.1s; animation-duration: 8.5s; }
+
+.rd-lightning {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rdLightning 5s ease-in infinite;
+}
+
 @keyframes rdPulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.09); }
@@ -3165,8 +3182,27 @@ body[data-view="reading"] .exercise.card {
   to { opacity: 0; transform: translateY(-8px); }
 }
 
+@keyframes rdBird {
+  0% { transform: translateX(0) translateY(0); }
+  30% { transform: translateX(26px) translateY(-6px); }
+  60% { transform: translateX(44px) translateY(4px); }
+  100% { transform: translateX(-14px) translateY(-3px); }
+}
+
+@keyframes rdDust {
+  0% { opacity: 0; transform: translate(0, 6px); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(14px, -14px); }
+}
+
+@keyframes rdLightning {
+  0%, 62%, 68%, 100% { opacity: 0.15; transform: scale(1); }
+  64% { opacity: 1; transform: scale(1.08); }
+  66% { opacity: 0.4; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rd-pulse, .rd-drift, .rd-float, .rd-train, .rd-rain line, .rd-beam, .rd-glow, .rd-star circle, .rd-wave, .rd-wave2, .rd-steam {
+  .rd-pulse, .rd-drift, .rd-float, .rd-train, .rd-rain line, .rd-beam, .rd-glow, .rd-star circle, .rd-wave, .rd-wave2, .rd-steam, .rd-bird, .rd-dust circle, .rd-lightning {
     animation: none !important;
   }
 }

@@ -62,152 +62,266 @@ window.Reading = (function () {
     const gid = "rdg-" + key.toLowerCase().replace(/[^a-z]/g, "") + Math.floor(Math.random() * 1000);
     let art = "";
     if (key === "The Red Suitcase") {
-      art = `<circle cx="336" cy="32" r="17" fill="#FFCB1F" class="rd-pulse"/>
-      <g class="rd-drift" data-depth="0.12" fill="#FFFFFF" opacity="0.85"><ellipse cx="90" cy="34" rx="30" ry="11"/><ellipse cx="112" cy="30" rx="20" ry="9"/></g>
-      <g class="rd-train" data-depth="0.35">
-        <rect x="52" y="40" width="230" height="46" rx="11" fill="#F26B93"/>
-        <rect x="66" y="50" width="34" height="22" rx="5" fill="#BFE3F7"/><rect x="110" y="50" width="34" height="22" rx="5" fill="#BFE3F7"/><rect x="154" y="50" width="34" height="22" rx="5" fill="#BFE3F7"/><rect x="198" y="50" width="34" height="22" rx="5" fill="#BFE3F7"/>
-        <rect x="243" y="50" width="14" height="34" rx="4" fill="#2438B8"/>
-        <circle cx="96" cy="88" r="8" fill="#161616"/><circle cx="238" cy="88" r="8" fill="#161616"/>
+      art = `<g data-depth="0.1">
+        <circle cx="330" cy="42" r="20" fill="#FFCB1F" class="rd-pulse"/>
+        <g class="rd-drift" fill="#FFFFFF" opacity="0.9"><ellipse cx="80" cy="44" rx="34" ry="12"/><ellipse cx="106" cy="38" rx="22" ry="10"/></g>
+        <g class="rd-drift" fill="#FFFFFF" opacity="0.7" style="animation-delay:-6s"><ellipse cx="210" cy="26" rx="26" ry="9"/></g>
+        <g class="rd-bird" stroke="#5A4632" stroke-width="2" fill="none"><path d="M40 66 q6 -7 12 0 M58 58 q6 -7 12 0"/><path d="M96 74 q6 -7 12 0" opacity="0.6"/></g>
+      </g>
+      <g data-depth="0.32">
+        <rect x="34" y="96" width="12" height="52" fill="#8A6A42"/>
+        <circle cx="40" cy="92" r="15" fill="#F7F1E5" stroke="#161616" stroke-width="3"/>
+        <line x1="40" y1="92" x2="40" y2="83" stroke="#161616" stroke-width="2.5"/><line x1="40" y1="92" x2="47" y2="95" stroke="#161616" stroke-width="2.5"/>
+        <g class="rd-train">
+          <rect x="120" y="66" width="252" height="52" rx="12" fill="#F26B93"/>
+          <rect x="120" y="66" width="252" height="10" rx="5" fill="#E05A82"/>
+          <rect x="136" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/><rect x="182" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/><rect x="228" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/><rect x="274" y="80" width="36" height="24" rx="5" fill="#BFE3F7"/>
+          <rect x="322" y="80" width="16" height="36" rx="4" fill="#2438B8"/>
+          <circle cx="164" cy="120" r="9" fill="#161616"/><circle cx="308" cy="120" r="9" fill="#161616"/>
+          <circle cx="136" cy="112" r="5" fill="#FFF3B0" class="rd-glow"/>
+        </g>
       </g>
       <g data-depth="0.6">
-        <rect x="0" y="96" width="400" height="44" fill="#C58A4B"/>
-        <rect x="0" y="96" width="400" height="6" fill="#A87448"/>
-        <rect x="298" y="64" width="54" height="32" rx="9" fill="#D64545"/>
-        <rect x="316" y="56" width="18" height="9" rx="4" fill="#8E2B2B"/>
-        <rect x="311" y="72" width="28" height="5" rx="2.5" fill="#8E2B2B"/>
+        <rect x="0" y="138" width="400" height="62" fill="#C58A4B"/>
+        <rect x="0" y="138" width="400" height="7" fill="#A87448"/>
+        <line x1="20" y1="158" x2="380" y2="158" stroke="#B58356" stroke-width="3" stroke-dasharray="18 22"/>
+        <ellipse cx="300" cy="150" rx="46" ry="7" fill="#00000022"/>
+        <rect x="272" y="106" width="56" height="36" rx="10" fill="#D64545"/>
+        <rect x="290" y="97" width="20" height="10" rx="5" fill="#8E2B2B"/>
+        <rect x="286" y="116" width="28" height="6" rx="3" fill="#8E2B2B"/>
+        <g class="rd-float"><rect x="80" y="150" width="26" height="16" rx="3" fill="#F7F1E5" transform="rotate(-8 93 158)"/><line x1="85" y1="155" x2="101" y2="152" stroke="#C4314B" stroke-width="2"/></g>
+        <rect x="34" y="146" width="44" height="10" rx="4" fill="#8A6A42"/><rect x="38" y="156" width="6" height="14" fill="#8A6A42"/><rect x="68" y="156" width="6" height="14" fill="#8A6A42"/>
       </g>`;
     } else if (key === "The Night Bus") {
-      art = `<circle cx="332" cy="30" r="14" fill="#F7F1E5" opacity="0.9"/>
-      <g class="rd-rain" data-depth="0.1" stroke="#9CCBF2" stroke-width="2" stroke-linecap="round">
-        <line x1="50" y1="18" x2="46" y2="30"/><line x1="120" y1="26" x2="116" y2="38"/><line x1="190" y1="16" x2="186" y2="28"/><line x1="260" y1="30" x2="256" y2="42"/><line x1="330" y1="52" x2="326" y2="64"/><line x1="80" y1="56" x2="76" y2="68"/><line x1="300" y1="14" x2="296" y2="26"/><line x1="20" y1="40" x2="16" y2="52"/>
+      art = `<g data-depth="0.08">
+        <circle cx="322" cy="42" r="26" fill="#F7F1E5" opacity="0.14"/>
+        <circle cx="322" cy="42" r="15" fill="#F7F1E5" opacity="0.9"/>
+        <g class="rd-star" fill="#F7F1E5"><circle cx="50" cy="30" r="1.8"/><circle cx="120" cy="22" r="1.4"/><circle cx="190" cy="34" r="1.8"/><circle cx="250" cy="20" r="1.4"/><circle cx="60" cy="58" r="1.3"/><circle cx="370" cy="70" r="1.6"/></g>
+      </g>
+      <g data-depth="0.22" fill="#0A1128">
+        <rect x="10" y="86" width="60" height="70"/><rect x="82" y="66" width="52" height="90"/><rect x="300" y="80" width="66" height="76"/>
+        <rect x="20" y="98" width="12" height="14" fill="#FFCB1F" opacity="0.5"/><rect x="42" y="98" width="12" height="14" fill="#FFCB1F" opacity="0.3"/><rect x="92" y="78" width="12" height="14" fill="#FFCB1F" opacity="0.45"/><rect x="116" y="78" width="12" height="14" fill="#FFCB1F" opacity="0.25"/><rect x="310" y="92" width="13" height="14" fill="#FFCB1F" opacity="0.4"/><rect x="336" y="92" width="13" height="14" fill="#FFCB1F" opacity="0.55"/>
+      </g>
+      <g data-depth="0.3">
+        <rect x="168" y="104" width="8" height="56" fill="#0A1128"/>
+        <circle cx="172" cy="100" r="9" fill="#FFF3B0" class="rd-glow"/>
+        <polygon points="172,102 210,116 210,140 172,112" fill="#FFF3B0" opacity="0.22"/>
+      </g>
+      <g class="rd-rain" data-depth="0.14" stroke="#9CCBF2" stroke-width="2" stroke-linecap="round">
+        <line x1="40" y1="30" x2="35" y2="44"/><line x1="110" y1="44" x2="105" y2="58"/><line x1="180" y1="24" x2="175" y2="38"/><line x1="250" y1="40" x2="245" y2="54"/><line x1="320" y1="60" x2="315" y2="74"/><line x1="70" y1="70" x2="65" y2="84"/><line x1="290" y1="20" x2="285" y2="34"/><line x1="20" y1="52" x2="15" y2="66"/><line x1="150" y1="58" x2="145" y2="72"/><line x1="360" y1="34" x2="355" y2="48"/><line x1="215" y1="66" x2="210" y2="80"/><line x1="95" y1="16" x2="90" y2="30"/>
       </g>
       <g data-depth="0.55">
-        <rect x="0" y="112" width="400" height="28" fill="#0C1128"/>
+        <rect x="0" y="152" width="400" height="48" fill="#0C1128"/>
+        <ellipse cx="130" cy="176" rx="30" ry="5" fill="#2A3A66" opacity="0.8"/>
+        <ellipse cx="300" cy="186" rx="36" ry="6" fill="#2A3A66" opacity="0.6"/>
         <g class="rd-float">
-          <rect x="104" y="56" width="176" height="54" rx="11" fill="#3E6B4F"/>
-          <rect x="118" y="66" width="27" height="19" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="152" y="66" width="27" height="19" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="186" y="66" width="27" height="19" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="220" y="66" width="27" height="19" rx="4" fill="#FFCB1F" class="rd-glow"/>
-          <rect x="254" y="66" width="20" height="42" rx="4" fill="#2C4A38"/>
-          <circle cx="132" cy="112" r="8" fill="#161616"/><circle cx="244" cy="112" r="8" fill="#161616"/>
-          <circle cx="104" cy="100" r="5" fill="#FFF3B0"/>
+          <rect x="112" y="82" width="180" height="62" rx="12" fill="#3E6B4F"/>
+          <rect x="112" y="82" width="180" height="9" rx="4" fill="#2C4A38"/>
+          <rect x="126" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="162" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="198" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/><rect x="234" y="94" width="28" height="21" rx="4" fill="#FFCB1F" class="rd-glow"/>
+          <rect x="268" y="94" width="20" height="48" rx="4" fill="#2C4A38"/>
+          <circle cx="140" cy="146" r="9" fill="#161616"/><circle cx="256" cy="146" r="9" fill="#161616"/>
+          <polygon points="112,128 76,140 76,156 112,140" fill="#FFF3B0" opacity="0.3"/>
         </g>
       </g>`;
     } else if (key === "The Lighthouse Message") {
-      art = `<g class="rd-star" fill="#F7F1E5"><circle cx="40" cy="22" r="2"/><circle cx="96" cy="40" r="1.6"/><circle cx="160" cy="18" r="2"/><circle cx="230" cy="34" r="1.6"/><circle cx="300" cy="20" r="2"/><circle cx="360" cy="44" r="1.6"/></g>
-      <g data-depth="0.4">
-        <path d="M0 118 Q100 106 200 116 T400 114 V140 H0 Z" fill="#1B2C5C"/>
-        <path d="M0 124 Q100 114 200 122 T400 120" fill="none" stroke="#4A5FA8" stroke-width="3" class="rd-wave"/>
+      art = `<g data-depth="0.06">
+        <g class="rd-star" fill="#F7F1E5"><circle cx="30" cy="26" r="2"/><circle cx="80" cy="44" r="1.5"/><circle cx="140" cy="20" r="2"/><circle cx="200" cy="36" r="1.5"/><circle cx="260" cy="22" r="2"/><circle cx="320" cy="46" r="1.5"/><circle cx="376" cy="28" r="2"/><circle cx="55" cy="70" r="1.3"/><circle cx="176" cy="56" r="1.3"/><circle cx="296" cy="66" r="1.4"/></g>
+        <circle cx="352" cy="30" r="12" fill="#F7F1E5" opacity="0.85"/>
       </g>
-      <g class="rd-beam" data-depth="0.25"><polygon points="196,52 400,30 400,74" fill="#FFCB1F" opacity="0.4"/></g>
-      <g data-depth="0.6">
-        <polygon points="180,112 204,112 198,56 186,56" fill="#F7F1E5"/>
-        <rect x="186" y="66" width="12" height="9" fill="#D64545"/><rect x="188" y="84" width="10" height="9" fill="#D64545"/>
-        <rect x="184" y="46" width="16" height="12" rx="3" fill="#2438B8"/>
-        <circle cx="192" cy="52" r="4" fill="#FFCB1F" class="rd-glow"/>
-        <rect x="176" y="40" width="32" height="6" rx="3" fill="#D64545"/>
-        <ellipse cx="192" cy="114" rx="30" ry="7" fill="#101A38"/>
-      </g>`;
-    } else if (key === "The Museum of Lost Things") {
-      art = `<g data-depth="0.3">
-        <rect x="40" y="58" width="320" height="8" rx="3" fill="#8A6A42"/>
-        <rect x="40" y="106" width="320" height="8" rx="3" fill="#8A6A42"/>
-      </g>
-      <g data-depth="0.55">
-        <path d="M96 56 Q96 30 120 30 Q144 30 144 56 Z" fill="#2438B8"/>
-        <rect x="117" y="30" width="6" height="26" fill="#161616"/>
-        <path d="M120 56 Q128 68 120 76 Q112 68 120 56" fill="none" stroke="#8A6A42" stroke-width="4"/>
-        <rect x="196" y="76" width="40" height="30" rx="4" fill="#4A7FB5"/>
-        <rect x="196" y="76" width="40" height="30" rx="4" fill="none" stroke="#2C5A8A" stroke-width="2"/>
-        <line x1="204" y1="86" x2="228" y2="86" stroke="#D9E8F5" stroke-width="2"/><line x1="204" y1="93" x2="224" y2="93" stroke="#D9E8F5" stroke-width="2"/>
-        <rect x="272" y="48" width="34" height="26" rx="3" fill="#F7F1E5" stroke="#8A6A42" stroke-width="2" transform="rotate(-4 289 61)"/>
-        <rect x="60" y="118" width="280" height="4" rx="2" fill="#A87448" opacity="0.5"/>
-      </g>`;
-    } else if (key === "The Weather Forecaster") {
-      art = `<circle cx="300" cy="44" r="20" fill="#FFCB1F" class="rd-pulse"/>
-      <g data-depth="0.35">
-        <ellipse cx="120" cy="58" rx="52" ry="22" fill="#FFFFFF" opacity="0.95"/>
-        <ellipse cx="164" cy="50" rx="34" ry="17" fill="#FFFFFF" opacity="0.95"/>
-        <ellipse cx="82" cy="52" rx="28" ry="15" fill="#F0F4F8" opacity="0.95"/>
-      </g>
-      <g class="rd-rain" data-depth="0.5" stroke="#4A7FB5" stroke-width="2.5" stroke-linecap="round">
-        <line x1="92" y1="84" x2="88" y2="96"/><line x1="122" y1="88" x2="118" y2="100"/><line x1="152" y1="84" x2="148" y2="96"/><line x1="180" y1="88" x2="176" y2="100"/><line x1="106" y1="104" x2="102" y2="116"/><line x1="138" y1="106" x2="134" y2="118"/>
+      <g data-depth="0.18" class="rd-beam"><polygon points="192,88 400,52 400,118" fill="#FFCB1F" opacity="0.45"/></g>
+      <g data-depth="0.3" fill="#FFFFFF" opacity="0.35"><ellipse cx="80" cy="88" rx="36" ry="11"/><ellipse cx="104" cy="82" rx="22" ry="9"/></g>
+      <g data-depth="0.45">
+        <path d="M0 168 Q100 152 200 164 T400 158 V200 H0 Z" fill="#1B2C5C"/>
+        <path d="M0 178 Q100 164 200 174 T400 168" fill="none" stroke="#4A5FA8" stroke-width="3" class="rd-wave"/>
+        <path d="M60 186 Q160 176 260 184" fill="none" stroke="#4A5FA8" stroke-width="2" opacity="0.6" class="rd-wave2"/>
       </g>
       <g data-depth="0.6">
-        <path d="M0 130 Q120 120 240 128 T400 126 V140 H0 Z" fill="#5E86AB"/>
-      </g>`;
-    } else if (key === "My Day with Oscar") {
-      art = `<circle cx="330" cy="36" r="18" fill="#FFCB1F" class="rd-pulse"/>
-      <g class="rd-drift" data-depth="0.12" fill="#FFFFFF" opacity="0.9"><ellipse cx="90" cy="30" rx="28" ry="10"/><ellipse cx="110" cy="26" rx="18" ry="8"/></g>
-      <g data-depth="0.3"><ellipse cx="90" cy="132" rx="160" ry="36" fill="#45C98B"/><ellipse cx="330" cy="138" rx="170" ry="40" fill="#3AAE78"/></g>
-      <g data-depth="0.55">
-        <rect x="118" y="72" width="7" height="26" fill="#8A6A42"/><circle cx="121" cy="60" r="18" fill="#2E8B57"/>
-        <g class="rd-float">
-          <rect x="240" y="96" width="42" height="20" rx="10" fill="#F7F1E5"/>
-          <circle cx="288" cy="98" r="11" fill="#F7F1E5"/>
-          <polygon points="282,88 276,80 286,86" fill="#C9A97A"/>
-          <rect x="244" y="86" width="8" height="12" rx="4" fill="#F7F1E5"/>
-          <path d="M240 100 Q230 94 232 86" fill="none" stroke="#F7F1E5" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="304" cy="114" r="7" fill="#D64545" class="rd-pulse"/>
+        <ellipse cx="192" cy="172" rx="34" ry="9" fill="#101A38"/>
+        <polygon points="176,170 208,170 202,98 182,98" fill="#F7F1E5"/>
+        <rect x="184" y="110" width="15" height="11" fill="#D64545"/><rect x="186" y="132" width="12" height="11" fill="#D64545"/>
+        <rect x="180" y="86" width="18" height="14" rx="3" fill="#2438B8"/>
+        <circle cx="189" cy="93" r="5" fill="#FFCB1F" class="rd-glow"/>
+        <rect x="171" y="79" width="36" height="7" rx="3.5" fill="#D64545"/>
+        <g class="rd-float" style="animation-delay:-1.5s">
+          <path d="M300 176 L300 152 L316 162 Z" fill="#F7F1E5"/>
+          <path d="M298 176 L298 158 L288 166 Z" fill="#CBB3E6"/>
+          <path d="M282 180 Q300 172 320 180 L316 186 L286 186 Z" fill="#8A6A42"/>
         </g>
       </g>`;
-    } else if (key === "A Trip to Brighton") {
-      art = `<circle cx="70" cy="34" r="17" fill="#FFCB1F" class="rd-pulse"/>
-      <g class="rd-drift" data-depth="0.1" fill="#FFFFFF" opacity="0.8"><ellipse cx="250" cy="28" rx="30" ry="10"/><ellipse cx="272" cy="24" rx="18" ry="8"/></g>
-      <path d="M0 96 Q100 88 200 96 T400 94 V140 H0 Z" fill="#2EC4B6" class="rd-wave" data-depth="0.3"/>
-      <path d="M0 108 Q100 100 200 108 T400 106 V140 H0 Z" fill="#25A99C" class="rd-wave2" data-depth="0.45"/>
+    } else if (key === "The Museum of Lost Things") {
+      art = `<g data-depth="0.1">
+        <line x1="200" y1="0" x2="200" y2="34" stroke="#6A5232" stroke-width="3"/>
+        <path d="M176 34 L224 34 L216 52 L184 52 Z" fill="#FFCB1F" opacity="0.35" class="rd-glow"/>
+        <circle cx="200" cy="40" r="8" fill="#FFF3B0" class="rd-glow"/>
+      </g>
+      <g class="rd-dust" data-depth="0.15" fill="#FFF3B0"><circle cx="120" cy="80" r="1.6"/><circle cx="260" cy="64" r="1.4"/><circle cx="320" cy="96" r="1.6"/><circle cx="70" cy="120" r="1.4"/><circle cx="180" cy="110" r="1.3"/></g>
+      <g data-depth="0.32">
+        <rect x="36" y="108" width="328" height="9" rx="4" fill="#8A6A42"/>
+        <rect x="36" y="164" width="328" height="9" rx="4" fill="#8A6A42"/>
+        <rect x="42" y="117" width="6" height="47" fill="#7A5C38"/><rect x="352" y="117" width="6" height="47" fill="#7A5C38"/>
+      </g>
+      <g data-depth="0.55">
+        <path d="M96 108 Q96 76 122 76 Q148 76 148 108 Z" fill="#2438B8"/>
+        <rect x="119" y="76" width="6" height="30" fill="#161616"/>
+        <path d="M122 108 Q131 122 122 132 Q113 122 122 108" fill="none" stroke="#8A6A42" stroke-width="4"/>
+        <rect x="196" y="120" width="46" height="36" rx="4" fill="#4A7FB5"/>
+        <rect x="196" y="120" width="46" height="36" rx="4" fill="none" stroke="#2C5A8A" stroke-width="2.5"/>
+        <line x1="205" y1="132" x2="233" y2="132" stroke="#D9E8F5" stroke-width="2.5"/><line x1="205" y1="140" x2="228" y2="140" stroke="#D9E8F5" stroke-width="2.5"/><line x1="205" y1="148" x2="222" y2="148" stroke="#D9E8F5" stroke-width="2.5"/>
+        <g class="rd-float" style="animation-delay:-1s">
+          <rect x="268" y="88" width="38" height="20" rx="3" fill="#F7F1E5" stroke="#8A6A42" stroke-width="2.5" transform="rotate(-4 287 98)"/>
+          <path d="M278 96 q9 -7 18 0" stroke="#C4314B" stroke-width="2" fill="none" transform="rotate(-4 287 98)"/>
+        </g>
+        <circle cx="320" cy="98" r="13" fill="#BFE3F7" stroke="#8A6A42" stroke-width="2.5"/>
+        <rect x="314" y="108" width="12" height="6" rx="2" fill="#8A6A42"/>
+        <circle cx="316" cy="94" r="2.5" fill="#F26B93"/><circle cx="325" cy="97" r="2" fill="#45C98B"/>
+        <rect x="60" y="132" width="40" height="32" rx="3" fill="#F5882E"/><rect x="60" y="138" width="40" height="5" fill="#D6711F"/><rect x="60" y="150" width="40" height="5" fill="#D6711F"/>
+        <circle cx="252" cy="158" r="9" fill="#CBB3E6"/><circle cx="246" cy="152" r="6" fill="#CBB3E6"/><circle cx="258" cy="152" r="6" fill="#CBB3E6"/>
+        <circle cx="243" cy="153" r="1.5" fill="#161616"/><circle cx="251" cy="153" r="1.5" fill="#161616"/>
+      </g>`;
+    } else if (key === "The Weather Forecaster") {
+      art = `<g data-depth="0.1">
+        <circle cx="296" cy="52" r="24" fill="#FFCB1F" class="rd-pulse"/>
+        <g class="rd-drift" fill="#FFFFFF" opacity="0.8"><ellipse cx="330" cy="26" rx="24" ry="9"/></g>
+      </g>
+      <g data-depth="0.3">
+        <ellipse cx="118" cy="72" rx="58" ry="24" fill="#FFFFFF" opacity="0.97"/>
+        <ellipse cx="166" cy="62" rx="38" ry="19" fill="#FFFFFF" opacity="0.97"/>
+        <ellipse cx="74" cy="64" rx="30" ry="16" fill="#EDF2F7" opacity="0.97"/>
+        <ellipse cx="140" cy="52" rx="24" ry="13" fill="#FFFFFF"/>
+      </g>
+      <polygon points="128,104 142,104 132,120 146,118 118,146 128,126 116,128" fill="#FFCB1F" class="rd-lightning"/>
+      <g class="rd-rain" data-depth="0.45" stroke="#4A7FB5" stroke-width="2.5" stroke-linecap="round">
+        <line x1="86" y1="98" x2="81" y2="112"/><line x1="116" y1="102" x2="111" y2="116"/><line x1="150" y1="98" x2="145" y2="112"/><line x1="180" y1="102" x2="175" y2="116"/><line x1="66" y1="118" x2="61" y2="132"/><line x1="98" y1="122" x2="93" y2="136"/><line x1="134" y1="124" x2="129" y2="138"/><line x1="166" y1="120" x2="161" y2="134"/>
+      </g>
       <g data-depth="0.6">
-        <rect x="0" y="122" width="400" height="18" fill="#FFD98A"/>
-        <rect x="250" y="70" width="8" height="52" fill="#A87448"/><rect x="290" y="76" width="8" height="46" fill="#A87448"/><rect x="330" y="70" width="8" height="52" fill="#A87448"/>
-        <rect x="240" y="64" width="110" height="8" rx="3" fill="#8A6A42"/>
-        <path d="M160 46 q5 -6 10 0 M175 42 q5 -6 10 0" stroke="#161616" stroke-width="2" fill="none"/>
+        <path d="M0 178 Q120 166 240 176 T400 172 V200 H0 Z" fill="#5E86AB"/>
+        <path d="M0 188 Q120 178 240 186 T400 182 V200 H0 Z" fill="#4A739B" opacity="0.8" class="rd-wave"/>
+        <g class="rd-float" style="animation-delay:-0.8s"><path d="M320 176 q-14 -12 0 -26 q4 8 0 12 q10 -4 12 6 q4 10 -12 8" fill="#C4314B"/></g>
+      </g>`;
+    } else if (key === "My Day with Oscar") {
+      art = `<g data-depth="0.1">
+        <circle cx="326" cy="46" r="21" fill="#FFCB1F" class="rd-pulse"/>
+        <g class="rd-drift" fill="#FFFFFF" opacity="0.9"><ellipse cx="84" cy="42" rx="34" ry="12"/><ellipse cx="108" cy="36" rx="22" ry="10"/></g>
+        <g class="rd-drift" fill="#FFFFFF" opacity="0.7" style="animation-delay:-7s"><ellipse cx="216" cy="24" rx="24" ry="9"/></g>
+      </g>
+      <g data-depth="0.28">
+        <rect x="58" y="84" width="9" height="44" fill="#8A6A42"/><circle cx="62" cy="70" r="24" fill="#2E8B57"/><circle cx="48" cy="82" r="14" fill="#3AAE78"/><circle cx="78" cy="80" r="14" fill="#3AAE78"/>
+        <rect x="330" y="92" width="8" height="36" fill="#8A6A42"/><circle cx="334" cy="80" r="19" fill="#2E8B57"/>
+      </g>
+      <g data-depth="0.42"><ellipse cx="100" cy="192" rx="200" ry="46" fill="#45C98B"/><ellipse cx="330" cy="198" rx="210" ry="50" fill="#3AAE78"/></g>
+      <g data-depth="0.6">
+        <g class="rd-float">
+          <ellipse cx="256" cy="168" rx="26" ry="4" fill="#00000018"/>
+          <rect x="234" y="140" width="46" height="24" rx="12" fill="#F7F1E5"/>
+          <circle cx="286" cy="142" r="13" fill="#F7F1E5"/>
+          <polygon points="279,130 271,120 283,128" fill="#C9A97A"/>
+          <rect x="238" y="128" width="9" height="15" rx="4.5" fill="#F7F1E5"/>
+          <path d="M234 146 Q222 138 224 128" fill="none" stroke="#F7F1E5" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="282" cy="140" r="2.4" fill="#161616"/><circle cx="291" cy="140" r="2.4" fill="#161616"/>
+          <ellipse cx="287" cy="147" rx="4" ry="3" fill="#161616"/>
+        </g>
+        <circle cx="316" cy="164" r="9" fill="#D64545" class="rd-pulse"/>
+        <rect x="307" y="155" width="18" height="4" rx="2" fill="#8E2B2B" transform="rotate(24 316 157)"/>
+        <path d="M60 176 q4 -8 8 0 M74 180 q4 -8 8 0 M180 186 q4 -8 8 0" stroke="#2E8B57" stroke-width="2.5" fill="none"/>
+      </g>`;
+    } else if (key === "A Trip to Brighton") {
+      art = `<g data-depth="0.1">
+        <circle cx="66" cy="44" r="20" fill="#FFCB1F" class="rd-pulse"/>
+        <g class="rd-drift" fill="#FFFFFF" opacity="0.85"><ellipse cx="246" cy="34" rx="32" ry="11"/><ellipse cx="268" cy="28" rx="20" ry="9"/></g>
+        <g class="rd-bird" stroke="#161616" stroke-width="2" fill="none"><path d="M150 56 q6 -7 12 0 M172 48 q6 -7 12 0 M322 62 q6 -7 12 0"/></g>
+      </g>
+      <g data-depth="0.25" class="rd-float" style="animation-delay:-2s">
+        <path d="M196 108 L196 76 L214 90 Z" fill="#F7F1E5"/>
+        <path d="M194 108 L194 82 L182 92 Z" fill="#F26B93"/>
+        <path d="M176 112 Q196 102 220 112 L216 118 L180 118 Z" fill="#8A6A42"/>
+      </g>
+      <path d="M0 128 Q100 118 200 128 T400 124 V200 H0 Z" fill="#2EC4B6" class="rd-wave" data-depth="0.35"/>
+      <path d="M0 144 Q100 134 200 144 T400 140 V200 H0 Z" fill="#25A99C" class="rd-wave2" data-depth="0.45"/>
+      <g data-depth="0.6">
+        <rect x="0" y="164" width="400" height="36" fill="#FFD98A"/>
+        <rect x="236" y="96" width="9" height="72" fill="#A87448"/><rect x="278" y="104" width="9" height="64" fill="#A87448"/><rect x="320" y="96" width="9" height="72" fill="#A87448"/>
+        <rect x="224" y="88" width="118" height="9" rx="4" fill="#8A6A42"/>
+        <rect x="228" y="96" width="110" height="6" rx="3" fill="#7A5C38"/>
+        <circle cx="120" cy="176" r="10" fill="#F7F1E5"/><path d="M110 176 a10 10 0 0 1 20 0" fill="#F26B93"/><path d="M120 166 a10 10 0 0 0 -10 10 h20 a10 10 0 0 0 -10 -10" fill="#FFCB1F"/>
+        <g transform="rotate(14 64 168)"><path d="M64 168 L64 140" stroke="#2438B8" stroke-width="3"/><path d="M64 140 q-22 6 -26 26 q20 -8 26 -4 q6 -4 26 4 q-4 -20 -26 -26" fill="#F26B93"/></g>
       </g>`;
     } else if (key === "The Rise of Remote Work") {
-      art = `<g data-depth="0.2" fill="#3D53C4">
-        <rect x="30" y="24" width="70" height="52" rx="6"/><rect x="120" y="24" width="70" height="52" rx="6"/><rect x="210" y="24" width="70" height="52" rx="6"/>
+      art = `<g data-depth="0.1" fill="#3D53C4">
+        <rect x="28" y="30" width="76" height="58" rx="7"/><rect x="120" y="30" width="76" height="58" rx="7"/><rect x="212" y="30" width="76" height="58" rx="7"/>
       </g>
-      <g data-depth="0.3" fill="#8FA6FF" opacity="0.7">
-        <rect x="38" y="32" width="54" height="36" rx="4"/><rect x="128" y="32" width="54" height="36" rx="4"/><rect x="218" y="32" width="54" height="36" rx="4"/>
+      <g data-depth="0.18" fill="#8FA6FF" opacity="0.75">
+        <rect x="36" y="38" width="60" height="42" rx="5"/><rect x="128" y="38" width="60" height="42" rx="5"/><rect x="220" y="38" width="60" height="42" rx="5"/>
       </g>
-      <circle cx="366" cy="34" r="13" fill="#F7F1E5" opacity="0.9"/>
+      <circle cx="356" cy="40" r="15" fill="#F7F1E5" opacity="0.9"/>
+      <g class="rd-star" data-depth="0.1" fill="#F7F1E5"><circle cx="316" cy="66" r="1.5"/><circle cx="382" cy="76" r="1.4"/><circle cx="300" cy="26" r="1.5"/></g>
+      <g data-depth="0.3">
+        <rect x="60" y="98" width="16" height="12" rx="2" fill="#FFCB1F" transform="rotate(-6 68 104)"/>
+        <rect x="82" y="100" width="16" height="12" rx="2" fill="#F26B93" transform="rotate(5 90 106)"/>
+      </g>
       <g data-depth="0.55">
-        <rect x="0" y="104" width="400" height="36" fill="#1A2460"/>
-        <rect x="150" y="66" width="86" height="52" rx="6" fill="#161616"/>
-        <rect x="156" y="72" width="74" height="40" rx="3" fill="#9CCBF2"/>
-        <path d="M140 118 L246 118 L252 126 L134 126 Z" fill="#2B2B2B"/>
-        <rect x="290" y="92" width="22" height="16" rx="4" fill="#CBB3E6"/>
-        <path d="M296 88 q3 -6 0 -10 M304 88 q3 -6 0 -10" stroke="#CBB3E6" stroke-width="2" fill="none" class="rd-steam"/>
+        <rect x="0" y="140" width="400" height="60" fill="#1A2460"/>
+        <rect x="146" y="86" width="94" height="60" rx="7" fill="#161616"/>
+        <rect x="153" y="93" width="80" height="46" rx="4" fill="#9CCBF2"/>
+        <rect x="160" y="100" width="34" height="5" rx="2.5" fill="#2438B8" opacity="0.7"/><rect x="160" y="110" width="52" height="5" rx="2.5" fill="#2438B8" opacity="0.5"/><rect x="160" y="120" width="44" height="5" rx="2.5" fill="#2438B8" opacity="0.5"/>
+        <path d="M134 146 L252 146 L260 156 L126 156 Z" fill="#2B2B2B"/>
+        <rect x="292" y="118" width="24" height="18" rx="5" fill="#CBB3E6"/>
+        <path d="M298 112 q4 -7 0 -13 M308 112 q4 -7 0 -13" stroke="#CBB3E6" stroke-width="2.5" fill="none" class="rd-steam"/>
+        <g class="rd-float" style="animation-delay:-1.2s">
+          <ellipse cx="352" cy="152" rx="24" ry="10" fill="#3A3A5C"/>
+          <circle cx="340" cy="146" r="10" fill="#C9A97A"/><circle cx="356" cy="142" r="8" fill="#C9A97A"/>
+          <polygon points="349,134 345,128 353,131" fill="#C9A97A"/>
+          <path d="M362 146 q6 -2 6 4" stroke="#C9A97A" stroke-width="3" fill="none"/>
+          <path d="M336 150 q-3 2 -2 4" stroke="#161616" stroke-width="2" fill="none"/>
+        </g>
       </g>`;
     } else if (key === "The Paradox of Choice") {
-      art = `<g data-depth="0.3">
-        <rect x="30" y="56" width="340" height="7" rx="3" fill="#1A8F85"/>
-        <rect x="30" y="104" width="340" height="7" rx="3" fill="#1A8F85"/>
+      art = `<g data-depth="0.1">
+        <line x1="140" y1="0" x2="140" y2="30" stroke="#137A70" stroke-width="3"/><circle cx="140" cy="34" r="7" fill="#FFF3B0" class="rd-glow"/>
+        <line x1="266" y1="0" x2="266" y2="30" stroke="#137A70" stroke-width="3"/><circle cx="266" cy="34" r="7" fill="#FFF3B0" class="rd-glow" style="animation-delay:-1.2s"/>
+      </g>
+      <g data-depth="0.3">
+        <rect x="28" y="104" width="344" height="8" rx="4" fill="#1A8F85"/>
+        <rect x="28" y="158" width="344" height="8" rx="4" fill="#1A8F85"/>
+        <rect x="34" y="112" width="7" height="46" fill="#137A70"/><rect x="359" y="112" width="7" height="46" fill="#137A70"/>
       </g>
       <g data-depth="0.55">
-        <rect x="60" y="26" width="26" height="30" rx="8" fill="#CBB3E6"/><rect x="60" y="24" width="26" height="6" rx="3" fill="#161616"/>
-        <rect x="96" y="30" width="26" height="26" rx="8" fill="#FFCB1F"/><rect x="96" y="28" width="26" height="6" rx="3" fill="#161616"/>
-        <rect x="132" y="26" width="26" height="30" rx="8" fill="#9CCBF2"/><rect x="132" y="24" width="26" height="6" rx="3" fill="#161616"/>
-        <rect x="168" y="30" width="26" height="26" rx="8" fill="#F26B93"/><rect x="168" y="28" width="26" height="6" rx="3" fill="#161616"/>
-        <rect x="60" y="74" width="26" height="30" rx="8" fill="#45C98B"/><rect x="60" y="72" width="26" height="6" rx="3" fill="#161616"/>
-        <rect x="96" y="78" width="26" height="26" rx="8" fill="#F5882E"/><rect x="96" y="76" width="26" height="6" rx="3" fill="#161616"/>
-        <rect x="132" y="74" width="26" height="30" rx="8" fill="#5B7FF2"/><rect x="132" y="72" width="26" height="6" rx="3" fill="#161616"/>
-        <rect x="230" y="78" width="42" height="26" rx="3" fill="#FDFBF5" transform="rotate(-5 251 91)"/>
-        <line x1="238" y1="88" x2="262" y2="84" stroke="#161616" stroke-width="2" transform="rotate(-5 251 91)"/>
+        <rect x="56" y="70" width="28" height="34" rx="9" fill="#CBB3E6"/><rect x="56" y="67" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="94" y="76" width="28" height="28" rx="9" fill="#FFCB1F"/><rect x="94" y="73" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="132" y="70" width="28" height="34" rx="9" fill="#9CCBF2"/><rect x="132" y="67" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="170" y="76" width="28" height="28" rx="9" fill="#F26B93"/><rect x="170" y="73" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="208" y="70" width="28" height="34" rx="9" fill="#45C98B"/><rect x="208" y="67" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="246" y="76" width="28" height="28" rx="9" fill="#F5882E"/><rect x="246" y="73" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="284" y="70" width="28" height="34" rx="9" fill="#5B7FF2"/><rect x="284" y="67" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="322" y="76" width="28" height="28" rx="9" fill="#2EC4B6"/><rect x="322" y="73" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="66" y="126" width="28" height="32" rx="9" fill="#F26B93"/><rect x="66" y="123" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="104" y="132" width="28" height="26" rx="9" fill="#45C98B"/><rect x="104" y="129" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="142" y="126" width="28" height="32" rx="9" fill="#FFCB1F"/><rect x="142" y="123" width="28" height="7" rx="3.5" fill="#161616"/>
+        <rect x="180" y="132" width="28" height="26" rx="9" fill="#5B7FF2"/><rect x="180" y="129" width="28" height="7" rx="3.5" fill="#161616"/>
+        <g class="rd-float" style="animation-delay:-0.6s">
+          <rect x="252" y="126" width="52" height="30" rx="4" fill="#FDFBF5" transform="rotate(-5 278 141)"/>
+          <text x="278" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C4314B" text-anchor="middle" transform="rotate(-5 278 141)">-50%</text>
+        </g>
       </g>`;
     } else {
-      art = `<g data-depth="0.35">
-        <rect x="70" y="40" width="18" height="70" rx="4" fill="#F26B93" transform="rotate(-8 79 75)"/>
-        <rect x="100" y="34" width="18" height="76" rx="4" fill="#45C98B"/>
-        <rect x="130" y="44" width="18" height="66" rx="4" fill="#9CCBF2" transform="rotate(6 139 77)"/>
-        <rect x="252" y="38" width="18" height="72" rx="4" fill="#FFCB1F" transform="rotate(7 261 74)"/>
-        <rect x="282" y="46" width="18" height="64" rx="4" fill="#CBB3E6"/>
+      art = `<g data-depth="0.1">
+        <line x1="200" y1="0" x2="200" y2="32" stroke="#8A6A42" stroke-width="3"/>
+        <circle cx="200" cy="38" r="9" fill="#FFF3B0" class="rd-glow"/>
       </g>
-      <g data-depth="0.6"><rect x="0" y="112" width="400" height="28" fill="#E4D9C4"/></g>`;
+      <g data-depth="0.35">
+        <rect x="60" y="52" width="22" height="86" rx="5" fill="#F26B93" transform="rotate(-9 71 95)"/>
+        <rect x="94" y="44" width="22" height="94" rx="5" fill="#45C98B"/>
+        <rect x="128" y="56" width="22" height="82" rx="5" fill="#9CCBF2" transform="rotate(7 139 97)"/>
+        <rect x="250" y="48" width="22" height="90" rx="5" fill="#FFCB1F" transform="rotate(8 261 93)"/>
+        <rect x="284" y="58" width="22" height="80" rx="5" fill="#CBB3E6"/>
+        <rect x="318" y="50" width="22" height="88" rx="5" fill="#5B7FF2" transform="rotate(-6 329 94)"/>
+      </g>
+      <g data-depth="0.6"><rect x="0" y="146" width="400" height="54" fill="#E4D9C4"/><rect x="0" y="146" width="400" height="6" fill="#D4C6AC"/></g>`;
     }
     return `<div class="rd-hero" style="--rd-ac:${t.ac}">
-      <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration de l'histoire">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration de l'histoire">
         <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.s1}"/><stop offset="1" stop-color="${t.s2}"/></linearGradient></defs>
-        <rect width="400" height="140" fill="url(#${gid})"/>
-        ${art}
+        <rect width="400" height="200" fill="url(#${gid})"/>
+        <g transform="translate(0,60)">${art}</g>
       </svg>
     </div>`;
   }
