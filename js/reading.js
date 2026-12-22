@@ -22,6 +22,7 @@ window.Reading = (function () {
         </div>`;
       return;
     }
+    document.body.style.removeProperty("--rd-bg");
     el("view").innerHTML = `
       <h2>📖 Lecture</h2>
       <p class="muted">Lis le texte, puis réponds aux questions de compréhension. Clique sur un mot pour le chercher dans le dictionnaire.</p>
@@ -42,19 +43,19 @@ window.Reading = (function () {
   }
 
   const SCENES = {
-    "My Day with Oscar": { s1: "#BFE8D9", s2: "#EAF8F0", ac: "#45C98B" },
-    "A Trip to Brighton": { s1: "#8FC6F0", s2: "#EAF6FF", ac: "#2EC4B6" },
-    "The Rise of Remote Work": { s1: "#5B7FF2", s2: "#232F6E", ac: "#5B7FF2" },
-    "The Paradox of Choice": { s1: "#2EC4B6", s2: "#FDFBF5", ac: "#2EC4B6" },
-    "The Economy of Attention": { s1: "#1D1D2E", s2: "#4A4A85", ac: "#F26B93" },
-    "The Red Suitcase": { s1: "#FFD9A0", s2: "#FFF3E0", ac: "#F5882E" },
-    "The Night Bus": { s1: "#101A38", s2: "#2A3A66", ac: "#FFCB1F" },
-    "The Lighthouse Message": { s1: "#2C2A5C", s2: "#6A5CA8", ac: "#FFCB1F" },
-    "The Museum of Lost Things": { s1: "#C9A97A", s2: "#F2E8D5", ac: "#C4314B" },
-    "The Weather Forecaster": { s1: "#7FA6C9", s2: "#D6E6F2", ac: "#2438B8" }
+    "My Day with Oscar": { s1: "#BFE8D9", s2: "#EAF8F0", ac: "#45C98B", mood: "#45C98B" },
+    "A Trip to Brighton": { s1: "#8FC6F0", s2: "#EAF6FF", ac: "#2EC4B6", mood: "#FFCB1F" },
+    "The Rise of Remote Work": { s1: "#5B7FF2", s2: "#232F6E", ac: "#5B7FF2", mood: "#5B7FF2" },
+    "The Paradox of Choice": { s1: "#2EC4B6", s2: "#FDFBF5", ac: "#2EC4B6", mood: "#2EC4B6" },
+    "The Economy of Attention": { s1: "#1D1D2E", s2: "#4A4A85", ac: "#F26B93", mood: "#F26B93" },
+    "The Red Suitcase": { s1: "#FFD9A0", s2: "#FFF3E0", ac: "#F5882E", mood: "#F5882E" },
+    "The Night Bus": { s1: "#101A38", s2: "#2A3A66", ac: "#FFCB1F", mood: "#2438B8" },
+    "The Lighthouse Message": { s1: "#2C2A5C", s2: "#6A5CA8", ac: "#FFCB1F", mood: "#6A5CA8" },
+    "The Museum of Lost Things": { s1: "#C9A97A", s2: "#F2E8D5", ac: "#C4314B", mood: "#C9A97A" },
+    "The Weather Forecaster": { s1: "#7FA6C9", s2: "#D6E6F2", ac: "#2438B8", mood: "#4A7FB5" }
   };
 
-  const FALLBACK_SCENE = { s1: "#CBB3E6", s2: "#F7F1E5", ac: "#2438B8" };
+  const FALLBACK_SCENE = { s1: "#CBB3E6", s2: "#F7F1E5", ac: "#2438B8", mood: "#CBB3E6" };
 
   function heroSvg(key) {
     const t = SCENES[key] || FALLBACK_SCENE;
@@ -227,6 +228,7 @@ window.Reading = (function () {
   }
 
   function renderText(text, texts) {
+    document.body.style.setProperty("--rd-bg", (SCENES[text.title] || FALLBACK_SCENE).mood);
     el("view").innerHTML = `
       ${heroSvg(text.title)}
       <button class="btn link" id="rd-back">← Autres textes</button>

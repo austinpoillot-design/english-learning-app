@@ -112,6 +112,11 @@ body {
   min-height: 100vh;
 }
 
+body[data-view="reading"] {
+  background: var(--bg);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rd-bg, var(--lavender)) 20%, var(--bg)), var(--bg) min(58vh, 520px)) fixed;
+}
+
 /* ---------- Layout ---------- */
 
 .layout {
