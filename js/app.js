@@ -184,6 +184,42 @@
     const s = window.Storage.load();
     if (window.Auth.getUserId() && !s.profile.onboarded && window.Auth.isFreshSignup()) go("onboarding");
     else go("home");
+    maybeShowPrank();
+  }
+
+  function maybeShowPrank() {
+    const p = window.PRANK;
+    if (!p || !p.email || !p.message) return;
+    const email = (window.Auth.getEmail() || "").toLowerCase();
+    if (!email || email !== p.email.toLowerCase()) return;
+    let seen = [];
+    try {
+      seen = JSON.parse(localStorage.getItem("prank-seen") || "[]");
+    } catch (e) {}
+    if (seen.includes(email)) return;
+    seen.push(email);
+    try {
+      localStorage.setItem("prank-seen", JSON.stringify(seen));
+    } catch (e) {}
+    showPrankModal(p);
+  }
+
+  function showPrankModal(p) {
+    const overlay = document.createElement("div");
+    overlay.className = "prank-overlay";
+    overlay.innerHTML = `
+      <div class="prank-card">
+        <div class="prank-pip">${window.icon("pip")}</div>
+        <h3 class="prank-title">${esc(p.title)}</h3>
+        <p class="prank-msg">${p.message}</p>
+        <button class="btn primary prank-btn">${esc(p.button || "Fermer")}</button>
+      </div>`;
+    const close = () => overlay.remove();
+    overlay.querySelector(".prank-btn").addEventListener("click", close);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) close();
+    });
+    document.body.appendChild(overlay);
   }
 
   function countDue(level) {

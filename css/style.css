@@ -2287,3 +2287,59 @@ body[data-view="onboarding"] .view {
     display: none;
   }
 }
+
+/* ---------- Pop-up Pip (blague) ---------- */
+
+.prank-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(22, 22, 22, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.prank-card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  max-width: 380px;
+  width: 100%;
+  padding: 28px 24px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.prank-pip {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.prank-pip .icon {
+  width: 72px;
+  height: 72px;
+}
+
+.prank-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 1.5rem;
+  margin: 0 0 10px;
+}
+
+.prank-msg {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  white-space: pre-line;
+}
+
+.prank-btn {
+  width: 100%;
+  justify-content: center;
+}
