@@ -2279,3 +2279,11 @@ body[data-view="onboarding"] .view {
     white-space: nowrap;
   }
 }
+
+/* ---------- Modules en plein ecran mobile : pas de bloc app au-dessus ---------- */
+
+@media (max-width: 860px) {
+  body:not([data-view="home"]) .sidebar {
+    display: none;
+  }
+}
