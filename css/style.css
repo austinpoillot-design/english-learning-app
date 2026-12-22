@@ -2240,7 +2240,7 @@ body[data-view="onboarding"] .view {
 .tl-peach { background: #F5882E; }
 .tl-teal { background: #2EC4B6; }
 .tl-indigo { background: #5B7FF2; }
-.tl-accent { background: #2438B8; }
+.tl-accent { background: #2438B8; color: #F7F1E5; }
 
 .tl-accent .tile-label {
   color: #F7F1E5;

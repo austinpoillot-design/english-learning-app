@@ -30,14 +30,14 @@
   ];
 
   const SHEET_ITEMS = [
-    { view: "grammar", label: "Grammaire", icon: "grammar", acc: "acc-peach" },
-    { view: "listening", label: "Écoute", icon: "listening", acc: "acc-pink" },
-    { view: "dictation", label: "Dictée", icon: "dictation", acc: "acc-butter" },
-    { view: "speaking", label: "Voix", icon: "speaking", acc: "acc-mint" },
-    { view: "reading", label: "Lecture", icon: "reading", acc: "acc-sky" },
-    { view: "tutor", label: "Tuteur IA · β", icon: "tutor", acc: "acc-peach" },
-    { view: "progress", label: "Progrès", icon: "progress", acc: "acc-lav" },
-    { view: "profile", label: "Profil", icon: "profile", acc: "acc-sky" }
+    { view: "grammar", label: "Grammaire", icon: "grammar", tl: "tl-mint" },
+    { view: "listening", label: "Écoute", icon: "listening", tl: "tl-pink" },
+    { view: "dictation", label: "Dictée", icon: "dictation", tl: "tl-peach" },
+    { view: "speaking", label: "Voix", icon: "speaking", tl: "tl-teal" },
+    { view: "reading", label: "Lecture", icon: "reading", tl: "tl-indigo" },
+    { view: "tutor", label: "Tuteur IA · β", icon: "tutor", tl: "tl-accent" },
+    { view: "progress", label: "Progrès", icon: "progress", tl: "tl-lav" },
+    { view: "profile", label: "Profil", icon: "profile", tl: "tl-butter" }
   ];
 
   const HOME_MODULES = [
@@ -146,7 +146,7 @@
     const sheet = el("more-sheet");
     sheet.querySelector(".sheet-grid").innerHTML = SHEET_ITEMS.map(
       (s) =>
-        `<button class="sheet-btn ${s.acc}" data-view="${s.view}">${window.icon(s.icon)}<span>${s.label}</span></button>`
+        `<button class="sheet-btn ${s.tl}" data-view="${s.view}">${window.icon(s.icon)}<span>${s.label}</span></button>`
     ).join("");
     sheet.querySelectorAll(".sheet-btn").forEach((btn) =>
       btn.addEventListener("click", () => {
