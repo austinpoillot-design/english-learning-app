@@ -173,7 +173,12 @@
     head.innerHTML = `<button class="btn btn-ico head-back" id="head-back" title="Retour à l'accueil">←</button><span class="head-title">${esc(ACTIVITY_LABELS[view] || view)}</span>`;
     head.classList.add("show");
     const back = el("head-back");
-    if (back) back.addEventListener("click", () => go("home"));
+    if (back) {
+      back.addEventListener("click", () => {
+        if (view === "reading" && window.Reading) window.Reading.start(window.Storage.load().level);
+        else go("home");
+      });
+    }
   }
 
   function go(view) {

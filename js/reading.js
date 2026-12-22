@@ -230,7 +230,6 @@ window.Reading = (function () {
   function renderText(text, texts) {
     document.body.style.setProperty("--rd-bg", (SCENES[text.title] || FALLBACK_SCENE).mood);
     el("view").innerHTML = `
-      <button class="btn link" id="rd-back">← Autres textes</button>
       ${heroSvg(text.title)}
       <h3 class="rd-title">${esc(text.title)}</h3>
       <div class="rd-body">
@@ -247,7 +246,6 @@ window.Reading = (function () {
       <div id="rd-questions"></div>
       <div id="rd-result"></div>`;
 
-    el("rd-back").addEventListener("click", () => start(window.Storage.load().level));
     bindParallax();
     el("rd-listen").addEventListener("click", () => window.Speech.speakChunks(text.text));
     el("rd-slow").addEventListener("click", () => window.Speech.speakChunks(text.text, null, 0.65));
