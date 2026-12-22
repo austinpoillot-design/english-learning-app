@@ -66,10 +66,7 @@ window.Reading = (function () {
     document.querySelectorAll(".word").forEach((span) => {
       span.addEventListener("click", () => {
         const w = span.dataset.word;
-        if (w && w.length > 1) {
-          window.App.go("dictionary");
-          window.Dictionary.search(w);
-        }
+        if (w && w.length > 1) openWordPop(w);
       });
     });
 
@@ -122,6 +119,89 @@ window.Reading = (function () {
       </div>`;
     el("rd-again").addEventListener("click", () => start(window.Storage.load().level));
     el("rd-result").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function openWordPop(word) {
+    const old = document.getElementById("word-pop-backdrop");
+    if (old) old.remove();
+    const overlay = document.createElement("div");
+    overlay.className = "word-pop-backdrop";
+    overlay.id = "word-pop-backdrop";
+    overlay.innerHTML = `
+      <div class="word-pop" role="dialog" title="Définition">
+        <button class="wp-close" title="Fermer">✕</button>
+        <div class="wp-body"><p class="muted small wp-loading">🔎 Recherche de « <strong>${esc(word)}</strong> »<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></p></div>
+      </div>`;
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    const close = () => {
+      document.removeEventListener("keydown", onKey);
+      overlay.classList.add("closing");
+      setTimeout(() => overlay.remove(), 160);
+    };
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) close();
+    });
+    overlay.querySelector(".wp-close").addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(overlay);
+
+    window.Speech.lookupAudio(word);
+    window.Dictionary.lookup(word).then((d) => {
+      const body = overlay.querySelector(".wp-body");
+      if (!body) return;
+      if (!d) {
+        body.innerHTML = `
+          <p>😕 Aucune définition trouvée pour « <strong>${esc(word)}</strong> ».</p>
+          <div class="wp-actions"><button class="btn small-btn" id="wp-full">Ouvrir dans le dico</button></div>`;
+        wireFooter(body, close, word);
+        return;
+      }
+      body.innerHTML = `
+        <div class="wp-head">
+          <div>
+            <p class="dict-word">${esc(d.word)}</p>
+            ${d.phonetic ? `<p class="ipa">${esc(d.phonetic)}</p>` : ""}
+            ${d.fr ? `<p class="translation">🇫🇷 ${esc(d.fr)}</p>` : `<p class="muted small">Traduction indisponible (connexion ?).</p>`}
+          </div>
+          ${window.Speech.supportedSpeak() ? `<button class="btn btn-ico" id="wp-speak" title="Prononcer">🔊</button>` : ""}
+        </div>
+        ${d.definitions.map((x) => `
+        <div class="wp-def">
+          ${x.pos ? `<p class="pos">${esc(x.pos)}</p>` : ""}
+          <p>${esc(x.def)}</p>
+          ${x.example ? `<p class="example">« ${esc(x.example)} »</p>` : ""}
+        </div>`).join("")}
+        ${d.synonyms.length ? `<p class="muted small">Synonymes : ${d.synonyms.map((t) => esc(t)).join(", ")}</p>` : ""}
+        ${d.alternatives.length ? `<p class="muted small">Autres traductions : ${d.alternatives.map((t) => esc(t)).join(", ")}</p>` : ""}
+        <div class="wp-actions">
+          ${d.fr ? `<button class="btn success small-btn" id="wp-add">＋ Ajouter aux flashcards</button>` : ""}
+          <button class="btn small-btn" id="wp-full">Ouvrir dans le dico</button>
+        </div>`;
+      wireFooter(body, close, d.word, d.fr);
+    });
+  }
+
+  function wireFooter(body, close, word, fr) {
+    const sp = body.querySelector("#wp-speak");
+    if (sp) sp.addEventListener("click", () => window.Speech.speakSmart(word));
+    const add = body.querySelector("#wp-add");
+    if (add) {
+      add.addEventListener("click", () => {
+        window.Storage.addCustomWord({ en: word, fr: fr || word });
+        add.textContent = "✓ Ajouté !";
+        add.disabled = true;
+      });
+    }
+    const full = body.querySelector("#wp-full");
+    if (full) {
+      full.addEventListener("click", () => {
+        close();
+        window.App.go("dictionary");
+        window.Dictionary.search(word);
+      });
+    }
   }
 
   return { start };

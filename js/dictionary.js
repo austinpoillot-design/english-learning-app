@@ -98,6 +98,37 @@ window.Dictionary = (function () {
     });
   }
 
+  async function lookup(word) {
+    const entry = await fetchJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word.toLowerCase()));
+    const translation = await translate(word, "en|fr");
+    if (!entry || !entry.length) {
+      if (!translation) return null;
+      return { word, fr: translation.main, alternatives: translation.alternatives, phonetic: "", definitions: [], synonyms: [] };
+    }
+    const first = entry[0];
+    const phonetic = first.phonetic || (first.phonetics || []).find((p) => p.text) || {};
+    const definitions = [];
+    entry.slice(0, 2).forEach((e) => {
+      (e.meanings && e.meanings.length ? e.meanings : [{ definitions: e.definitions || [] }]).forEach((m) => {
+        (m.definitions || []).slice(0, 2).forEach((d) => {
+          definitions.push({ pos: e.partOfSpeech || "", def: d.definition, example: d.example || "" });
+        });
+      });
+    });
+    const synonyms = [];
+    entry.forEach((e) =>
+      (e.meanings || []).forEach((m) => (m.synonyms || []).slice(0, 4).forEach((x) => synonyms.push(x)))
+    );
+    return {
+      word: first.word || word,
+      fr: translation ? translation.main : "",
+      alternatives: translation ? translation.alternatives : [],
+      phonetic: phonetic.text || "",
+      definitions: definitions.slice(0, 3),
+      synonyms: synonyms.slice(0, 5)
+    };
+  }
+
   async function searchEn(word) {
     const entry = await fetchJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word.toLowerCase()));
     const translation = await translate(word, "en|fr");
@@ -307,5 +338,5 @@ window.Dictionary = (function () {
     else await searchFr(word);
   }
 
-  return { start, search };
+  return { start, search, lookup };
 })();
