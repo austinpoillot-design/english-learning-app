@@ -2934,3 +2934,140 @@ body[data-view="onboarding"] .view {
     to { opacity: 1; transform: none; }
   }
 }
+
+/* ===== Illustrations animees des histoires ===== */
+
+.rd-hero {
+  margin: 4px 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--rd-ac, var(--lavender));
+}
+
+.rd-hero svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rd-hero [data-depth] {
+  transition: transform 0.15s linear;
+  will-change: transform;
+}
+
+.rd-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rdPulse 3s ease-in-out infinite;
+}
+
+.rd-drift {
+  animation: rdDrift 16s ease-in-out infinite alternate;
+}
+
+.rd-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rdFloat 3.2s ease-in-out infinite alternate;
+}
+
+.rd-train {
+  animation: rdTrain 5.5s ease-in-out infinite alternate;
+}
+
+.rd-rain line {
+  animation: rdRain 0.9s linear infinite;
+}
+
+.rd-rain line:nth-of-type(2n) { animation-delay: 0.3s; }
+.rd-rain line:nth-of-type(3n) { animation-delay: 0.55s; }
+
+.rd-beam {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: rdBeam 3.4s ease-in-out infinite;
+}
+
+.rd-glow {
+  animation: rdGlow 2.4s ease-in-out infinite;
+}
+
+.rd-glow:nth-of-type(2n) { animation-delay: 0.4s; }
+.rd-glow:nth-of-type(3n) { animation-delay: 0.8s; }
+
+.rd-star circle {
+  animation: rdTwinkle 2.6s ease-in-out infinite;
+}
+
+.rd-star circle:nth-of-type(2n) { animation-delay: 0.7s; }
+.rd-star circle:nth-of-type(3n) { animation-delay: 1.3s; }
+
+.rd-wave {
+  animation: rdWave 4.5s ease-in-out infinite alternate;
+}
+
+.rd-wave2 {
+  animation: rdWave 3.4s ease-in-out infinite alternate-reverse;
+}
+
+.rd-steam {
+  animation: rdSteam 2.4s ease-in-out infinite;
+}
+
+@keyframes rdPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+
+@keyframes rdDrift {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(14px); }
+}
+
+@keyframes rdFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+@keyframes rdTrain {
+  from { transform: translateX(-13px); }
+  to { transform: translateX(13px); }
+}
+
+@keyframes rdRain {
+  from { transform: translateY(-8px); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translateY(26px); opacity: 0; }
+}
+
+@keyframes rdBeam {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes rdGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes rdTwinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes rdWave {
+  from { transform: translateX(-7px); }
+  to { transform: translateX(7px); }
+}
+
+@keyframes rdSteam {
+  from { opacity: 0.75; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-pulse, .rd-drift, .rd-float, .rd-train, .rd-rain line, .rd-beam, .rd-glow, .rd-star circle, .rd-wave, .rd-wave2, .rd-steam {
+    animation: none !important;
+  }
+}

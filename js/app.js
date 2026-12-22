@@ -198,8 +198,12 @@
 
   function routeAfterAuth() {
     const s = window.Storage.load();
-    if (window.Auth.getUserId() && !s.profile.onboarded && window.Auth.isFreshSignup()) go("onboarding");
-    else go("home");
+    if (window.Auth.getUserId() && !s.profile.onboarded && window.Auth.isFreshSignup()) {
+      go("onboarding");
+    } else {
+      const last = s.lastActivity;
+      go(views[last] ? last : "home");
+    }
     maybeShowPrank();
   }
 

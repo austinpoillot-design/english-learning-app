@@ -1,4 +1,5 @@
 window.Auth = (function () {
+  let routedThisLoad = false;
   let client = null;
   let session = null;
   let signupJustNow = false;
@@ -62,7 +63,10 @@ window.Auth = (function () {
         if (window.Profile && window.Profile.applyThemeFromState) window.Profile.applyThemeFromState();
         if (window.App) {
           window.App.refreshHeader();
-          window.App.routeAfterAuth();
+          if (!routedThisLoad) {
+            routedThisLoad = true;
+            window.App.routeAfterAuth();
+          }
         }
       };
       if (window.Sync) {
@@ -218,6 +222,7 @@ window.Auth = (function () {
         setSession(newSession || session);
       } else if (event === "SIGNED_OUT") {
         signupJustNow = false;
+        routedThisLoad = false;
         setSession(null);
         if (window.App) window.App.go("home");
         renderAuthScreen("signup");
