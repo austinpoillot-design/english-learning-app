@@ -1749,25 +1749,81 @@ body[data-view="onboarding"] .view {
 .profile-head {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: var(--soft);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--lvl, #CBB3E6) 30%, var(--bg)), var(--bg) 72%);
 }
 
 .profile-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  background: var(--lavender-soft);
-  border: 1.5px solid var(--lavender);
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--lvl, var(--lavender));
   display: grid;
   place-items: center;
-  font-size: 2rem;
+  font-size: 2.6rem;
   flex-shrink: 0;
+  transform: rotate(-2deg);
 }
 
 .profile-name {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.profile-level {
+  display: inline-block;
+  margin-top: 6px;
+  background: var(--lvl, var(--lavender));
+  border: 1.5px solid var(--ink);
+  color: #161616;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.profile-stats {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.pstat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-width: 56px;
+}
+
+.pstat strong {
+  font-size: 1.05rem;
+}
+
+.pstat span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 860px) {
+  .profile-stats {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-around;
+  }
 }
 
 /* ---------- Tab bar mobile + bottom sheet (masqués sur desktop) ---------- */

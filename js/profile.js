@@ -40,12 +40,16 @@ window.Profile = (function () {
 
     el("view").innerHTML = `
       <h2>Profil</h2>
-      <div class="card profile-head">
+      <div class="card profile-head" style="--lvl:${level ? level.color : "#CBB3E6"}">
         <div class="profile-avatar">${p.avatar || "🙂"}</div>
-        <div>
+        <div class="profile-head-txt">
           <p class="profile-name">${esc(window.Auth.getPseudo() || "Apprenant")}</p>
           <p class="muted small">${esc(window.Auth.getEmail() || "")}</p>
-          <span class="tag">${level ? level.id + " — " + level.name : ""}</span>
+          <span class="profile-level">${level ? level.id + " — " + level.name : ""}</span>
+        </div>
+        <div class="profile-stats">
+          <div class="pstat"><strong>${s.xp}</strong><span>XP</span></div>
+          <div class="pstat"><strong>${s.streak}</strong><span>🔥 j</span></div>
         </div>
       </div>
 
