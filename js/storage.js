@@ -26,32 +26,26 @@ window.Storage = (function () {
     cache = null;
   }
 
+  function freshState() {
+    return Object.assign({}, defaultState, {
+      stats: Object.assign({}, defaultState.stats),
+      srs: {},
+      customWords: [],
+      mistakes: [],
+      profile: Object.assign({}, defaultState.profile),
+      dailyXp: { date: "", xp: 0 },
+      lastActivity: "",
+      updatedAt: 0
+    });
+  }
+
   function load() {
-    if (cache) return cache;
-    try {
-      const raw = localStorage.getItem(scopeKey);
-      const parsed = raw ? JSON.parse(raw) : {};
-      cache = Object.assign({}, defaultState, parsed);
-      cache.stats = Object.assign({}, defaultState.stats, parsed.stats || {});
-      cache.srs = parsed.srs || {};
-      cache.customWords = parsed.customWords || [];
-      cache.mistakes = parsed.mistakes || [];
-      cache.profile = Object.assign({}, defaultState.profile, parsed.profile || {});
-      cache.dailyXp = parsed.dailyXp || { date: "", xp: 0 };
-      cache.lastActivity = parsed.lastActivity || "";
-    } catch (e) {
-      cache = Object.assign({}, defaultState);
-    }
+    if (!cache) cache = freshState();
     return cache;
   }
 
   function save() {
     if (cache) cache.updatedAt = Date.now();
-    try {
-      localStorage.setItem(scopeKey, JSON.stringify(cache));
-    } catch (e) {
-      /* stockage indisponible : l'app continue en mémoire */
-    }
     try {
       window.dispatchEvent(new CustomEvent("progress:changed"));
     } catch (e) {}
@@ -161,10 +155,7 @@ window.Storage = (function () {
     cache.profile = Object.assign({}, defaultState.profile, n.profile || {});
     cache.dailyXp = n.dailyXp || { date: "", xp: 0 };
     cache.lastActivity = n.lastActivity || "";
-    cache.updatedAt = n.updatedAt || Date.now();
-    try {
-      localStorage.setItem(scopeKey, JSON.stringify(cache));
-    } catch (e) {}
+    cache.updatedAt = n.updatedAt || 0;
   }
 
   function resetProgress() {

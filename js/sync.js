@@ -4,8 +4,7 @@ window.Sync = (function () {
   let tableMissing = false;
   let lastSync = null;
   let lastError = "";
-
-  const BASE_KEY = "english-app-state-v1";
+  let loaded = false;
 
   function client() {
     return window.Auth && window.Auth.getClient ? window.Auth.getClient() : null;
@@ -13,34 +12,6 @@ window.Sync = (function () {
 
   function userId() {
     return window.Auth ? window.Auth.getUserId() : "";
-  }
-
-  function syncKey() {
-    return "english-app-synced-v1:" + userId();
-  }
-
-  function syncedUpdatedAt() {
-    try {
-      return parseInt(localStorage.getItem(syncKey()), 10) || 0;
-    } catch (e) {
-      return 0;
-    }
-  }
-
-  function markSynced(at) {
-    try {
-      localStorage.setItem(syncKey(), String(at || Date.now()));
-    } catch (e) {}
-  }
-
-  function isMeaningful(s) {
-    if (!s) return false;
-    return (
-      (s.xp || 0) > 0 ||
-      Object.keys(s.srs || {}).length > 0 ||
-      (s.customWords || []).length > 0 ||
-      !!(s.profile && s.profile.onboarded)
-    );
   }
 
   function handleError(error) {
@@ -57,9 +28,8 @@ window.Sync = (function () {
   async function push() {
     const c = client();
     const uid = userId();
-    if (!c || !uid || tableMissing || applyingRemote) return false;
+    if (!c || !uid || tableMissing || applyingRemote || !loaded) return false;
     const s = window.Storage.load();
-    const pushedAt = s.updatedAt || Date.now();
     try {
       const { error } = await c.from("progress").upsert({
         user_id: uid,
@@ -69,7 +39,6 @@ window.Sync = (function () {
       if (error) {
         handleError(error);
       } else {
-        markSynced(pushedAt);
         lastSync = new Date();
         lastError = "";
       }
@@ -80,49 +49,14 @@ window.Sync = (function () {
     return !lastError;
   }
 
-  function applyTheme() {
-    if (window.Profile && window.Profile.applyThemeFromState) {
-      window.Profile.applyThemeFromState();
-    }
-  }
-
-  function restore(remote) {
-    applyingRemote = true;
-    window.Storage.replaceState(remote);
-    applyingRemote = false;
-    markSynced((remote && remote.updatedAt) || 0);
-    lastSync = new Date();
-    applyTheme();
-    if (window.App) {
-      window.App.refreshHeader();
-      window.App.routeAfterAuth();
-    }
-  }
-
-  function adoptAnonymous() {
-    const cur = window.Storage.load();
-    let anon = null;
-    try {
-      const raw = localStorage.getItem(BASE_KEY);
-      anon = raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return;
-    }
-    if (anon && (anon.xp || 0) > (cur.xp || 0)) {
-      applyingRemote = true;
-      window.Storage.replaceState(anon);
-      applyingRemote = false;
-    }
-  }
-
   async function onLogin() {
     tableMissing = false;
     lastError = "";
+    loaded = false;
     const c = client();
     const uid = userId();
-    if (!c || !uid) return;
+    if (!c || !uid) return false;
     try {
-      adoptAnonymous();
       const { data, error } = await c
         .from("progress")
         .select("data, updated_at")
@@ -131,32 +65,24 @@ window.Sync = (function () {
       if (error) {
         handleError(error);
         notify();
-        return;
+        return false;
       }
-      const remote = data && data.data ? data.data : null;
-      const local = window.Storage.load();
-
-      if (remote && (remote.xp || 0) > (local.xp || 0)) {
-        restore(remote);
-      } else if (remote && !isMeaningful(local)) {
-        restore(remote);
-      } else if (remote && local.updatedAt > syncedUpdatedAt()) {
-        await push();
-      } else if (remote) {
-        restore(remote);
-      } else {
-        await push();
-      }
+      applyingRemote = true;
+      window.Storage.replaceState(data && data.data ? data.data : null);
+      applyingRemote = false;
+      loaded = true;
+      lastSync = data && data.updated_at ? new Date(data.updated_at) : null;
     } catch (e) {
       lastError = String((e && e.message) || e);
     }
     notify();
+    return true;
   }
 
   function schedulePush() {
-    if (applyingRemote || tableMissing || !client() || !userId()) return;
+    if (applyingRemote || tableMissing || !client() || !userId() || !loaded) return;
     if (debounceTimer) clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(push, 3000);
+    debounceTimer = setTimeout(push, 2000);
   }
 
   function notify() {
@@ -167,7 +93,7 @@ window.Sync = (function () {
 
   function getStatus() {
     return {
-      active: !!client() && !!userId(),
+      active: !!client() && !!userId() && loaded,
       tableMissing,
       lastSync,
       lastError
@@ -175,6 +101,12 @@ window.Sync = (function () {
   }
 
   window.addEventListener("progress:changed", schedulePush);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) push();
+  });
+  window.addEventListener("pagehide", () => {
+    push();
+  });
 
   return { onLogin, push, getStatus };
 })();

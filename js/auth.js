@@ -58,12 +58,20 @@ window.Auth = (function () {
     if (session && window.Storage) {
       window.Storage.setScope(session.user.id);
       updateChip();
-      if (window.Sync) window.Sync.onLogin();
-      if (window.Profile && window.Profile.applyThemeFromState) window.Profile.applyThemeFromState();
-      if (window.App) {
-        window.App.refreshHeader();
-        window.App.routeAfterAuth();
+      const afterLogin = () => {
+        if (window.Profile && window.Profile.applyThemeFromState) window.Profile.applyThemeFromState();
+        if (window.App) {
+          window.App.refreshHeader();
+          window.App.routeAfterAuth();
+        }
+      };
+      if (window.Sync) {
+        window.Sync.onLogin().then(afterLogin).catch(afterLogin);
+      } else {
+        afterLogin();
       }
+    } else if (window.Storage) {
+      window.Storage.setScope(null);
     }
   }
 

@@ -163,12 +163,12 @@ window.Profile = (function () {
     const st = window.Sync.getStatus();
     const box = el("pf-sync-card");
     let line;
-    if (!st.active) {
-      line = `<p class="muted small">Connecte-toi pour sauvegarder ta progression dans le cloud.</p>`;
-    } else if (st.tableMissing) {
-      line = `<p class="small">☁️ Synchronisation prête, en attente de la table Supabase. Progression locale uniquement pour l'instant.</p><p class="muted small">Crée la table <strong>progress</strong> dans le SQL Editor de Supabase pour activer la synchro entre appareils.</p>`;
+    if (st.tableMissing) {
+      line = `<p class="small">☁️ Synchronisation prête, en attente de la table Supabase. Progression conservée en mémoire pour l'instant.</p><p class="muted small">Crée la table <strong>progress</strong> dans le SQL Editor de Supabase pour activer la synchro entre appareils.</p>`;
     } else if (st.lastError) {
       line = `<p class="small">⚠️ Synchronisation en échec : ${esc(st.lastError)}</p>`;
+    } else if (!st.active) {
+      line = `<p class="muted small">Chargement de ta progression depuis le cloud…</p>`;
     } else if (st.lastSync) {
       const h = st.lastSync.getHours().toString().padStart(2, "0");
       const m = st.lastSync.getMinutes().toString().padStart(2, "0");
