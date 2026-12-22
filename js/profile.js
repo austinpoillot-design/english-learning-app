@@ -183,6 +183,8 @@ window.Profile = (function () {
 
   function getThemeMode() {
     try {
+      const s = window.Storage.load();
+      if (s.profile && s.profile.themeMode) return s.profile.themeMode;
       return localStorage.getItem("color-theme") || "auto";
     } catch (e) {
       return "auto";
@@ -194,9 +196,23 @@ window.Profile = (function () {
       if (mode === "auto") localStorage.removeItem("color-theme");
       else localStorage.setItem("color-theme", mode);
     } catch (e) {}
+    window.Storage.updateProfile({ themeMode: mode });
     if (mode === "auto") document.documentElement.removeAttribute("data-app-theme");
     else document.documentElement.setAttribute("data-app-theme", mode);
     if (typeof window.__applyTheme === "function") window.__applyTheme();
+  }
+
+  function applyThemeFromState() {
+    try {
+      const m = window.Storage.load().profile.themeMode;
+      if (m === "light" || m === "dark") {
+        document.documentElement.setAttribute("data-app-theme", m);
+        localStorage.setItem("color-theme", m);
+      } else if (m === "auto") {
+        document.documentElement.removeAttribute("data-app-theme");
+        localStorage.removeItem("color-theme");
+      }
+    } catch (e) {}
   }
 
   function renderLevelPicker(current) {
@@ -215,5 +231,5 @@ window.Profile = (function () {
     );
   }
 
-  return { start };
+  return { start, applyThemeFromState };
 })();

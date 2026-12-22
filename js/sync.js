@@ -5,12 +5,42 @@ window.Sync = (function () {
   let lastSync = null;
   let lastError = "";
 
+  const BASE_KEY = "english-app-state-v1";
+
   function client() {
     return window.Auth && window.Auth.getClient ? window.Auth.getClient() : null;
   }
 
   function userId() {
     return window.Auth ? window.Auth.getUserId() : "";
+  }
+
+  function syncKey() {
+    return "english-app-synced-v1:" + userId();
+  }
+
+  function syncedUpdatedAt() {
+    try {
+      return parseInt(localStorage.getItem(syncKey()), 10) || 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function markSynced(at) {
+    try {
+      localStorage.setItem(syncKey(), String(at || Date.now()));
+    } catch (e) {}
+  }
+
+  function isMeaningful(s) {
+    if (!s) return false;
+    return (
+      (s.xp || 0) > 0 ||
+      Object.keys(s.srs || {}).length > 0 ||
+      (s.customWords || []).length > 0 ||
+      !!(s.profile && s.profile.onboarded)
+    );
   }
 
   function handleError(error) {
@@ -28,8 +58,9 @@ window.Sync = (function () {
     const c = client();
     const uid = userId();
     if (!c || !uid || tableMissing || applyingRemote) return false;
+    const s = window.Storage.load();
+    const pushedAt = s.updatedAt || Date.now();
     try {
-      const s = window.Storage.load();
       const { error } = await c.from("progress").upsert({
         user_id: uid,
         data: s,
@@ -38,6 +69,7 @@ window.Sync = (function () {
       if (error) {
         handleError(error);
       } else {
+        markSynced(pushedAt);
         lastSync = new Date();
         lastError = "";
       }
@@ -48,6 +80,39 @@ window.Sync = (function () {
     return !lastError;
   }
 
+  function applyTheme() {
+    if (window.Profile && window.Profile.applyThemeFromState) {
+      window.Profile.applyThemeFromState();
+    }
+  }
+
+  function restore(remote) {
+    applyingRemote = true;
+    window.Storage.replaceState(remote);
+    applyingRemote = false;
+    markSynced((remote && remote.updatedAt) || 0);
+    lastSync = new Date();
+    applyTheme();
+    if (window.App) {
+      window.App.refreshHeader();
+      window.App.routeAfterAuth();
+    }
+  }
+
+  function adoptAnonymous() {
+    if (isMeaningful(window.Storage.load())) return;
+    try {
+      const raw = localStorage.getItem(BASE_KEY);
+      if (!raw) return;
+      const anon = JSON.parse(raw);
+      if (isMeaningful(anon)) {
+        applyingRemote = true;
+        window.Storage.replaceState(anon);
+        applyingRemote = false;
+      }
+    } catch (e) {}
+  }
+
   async function onLogin() {
     tableMissing = false;
     lastError = "";
@@ -55,6 +120,7 @@ window.Sync = (function () {
     const uid = userId();
     if (!c || !uid) return;
     try {
+      adoptAnonymous();
       const { data, error } = await c
         .from("progress")
         .select("data, updated_at")
@@ -66,21 +132,15 @@ window.Sync = (function () {
         return;
       }
       const remote = data && data.data ? data.data : null;
-      const remoteAt = data && data.updated_at ? new Date(data.updated_at).getTime() : 0;
-      const localAt = window.Storage.load().updatedAt || 0;
-      if (remote && remoteAt > localAt) {
-        applyingRemote = true;
-        window.Storage.replaceState(remote);
-        applyingRemote = false;
-        lastSync = new Date();
-        if (window.App) {
-          window.App.refreshHeader();
-          window.App.routeAfterAuth();
-        }
+      const local = window.Storage.load();
+
+      if (remote && !isMeaningful(local)) {
+        restore(remote);
+      } else if (remote && local.updatedAt > syncedUpdatedAt()) {
+        await push();
       } else if (remote) {
-        lastSync = new Date();
+        restore(remote);
       } else {
-        applyingRemote = false;
         await push();
       }
     } catch (e) {
