@@ -2954,8 +2954,24 @@ body[data-view="onboarding"] .view {
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 40%, transparent 99%);
+}
+
+@media (max-width: 860px) {
+  .rd-hero {
+    margin: 4px -18px 0;
+    border-radius: 0;
+  }
+
+  .rd-hero svg {
+    height: 185px;
+  }
+
+  .rd-title {
+    margin: -14px 0 14px;
+    font-size: 1.3rem;
+  }
 }
 
 .rd-title {
