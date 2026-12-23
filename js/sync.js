@@ -108,5 +108,17 @@ window.Sync = (function () {
     push();
   });
 
-  return { onLogin, push, getStatus };
+  async function wipe() {
+    const c = client();
+    const uid = userId();
+    if (!c || !uid) return false;
+    try {
+      const { error } = await c.from("progress").delete().eq("user_id", uid);
+      return !error;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  return { onLogin, push, wipe, getStatus };
 })();

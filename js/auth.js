@@ -204,6 +204,27 @@ window.Auth = (function () {
     await client.auth.signOut();
   }
 
+  async function deleteAccount() {
+    if (!client) return { ok: false, reason: "no-client" };
+    let rpcDeleted = false;
+    try {
+      const { error } = await client.rpc("delete_account");
+      rpcDeleted = !error;
+    } catch (e) {
+      rpcDeleted = false;
+    }
+    try {
+      if (window.Sync && window.Sync.wipe) await window.Sync.wipe();
+    } catch (e) {}
+    try {
+      await client.auth.signOut();
+    } catch (e) {}
+    try {
+      if (window.Storage && window.Storage.resetProgress) window.Storage.resetProgress();
+    } catch (e) {}
+    return { ok: true, rpcDeleted };
+  }
+
   async function init() {
     if (!configured()) {
       console.warn("Supabase non configuré : js/config.js contient encore les placeholders.");
@@ -232,7 +253,7 @@ window.Auth = (function () {
     if (logoutBtn) logoutBtn.addEventListener("click", signOut);
   }
 
-  return { init, setSession, getClient, getUserId, getEmail, getAccessToken, getPseudo, isFreshSignup, signOut, configured };
+  return { init, setSession, getClient, getUserId, getEmail, getAccessToken, getPseudo, isFreshSignup, signOut, deleteAccount, configured };
 })();
 
 document.addEventListener("DOMContentLoaded", () => window.Auth.init());

@@ -120,7 +120,7 @@ window.Profile = (function () {
         <h4>${window.icon("logout")} Compte</h4>
         <div class="row-center" style="margin:6px 0 0">
           <button class="btn btn-danger-line" id="pf-logout">Se déconnecter</button>
-          <button class="btn btn-ink" id="pf-reset">Réinitialiser ma progression</button>
+          <button class="btn danger" id="pf-delete">Supprimer mon compte</button>
         </div>
         <p class="muted small center" style="margin:8px 0 0">Pseudo et email sont gérés par ton compte Supabase.</p>
       </div>`;
@@ -173,12 +173,19 @@ window.Profile = (function () {
       el("pf-pip-clear-info").textContent = "Conversation effacée ✓ — Pip repart de zéro à ta prochaine visite.";
     });
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
-    el("pf-reset").addEventListener("click", () => {
-      if (confirm("Effacer toute ta progression (XP, série, flashcards) ?")) {
-        window.Storage.resetProgress();
-        window.App.refreshHeader();
-        window.App.go("home");
+    el("pf-delete").addEventListener("click", async () => {
+      if (!confirm("Supprimer définitivement ton compte ? Ta progression cloud et locale sera effacée. Action irréversible.")) return;
+      const btn = el("pf-delete");
+      btn.disabled = true;
+      btn.textContent = "Suppression…";
+      const res = await window.Auth.deleteAccount();
+      if (!res || !res.ok) {
+        btn.disabled = false;
+        btn.textContent = "Erreur — réessaie";
+        return;
       }
+      window.App.refreshHeader();
+      window.App.go("home");
     });
   }
 
