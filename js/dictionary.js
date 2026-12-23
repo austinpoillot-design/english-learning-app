@@ -77,6 +77,38 @@ window.Dictionary = (function () {
     return null;
   }
 
+  function localEntry(word) {
+    const w = String(word).toLowerCase().trim();
+    return window.CONTENT.vocabulary.find(
+      (v) => v.en.toLowerCase() === w || v.en.toLowerCase() === "to " + w || (v.fr && v.fr.toLowerCase().split("/").some((p) => p.trim() === w))
+    );
+  }
+
+  function localCard(w, enWord) {
+    if (!w || !w.ipa) return "";
+    const syn = (w.syn || []).map((s) => `<button class="btn chip" data-word="${esc(s)}">${esc(s)}</button>`).join(" ");
+    const collo = (w.collo || []).map((c) => `<span class="muted">${esc(c)}</span>`).join(" · ");
+    return `
+      <div class="card course-card">
+        <p class="muted small">📚 Vocabulaire du cours · niveau ${esc(w.level)}</p>
+        <div class="row-between">
+          <div>
+            <p class="ipa">${esc(w.ipa)}</p>
+            ${w.ex ? `<p class="example">« ${esc(w.ex)} »</p>` : ""}
+            ${w.exfr ? `<p class="muted small">${esc(w.exfr)}</p>` : ""}
+          </div>
+          ${w.ex && window.Speech.supportedSpeak() ? `<button class="btn btn-ico" id="dict-speak-ex" title="Prononcer l'exemple">🔊</button>` : ""}
+        </div>
+        ${syn ? `<p><strong>Synonymes :</strong> ${syn}</p>` : ""}
+        ${collo ? `<p><strong>Collocations :</strong> ${collo}</p>` : ""}
+      </div>`;
+  }
+
+  function bindLocal(local) {
+    const exBtn = el("dict-speak-ex");
+    if (exBtn && local && local.ex) exBtn.addEventListener("click", () => window.Speech.speakSmart(local.ex));
+  }
+
   function wrongDirectionCard(word) {
     const other = mode === "en" ? "fr" : "en";
     return `
@@ -141,6 +173,8 @@ window.Dictionary = (function () {
     }
 
     const first = entry[0];
+    const local = localEntry(word);
+    const frMain = (local && local.fr) || (translation ? translation.main : "");
     const phonetic = first.phonetic || (first.phonetics || []).find((p) => p.text) || {};
     window.Speech.lookupAudio(word);
     let audioBtn = `<button class="btn icon" id="dict-speak" title="Prononcer">🔊 Écouter</button>`;
@@ -180,8 +214,8 @@ window.Dictionary = (function () {
         <div class="row-between">
           <div>
             <h3 class="dict-word">${esc(first.word)}</h3>
-            ${phonetic && phonetic.text ? `<p class="ipa">${esc(phonetic.text)}</p>` : ""}
-            ${translation ? `<p class="translation">🇫🇷 ${esc(translation.main)}</p>` : `<p class="muted small">Traduction indisponible (connexion ?).</p>`}
+            ${phonetic && phonetic.text ? `<p class="ipa">${esc(phonetic.text)}</p>` : local && local.ipa ? `<p class="ipa">${esc(local.ipa)}</p>` : ""}
+            ${frMain ? `<p class="translation">🇫🇷 ${esc(frMain)}</p>` : `<p class="muted small">Traduction indisponible (connexion ?).</p>`}
           </div>
           <div class="col-gap">
             ${audioBtn}
@@ -189,12 +223,14 @@ window.Dictionary = (function () {
           </div>
         </div>
       </div>
+      ${localCard(local, first.word)}
       ${meaningsHtml}
       ${altHtml}
       ${synonyms.length ? `<div class="card"><p><strong>Synonymes :</strong> ${synonyms.slice(0, 10).map((s) => `<button class="btn chip" data-word="${esc(s)}">${esc(s)}</button>`).join(" ")}</p></div>` : ""}
       <p class="muted small">Définitions : Free Dictionary API · Traduction : MyMemory. Ajoute des mots inconnus à tes flashcards pour les réviser !</p>`;
 
-    bindActions({ en: first.word, fr: translation ? translation.main : "" });
+    bindActions({ en: first.word, fr: frMain });
+    bindLocal(local);
   }
 
   async function searchFr(word) {
@@ -205,7 +241,8 @@ window.Dictionary = (function () {
       return;
     }
 
-    const enWord = translation.main.trim().split(/\s+/).slice(0, 3).join(" ");
+    const local = localEntry(word);
+    const enWord = local ? local.en : translation.main.trim().split(/\s+/).slice(0, 3).join(" ");
     const entry = await fetchJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(enWord));
     if (entry && entry.length) window.Speech.lookupAudio(entry[0].word);
     let audioBtn = `<button class="btn icon" id="dict-speak" title="Prononcer">🔊 Écouter</button>`;
@@ -250,11 +287,13 @@ window.Dictionary = (function () {
           </div>
         </div>
       </div>
+      ${localCard(local, enWord)}
       ${meaningsHtml}
       ${altHtml}
       <p class="muted small">Traduction : MyMemory · Définitions : Free Dictionary API. Ajoute le mot à tes flashcards pour le réviser !</p>`;
 
     bindActions({ en: enWord, fr: word });
+    bindLocal(local);
   }
 
   function renderSimple({ en, fr, alternatives, note }) {
@@ -294,7 +333,10 @@ window.Dictionary = (function () {
         <div class="row-between">
           <div>
             <h3 class="dict-word">${esc(w.en)}</h3>
+            ${w.ipa ? `<p class="ipa">${esc(w.ipa)}</p>` : ""}
             <p class="translation">🇫🇷 ${esc(w.fr)}</p>
+            ${w.ex ? `<p class="example">« ${esc(w.ex)} »</p>` : ""}
+            ${w.exfr ? `<p class="muted small">${esc(w.exfr)}</p>` : ""}
           </div>
           <div class="col-gap">
             ${window.Speech.supportedSpeak() ? `<button class="btn btn-ico" id="dict-speak" title="Prononcer">🔊</button>` : ""}

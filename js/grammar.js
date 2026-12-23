@@ -57,9 +57,13 @@ window.Grammar = (function () {
       </div>
       <h4>Exercices</h4>
       <div id="gr-exercises"></div>
+      <div class="row-center" style="margin-top:12px">
+        <button class="btn primary" id="gr-quiz">🎯 Quiz de la leçon</button>
+      </div>
       <div id="gr-result"></div>`;
 
     el("gr-back").addEventListener("click", () => renderList(lessons));
+    el("gr-quiz").addEventListener("click", () => startLessonQuiz(lesson));
 
     const exArea = el("gr-exercises");
     lesson.exercises.forEach((ex, i) => {
@@ -138,6 +142,98 @@ window.Grammar = (function () {
       el("gr-again").addEventListener("click", () => start(window.Storage.load().level));
       el("gr-result").scrollIntoView({ behavior: "smooth" });
     }
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startLessonQuiz(lesson) {
+    const qs = shuffle(lesson.exercises);
+    let qi = 0;
+    let score = 0;
+
+    function renderQ() {
+      const ex = qs[qi];
+      let body;
+      if (ex.type === "mcq") {
+        body = ex.options
+          .map((o) => `<button class="btn option" data-answer="${esc(o)}">${esc(o)}</button>`)
+          .join("");
+      } else {
+        body = `
+          <form id="lq-form">
+            <input type="text" id="lq-input" class="text-input" placeholder="Ta réponse…" autocomplete="off" />
+            <button type="submit" class="btn primary">Valider</button>
+          </form>`;
+      }
+      el("view").innerHTML = `
+        <div class="progress-line"><div class="progress-fill" style="width:${(qi / qs.length) * 100}%"></div></div>
+        <p class="muted small">🎯 ${esc(lesson.title)} — Question ${qi + 1}/${qs.length} · Score : ${score}</p>
+        <h3 class="question">${esc(ex.question)}</h3>
+        <div class="options">${body}</div>
+        <div id="lq-feedback"></div>`;
+      wireQ(ex);
+    }
+
+    function wireQ(ex) {
+      if (ex.type === "mcq") {
+        document.querySelectorAll(".option").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const ok = btn.dataset.answer === ex.answer;
+            btn.classList.add(ok ? "correct" : "wrong");
+            done(ok, ex);
+          })
+        );
+      } else {
+        el("lq-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ok = normalize(el("lq-input").value) === normalize(ex.answer);
+          el("lq-input").classList.add(ok ? "correct" : "wrong");
+          el("lq-input").disabled = true;
+          done(ok, ex);
+        });
+      }
+    }
+
+    function done(ok, ex) {
+      if (ok) score++;
+      else window.Storage.recordMistake("grammaire", ex.question + " → " + ex.answer);
+      el("lq-feedback").innerHTML = `
+        <div class="feedback ${ok ? "good" : "bad"}">
+          <p><strong>${ok ? "✓ Correct !" : "✗ Presque…"}</strong></p>
+          ${!ok ? `<p>Réponse : <strong>${esc(ex.answer)}</strong></p>` : ""}
+          ${ex.hint ? `<p class="muted">${esc(ex.hint)}</p>` : ""}
+        </div>
+        <button class="btn primary" id="lq-next">${qi + 1 < qs.length ? "Question suivante →" : "Voir le résultat"}</button>`;
+      el("lq-next").addEventListener("click", () => {
+        qi++;
+        if (qi < qs.length) renderQ();
+        else finish();
+      });
+    }
+
+    function finish() {
+      const xp = score * 10;
+      window.Storage.addXp(xp);
+      window.Storage.addStat("grammar");
+      window.App.refreshHeader();
+      el("view").innerHTML = `
+        <div class="card center">
+          <h3>Quiz terminé 🎯</h3>
+          <p class="big">${score}/${qs.length} bonnes réponses</p>
+          <p class="muted">+${xp} XP — ${esc(lesson.title)}</p>
+          <button class="btn primary" id="lq-again">Refaire le quiz</button>
+        </div>`;
+      el("lq-again").addEventListener("click", () => startLessonQuiz(lesson));
+    }
+
+    renderQ();
   }
 
   return { start };
