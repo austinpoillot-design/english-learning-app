@@ -528,6 +528,66 @@ window.CONTENT = {
         { question: "What is meant by \u00ab scaremongering \u00bb?", options: ["Refusing to speak", "Spreading fear without good reason", "Giving accurate data"], answer: "Spreading fear without good reason" },
         { question: "Why does he refuse the producer's idea?", options: ["His mother has moved away", "He wants to leave television", "Repeating it would weaken its credibility"], answer: "Repeating it would weaken its credibility" }
       ]
+    },
+    {
+      level: "A1",
+      title: "The Cat Next Door",
+      text: "Ben lives in a small flat. He lives alone. Every evening, at seven o'clock, a fat orange cat comes to his window.\n\n\"Hello, Pumpkin,\" says Ben. He gives the cat some fish. The cat eats the fish, sleeps on the sofa and goes home at nine.\n\nOne day, the cat has a little paper on its neck. Ben opens it. It says: \"Please do not give my cat fish. He is too fat! From Ana, flat 6.\"\n\nBen takes a pen. He writes: \"Sorry! Is chicken OK? From Ben, flat 5.\" The next evening, the cat brings the answer: \"No chicken! No food!\"\n\nBen writes again: \"But he looks so sad!\" Ana answers: \"He is a very good actor.\"\n\nEvery day, the cat carries a new paper. Ben and Ana talk about food, films, music and work. Ben waits for seven o'clock all day.\n\nThen, one evening, the cat does not come. Ben is worried. Someone knocks at the door. It is a young woman with the orange cat in her arms.\n\n\"Pumpkin is on a diet,\" she says. \"He is too tired to walk. Do you want to have dinner with us?\"",
+      questions: [
+        { question: "When does the cat usually arrive?", options: ["At nine o'clock", "In the morning", "At seven o'clock"], answer: "At seven o'clock" },
+        { question: "Who is Ana?", options: ["The cat's owner", "Ben's sister", "A doctor"], answer: "The cat's owner" },
+        { question: "How do Ben and Ana first talk?", options: ["At work", "With papers on the cat", "On the phone"], answer: "With papers on the cat" },
+        { question: "Why is Ben worried?", options: ["The cat is angry", "He has no fish", "The cat does not come"], answer: "The cat does not come" },
+        { question: "What does Ana ask at the end?", options: ["To have dinner together", "To keep the cat", "To buy some fish"], answer: "To have dinner together" }
+      ]
+    },
+    {
+      level: "A2",
+      title: "The Wrong Number",
+      text: "Last winter, Jade received a strange message on her phone. \"Grandpa, I passed my driving test!\" Jade was not a grandpa. She was a twenty-five-year-old nurse.\n\nShe answered politely: \"Congratulations! But I think you have the wrong number.\" A minute later, the phone rang again. \"Sorry,\" wrote the stranger. \"My name is Tom. My grandfather changed his number last month and I wrote it badly.\"\n\nJade smiled and put her phone away. But that evening, she had another message. \"I found him,\" Tom wrote. \"He says thank you. He also says you must come and eat cake, because you were the first person to congratulate me.\" Jade laughed. She did not go, of course. You do not visit strangers for cake.\n\nTwo weeks later, a new patient arrived at the hospital. He was eighty years old, with a broken arm and a very loud voice. He talked all night about his grandson, who had just passed his driving test. \"The boy sent the news to a nurse by mistake!\" he said. Jade stopped writing. She looked at the old man, then at her phone.\n\n\"Did she ever come for the cake?\" she asked. \"No,\" said the man sadly. \"Well,\" said Jade, \"she is here now. But your grandson will have to bring it.\"\n\nTom arrived one hour later, with a chocolate cake and a very red face. He had driven there himself. He parked very badly.",
+      questions: [
+        { question: "What was Tom's news?", options: ["He passed his driving test", "He found a job", "He broke his arm"], answer: "He passed his driving test" },
+        { question: "What is Jade's job?", options: ["Cook", "Nurse", "Driving teacher"], answer: "Nurse" },
+        { question: "Why did the message go to Jade?", options: ["Grandpa gave it to him", "Jade knew Tom", "Tom wrote the number badly"], answer: "Tom wrote the number badly" },
+        { question: "How did Jade discover who the patient was?", options: ["He told the story of the message", "She knew his face", "Tom phoned the hospital"], answer: "He told the story of the message" },
+        { question: "What do we learn about Tom at the end?", options: ["He cannot drive", "He is not good at parking yet", "He is angry"], answer: "He is not good at parking yet" }
+      ]
+    },
+    {
+      level: "B1",
+      title: "Room 214",
+      text: "The night before her final exam, Lucy couldn't sleep, so she did the only sensible thing: she went to the school library. It was supposed to be closed, but the window by the bicycle racks had been broken for months and everybody knew it.\n\nShe was looking for a quiet place when she heard someone talking in room 214. The door was slightly open. Inside, Mr. Okafor, the cleaner, was standing in front of an empty class, holding a piece of chalk. He was explaining a maths problem, patiently and clearly, to thirty chairs.\n\nLucy tried to leave, but the floor creaked. Mr. Okafor turned round and his smile disappeared. \"You shouldn't be here,\" he said. \"Neither should you,\" she answered, and immediately felt rude. He sighed and put down the chalk. Before moving to this country, he explained, he had taught maths for twelve years. His diploma wasn't recognised here. He practised at night so that he wouldn't lose the language of his job.\n\nLucy looked at the board. It was the exact type of problem she had failed three times. \"Could you explain that again?\" she asked. \"To someone who is actually in a chair?\"\n\nHe taught until one in the morning. He drew, he joked, he made her go to the board and try. For the first time all year, the numbers stopped looking like a foreign alphabet.\n\nShe got the best mark of her class. When the headteacher asked how she had done it, Lucy told him the truth, including the part about the window. She was given two hours of detention. Mr. Okafor was given a meeting, then an application form, and in September, room 214.",
+      questions: [
+        { question: "How did Lucy get into the school?", options: ["Through the main door", "Through a broken window", "With the cleaner's key"], answer: "Through a broken window" },
+        { question: "What was Mr. Okafor doing?", options: ["Cleaning the board", "Taking an exam", "Teaching an empty class"], answer: "Teaching an empty class" },
+        { question: "Why wasn't he working as a teacher?", options: ["His diploma wasn't recognised", "He didn't like children", "He had failed his exams"], answer: "His diploma wasn't recognised" },
+        { question: "What happened to Lucy afterwards?", options: ["She left the school", "She succeeded but was punished", "She failed the exam"], answer: "She succeeded but was punished" },
+        { question: "What does the last sentence suggest?", options: ["He lost his job", "He cleans room 214", "He became a teacher there"], answer: "He became a teacher there" }
+      ]
+    },
+    {
+      level: "B2",
+      title: "The Interpreter",
+      text: "My grandmother spoke no English, and my new boyfriend spoke nothing else. So when I brought Daniel to her house in the mountains for the first time, I appointed myself interpreter, which turned out to be an enormous amount of power for one person to have.\n\nI didn't intend to abuse it. But the first thing she said, after inspecting him from his shoes to his haircut, was that he looked like a man who had never carried anything heavy. \"She says you're very welcome,\" I told him. Daniel beamed and thanked her. She replied that at least he had teeth. \"She admires your smile.\"\n\nFor two days I ran this peaceful and entirely fictional conversation. In my version, she was warm and he was fascinating. In reality, she was asking whether he earned enough to feed himself, and he was telling her at great length about his job in marketing, which I reduced to \"he works with paper.\"\n\nOn the third morning I slept late. I woke up to the sound of laughter and rushed downstairs in a panic. They were in the garden, splitting wood. He was doing it badly, she was correcting him by moving his elbows, and neither of them appeared to need me in the slightest.\n\n\"What did you talk about?\" I asked him later, as casually as I could. He had no idea, he admitted. But she had given him three kinds of cheese and, as far as he could tell, a warning.\n\nI asked my grandmother what she had told him. She didn't look up from her knitting. \"I told him you've been lying to both of us since Friday,\" she said. \"He nodded very politely.\" She counted a few stitches. \"I like him. He agrees with everything.\"",
+      questions: [
+        { question: "Why does the narrator act as interpreter?", options: ["Daniel asked for a professional", "Her grandmother is deaf", "Her grandmother and boyfriend share no language"], answer: "Her grandmother and boyfriend share no language" },
+        { question: "How does she translate the criticisms?", options: ["She turns them into compliments", "She repeats them exactly", "She refuses to translate"], answer: "She turns them into compliments" },
+        { question: "What happens on the third morning?", options: ["Daniel leaves early", "They get on without her", "They have an argument"], answer: "They get on without her" },
+        { question: "What did Daniel understand?", options: ["Every word", "Only the criticisms", "Very little"], answer: "Very little" },
+        { question: "What had the grandmother noticed?", options: ["The narrator was not translating honestly", "Daniel spoke her language", "Daniel disliked cheese"], answer: "The narrator was not translating honestly" }
+      ]
+    },
+    {
+      level: "C1",
+      title: "The Unfinished Game",
+      text: "Every Thursday for twenty-six years, Henrik and Aurelio played chess at the same table of the same café, and for twenty-six years they disagreed about absolutely everything else. Henrik, a retired judge, believed that rules were what separated people from weather. Aurelio, who had been arrested twice as a young printer for ignoring some of them, held that a rule was merely an opinion with a uniform.\n\nWhen Aurelio moved into a care home on the other side of the country, neither man proposed anything as sentimental as keeping in touch. Henrik simply sent a postcard bearing a single move. A week later another arrived in reply, accompanied by an unflattering remark about his bishop.\n\nThe game crawled on through two winters. Somewhere in the second, Aurelio's handwriting began to wander. Then he moved a rook diagonally. Henrik, who had once halted a match over a sleeve brushing against a pawn, studied the card for most of an afternoon. He could point out the error, which would be correct. He could ignore it, which would be a lie of the kind he had spent his career condemning. In the end he wrote back: \"An unorthodox move. I shall need to think about my answer.\"\n\nThe illegal moves multiplied. Knights travelled in straight lines; a captured queen quietly returned to the board. Henrik answered each one gravely, adjusting his own pieces to a game whose laws now changed from week to week, and discovered, to his considerable annoyance, that he was rather good at it.\n\nThe last card contained no move at all, only the words, \"Your turn, whoever you are.\" Henrik kept it on his desk for three days. Then he took the train, carrying the board, and set it up beside a man who regarded him with polite suspicion. \"Do you play?\" Henrik asked. \"I'm not sure,\" said Aurelio. \"What are the rules?\" Henrik considered the question for a long moment. \"Whatever you like,\" he said, and pushed the pieces across.",
+      questions: [
+        { question: "How would you describe the two men's friendship?", options: ["Loyal despite constant disagreement", "Formal and distant", "Peaceful and like-minded"], answer: "Loyal despite constant disagreement" },
+        { question: "How did they continue the game?", options: ["Through a nurse", "By postcard", "By telephone"], answer: "By postcard" },
+        { question: "Why was the diagonal rook a dilemma for Henrik?", options: ["He had never learnt that rule", "It meant he would lose", "Both correcting and ignoring it troubled him"], answer: "Both correcting and ignoring it troubled him" },
+        { question: "What did Henrik discover about himself?", options: ["He could adapt remarkably well", "He had forgotten how to play", "He disliked postcards"], answer: "He could adapt remarkably well" },
+        { question: "What does his final answer show?", options: ["He wants to win at last", "He puts his friend above the rules", "He no longer cares about chess"], answer: "He puts his friend above the rules" }
+      ]
     }
   ],
 
