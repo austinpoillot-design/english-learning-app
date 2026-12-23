@@ -30,6 +30,17 @@ window.Profile = (function () {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  const THEME_COLORS = {
+    cuisine: ["#FFCB1F", "#161616"],
+    sport: ["#F5882E", "#F7F1E5"],
+    musique: ["#CBB3E6", "#161616"],
+    tech: ["#9CCBF2", "#161616"],
+    animaux: ["#45C98B", "#161616"],
+    voyage: ["#2438B8", "#F7F1E5"],
+    films: ["#D64545", "#F7F1E5"],
+    travail: ["#161616", "#F7F1E5"]
+  };
+
   function start() {
     const s = window.Storage.load();
     const p = s.profile;
@@ -39,60 +50,79 @@ window.Profile = (function () {
 
     el("view").innerHTML = `
       <h2>Profil</h2>
-      <div class="card profile-head" style="--lvl:${level ? level.color : "#CBB3E6"}">
-        <div class="profile-avatar" id="profile-avatar-btn" role="button" tabindex="0" title="Changer d'avatar">${window.avatarHtml(p.avatar)}<span class="pa-edit">✎</span></div>
-        <div class="profile-head-txt">
-          <p class="profile-name">${esc(window.Auth.getPseudo() || "Apprenant")}</p>
-          <p class="muted small">${esc(window.Auth.getEmail() || "")}</p>
-          <span class="profile-level">${level ? level.id + " — " + level.name : ""}</span>
+      <div class="profile-head" style="--lvl:${level ? level.color : "#CBB3E6"}">
+        <div class="pc-main">
+          <div class="profile-avatar" id="profile-avatar-btn" role="button" tabindex="0" title="Changer d'avatar">${window.avatarHtml(p.avatar)}<span class="pa-edit">✎</span></div>
+          <div class="profile-head-txt">
+            <p class="profile-name">${esc(window.Auth.getPseudo() || "Apprenant")}</p>
+            <p class="pc-mail">${esc(window.Auth.getEmail() || "")}</p>
+          </div>
+          <div class="profile-stats">
+            <div class="pstat"><strong>${s.xp}</strong><span>XP</span></div>
+            <div class="pstat"><strong>${s.streak}</strong><span>jours 🔥</span></div>
+          </div>
         </div>
-        <div class="profile-stats">
-          <div class="pstat"><strong>${s.xp}</strong><span>XP</span></div>
-          <div class="pstat"><strong>${s.streak}</strong><span>🔥 j</span></div>
+        <div class="pc-badge">${level ? level.id + " — " + level.name : ""}</div>
+      </div>
+
+      <div class="pf-card">
+        <h4>${window.icon("progress")} Niveau</h4>
+        <div id="profile-level" class="level-picker"></div>
+      </div>
+
+      <div class="pf-card">
+        <h4>${window.icon("target")} Objectif</h4>
+        <div class="chip-cloud">
+          ${OBJECTIVES.map((o) => `<button class="theme-chip ${p.objective === o.id ? "selected" : ""}" style="--chip-c:var(--accent);--chip-t:#F7F1E5" data-obj="${o.id}">${window.icon(o.icon)} ${o.label}</button>`).join("")}
+          ${!p.objective ? '<span class="muted small">Non défini — choisis-en un ici</span>' : ""}
         </div>
       </div>
 
-      <h4>${window.icon("progress")} Niveau</h4>
-      <div id="profile-level" class="level-picker"></div>
-
-      <h4>${window.icon("target")} Objectif</h4>
-      <div class="chip-cloud">
-        ${OBJECTIVES.map((o) => `<button class="theme-chip ${p.objective === o.id ? "selected" : ""}" data-obj="${o.id}">${window.icon(o.icon)} ${o.label}</button>`).join("")}
-        ${!p.objective ? '<span class="muted small">Non défini — choisis-en un ici</span>' : ""}
-      </div>
-
-      <h4>${window.icon("clock")} Temps par jour</h4>
-      <div class="chip-cloud">
-        ${MINUTES.map((m) => `<button class="theme-chip ${p.dailyMinutes === m.value ? "selected" : ""}" data-min="${m.value}">${m.label}</button>`).join("")}
-      </div>
-
-      <h4>${window.icon("sparkles")} Thèmes préférés</h4>
-      <div class="chip-cloud">
-        ${THEMES.map((t) => `<button class="theme-chip ${(p.themes || []).includes(t.id) ? "selected" : ""}" data-theme="${t.id}">${window.icon(t.icon)} ${t.label}</button>`).join("")}
-      </div>
-      ${themes.length ? `<p class="muted small">Le tuteur IA utilisera : ${esc(themes.join(", "))}.</p>` : ""}
-
-      <h4>${window.icon("trash")} Pip</h4>
-      <div class="row-center" style="margin:0">
-        <button class="btn" id="pf-pip-clear">Effacer ma conversation avec Pip</button>
-      </div>
-      <p class="muted small center" style="margin-top:6px" id="pf-pip-clear-info"></p>
-
-      <h4>${window.icon("progress")} Sauvegarde cloud</h4>
-      <div class="card" id="pf-sync-card"></div>
-
-      <h4>${window.icon("sparkles")} Apparence</h4>
-      <div class="chip-cloud">
-        ${["auto", "light", "dark"].map((m) => `<button class="theme-chip ${getThemeMode() === m ? "selected" : ""}" data-app="${m}">${m === "auto" ? "Auto (système)" : m === "light" ? "Clair" : "Sombre"}</button>`).join("")}
-      </div>
-
-      <h4>${window.icon("logout")} Compte</h4>
-      <div class="card">
-        <div class="row-center" style="margin:0">
-          <button class="btn" id="pf-logout">Se déconnecter</button>
-          <button class="btn danger" id="pf-reset">Réinitialiser ma progression</button>
+      <div class="pf-card">
+        <h4>${window.icon("clock")} Temps par jour</h4>
+        <div class="chip-cloud">
+          ${MINUTES.map((m) => `<button class="theme-chip ${p.dailyMinutes === m.value ? "selected" : ""}" style="--chip-c:#F5882E;--chip-t:#F7F1E5" data-min="${m.value}">${m.label}</button>`).join("")}
         </div>
-        <p class="muted small center" style="margin-top:8px">Pseudo et email sont gérés par ton compte Supabase.</p>
+      </div>
+
+      <div class="pf-card">
+        <h4>${window.icon("sparkles")} Thèmes préférés</h4>
+        <div class="chip-cloud">
+          ${THEMES.map((t) => {
+            const c = THEME_COLORS[t.id] || ["#CBB3E6", "#161616"];
+            return `<button class="theme-chip ${(p.themes || []).includes(t.id) ? "selected" : ""}" style="--chip-c:${c[0]};--chip-t:${c[1]}" data-theme="${t.id}">${window.icon(t.icon)} ${t.label}</button>`;
+          }).join("")}
+        </div>
+        ${themes.length ? `<p class="muted small pf-note">Le tuteur IA utilisera : ${esc(themes.join(", "))}.</p>` : ""}
+      </div>
+
+      <div class="pf-card">
+        <h4>${window.icon("trash")} Pip</h4>
+        <div class="row-center" style="margin:6px 0 0">
+          <button class="btn btn-pip" id="pf-pip-clear">Effacer ma conversation avec Pip</button>
+        </div>
+        <p class="muted small center" style="margin:8px 0 0" id="pf-pip-clear-info"></p>
+      </div>
+
+      <div class="pf-card">
+        <h4>${window.icon("progress")} Sauvegarde cloud</h4>
+        <div id="pf-sync-card"></div>
+      </div>
+
+      <div class="pf-card">
+        <h4>${window.icon("sparkles")} Apparence</h4>
+        <div class="chip-cloud">
+          ${["auto", "light", "dark"].map((m) => `<button class="theme-chip ${getThemeMode() === m ? "selected" : ""}" data-app="${m}">${m === "auto" ? "Auto (système)" : m === "light" ? "Clair" : "Sombre"}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="pf-card">
+        <h4>${window.icon("logout")} Compte</h4>
+        <div class="row-center" style="margin:6px 0 0">
+          <button class="btn btn-danger-line" id="pf-logout">Se déconnecter</button>
+          <button class="btn btn-ink" id="pf-reset">Réinitialiser ma progression</button>
+        </div>
+        <p class="muted small center" style="margin:8px 0 0">Pseudo et email sont gérés par ton compte Supabase.</p>
       </div>`;
 
     renderLevelPicker(s.level);
@@ -169,7 +199,7 @@ window.Profile = (function () {
     } else {
       line = `<p class="small">☁️ Synchronisation activée — premier envoi en cours…</p>`;
     }
-    box.innerHTML = `${line}${st.active && !st.tableMissing ? `<div class="row-center" style="margin:8px 0 0"><button class="btn" id="pf-sync-btn">Synchroniser maintenant</button></div>` : ""}`;
+    box.innerHTML = `${line}${st.active && !st.tableMissing ? `<div class="row-center" style="margin:8px 0 0"><button class="btn btn-ink" id="pf-sync-btn">Synchroniser maintenant</button></div>` : ""}`;
     const btn = el("pf-sync-btn");
     if (btn) btn.disabled = false;
   }
