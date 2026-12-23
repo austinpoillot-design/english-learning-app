@@ -71,6 +71,11 @@ window.Profile = (function () {
       </div>
 
       <div class="pf-card">
+        <h4>${window.icon("target")} Parcours ${s.level}</h4>
+        ${pathHtml(s)}
+      </div>
+
+      <div class="pf-card">
         <h4>${window.icon("target")} Objectif</h4>
         <div class="chip-cloud">
           ${OBJECTIVES.map((o) => `<button class="theme-chip ${p.objective === o.id ? "selected" : ""}" style="--chip-c:var(--accent);--chip-t:#F7F1E5" data-obj="${o.id}">${window.icon(o.icon)} ${o.label}</button>`).join("")}
@@ -237,6 +242,28 @@ window.Profile = (function () {
     box.innerHTML = `${line}${st.active && !st.tableMissing ? `<div class="row-center" style="margin:8px 0 0"><button class="btn btn-ink" id="pf-sync-btn">Synchroniser maintenant</button></div>` : ""}`;
     const btn = el("pf-sync-btn");
     if (btn) btn.disabled = false;
+  }
+
+  function pathHtml(s) {
+    const level = s.level;
+    const lessons = window.CONTENT.grammar.filter((l) => l.level === level);
+    const units = (window.CONTENT.units && window.CONTENT.units[level]) || [];
+    const prog = window.Storage.getProgress();
+    const doneLessons = lessons.filter((l) => prog.lessons[level + ":" + l.order]).length;
+    const pct = lessons.length ? Math.round((doneLessons / lessons.length) * 100) : 0;
+    const unitRows = units
+      .map((u, i) => {
+        const rec = prog.units[level + ":" + i];
+        const done = u.lessons.filter((o) => prog.lessons[level + ":" + o]).length;
+        return `<p class="muted small path-line">${rec ? "✅" : done ? "🔓" : "·"} Unité ${i + 1} — ${esc(u.title)} ${rec ? `(${rec.pct}%)` : `(${done}/${u.lessons.length})`}</p>`;
+      })
+      .join("");
+    const exam = prog.exams[level];
+    return `
+      <div class="progress-line slim"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <p class="muted small">${doneLessons}/${lessons.length} leçons terminées${exam ? ` · Examen : ${exam.pct}% ${exam.pct >= 80 ? "✓" : ""}` : ""}</p>
+      ${unitRows}
+      <p class="muted small" style="margin-top:6px">Le parcours est libre : tout reste accessible, la progression est juste là pour te guider.</p>`;
   }
 
   function getThemeMode() {

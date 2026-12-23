@@ -309,6 +309,8 @@
       </div>
       <div class="progress-line big"><div class="progress-fill" id="goal-bar" style="width:${pct}%"></div></div>
 
+      ${pathCard(s)}
+
       <div class="tile-grid">
         ${HOME_MODULES.map(
           (m) => `
@@ -325,6 +327,30 @@
       })
     );
     animateHome(due, pct);
+  }
+
+  function pathCard(s) {
+    const level = s.level;
+    const lessons = window.CONTENT.grammar.filter((l) => l.level === level);
+    const units = (window.CONTENT.units && window.CONTENT.units[level]) || [];
+    const prog = window.Storage.getProgress();
+    const doneLessons = lessons.filter((l) => prog.lessons[level + ":" + l.order]).length;
+    const doneUnits = units.filter((u, i) => prog.units[level + ":" + i]).length;
+    const exam = prog.exams[level];
+    const pct = lessons.length ? Math.round((doneLessons / lessons.length) * 100) : 0;
+    const next = lessons.find((l) => !prog.lessons[level + ":" + l.order]);
+    return `
+      <div class="card path-card">
+        <div class="row-between">
+          <h4>📖 Parcours ${level}</h4>
+          <span class="unit-badge ${exam && exam.pct >= 80 ? "ok" : ""}">${exam && exam.pct >= 80 ? "✓ Examen validé" : doneUnits + "/" + units.length + " unités"}</span>
+        </div>
+        <div class="progress-line slim"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <p class="muted small">${doneLessons}/${lessons.length} leçons · ${next ? `prochaine : ${next.title}` : "toutes les leçons terminées, bravo !"}</p>
+        <div class="row-center" style="margin-top:8px">
+          <button class="btn primary" data-go="grammar">${next ? "Continuer le parcours" : "Revoir le niveau"}</button>
+        </div>
+      </div>`;
   }
 
   function animateHome(target, pct) {

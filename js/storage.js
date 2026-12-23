@@ -12,6 +12,7 @@ window.Storage = (function () {
     customWords: [],
     mistakes: [],
     profile: { avatar: "🙂", objective: "", dailyMinutes: 10, themes: [], onboarded: false, aiIntroSeen: false, themeMode: "" },
+    progress: { lessons: {}, units: {}, exams: {} },
     dailyXp: { date: "", xp: 0 },
     lastActivity: "",
     updatedAt: 0
@@ -33,6 +34,7 @@ window.Storage = (function () {
       customWords: [],
       mistakes: [],
       profile: Object.assign({}, defaultState.profile),
+      progress: { lessons: {}, units: {}, exams: {} },
       dailyXp: { date: "", xp: 0 },
       lastActivity: "",
       updatedAt: 0
@@ -145,6 +147,42 @@ window.Storage = (function () {
     save();
   }
 
+  function ensureProgress(s) {
+    if (!s.progress) s.progress = { lessons: {}, units: {}, exams: {} };
+    if (!s.progress.lessons) s.progress.lessons = {};
+    if (!s.progress.units) s.progress.units = {};
+    if (!s.progress.exams) s.progress.exams = {};
+    return s.progress;
+  }
+
+  function markLesson(level, order) {
+    const s = load();
+    ensureProgress(s).lessons[level + ":" + order] = true;
+    save();
+  }
+
+  function markUnit(level, idx, pct) {
+    const p = ensureProgress(load());
+    const key = level + ":" + idx;
+    if (!p.units[key] || pct > p.units[key].pct) {
+      p.units[key] = { pct: pct, at: today() };
+      save();
+    }
+  }
+
+  function markExam(level, pct) {
+    const p = ensureProgress(load());
+    const key = level;
+    if (!p.exams[key] || pct > p.exams[key].pct) {
+      p.exams[key] = { pct: pct, at: today() };
+      save();
+    }
+  }
+
+  function getProgress() {
+    return ensureProgress(load());
+  }
+
   function replaceState(next) {
     const n = next || {};
     cache = Object.assign({}, defaultState, n);
@@ -153,6 +191,11 @@ window.Storage = (function () {
     cache.customWords = n.customWords || [];
     cache.mistakes = n.mistakes || [];
     cache.profile = Object.assign({}, defaultState.profile, n.profile || {});
+    cache.progress = {
+      lessons: (n.progress && n.progress.lessons) || {},
+      units: (n.progress && n.progress.units) || {},
+      exams: (n.progress && n.progress.exams) || {}
+    };
     cache.dailyXp = n.dailyXp || { date: "", xp: 0 };
     cache.lastActivity = n.lastActivity || "";
     cache.updatedAt = n.updatedAt || 0;
@@ -163,5 +206,5 @@ window.Storage = (function () {
     save();
   }
 
-  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, recordMistake, dailyGoalXp, setLastActivity, updateProfile, setScope, replaceState, resetProgress, today };
+  return { load, save, addXp, addStat, setLevel, getSrsCard, updateSrsCard, addCustomWord, getCustomWords, recordMistake, markLesson, markUnit, markExam, getProgress, dailyGoalXp, setLastActivity, updateProfile, setScope, replaceState, resetProgress, today };
 })();

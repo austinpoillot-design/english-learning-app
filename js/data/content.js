@@ -7,6 +7,37 @@ window.CONTENT = {
     { id: "C1", name: "Autonome", color: "#FFCB1F" }
   ],
 
+  units: {
+    A1: [
+      { title: "Commencer à se présenter", lessons: [1, 2, 3, 4] },
+      { title: "Décrire le quotidien", lessons: [5, 6, 7, 8] },
+      { title: "Demander et s'exprimer", lessons: [9, 10, 11] }
+    ],
+    A2: [
+      { title: "Raconter le passé", lessons: [1, 2] },
+      { title: "Quantités et habitudes", lessons: [3, 4] },
+      { title: "Parler du futur", lessons: [5, 6] },
+      { title: "Conseils, comparaisons", lessons: [7, 8, 9] },
+      { title: "Le present perfect", lessons: [10] }
+    ],
+    B1: [
+      { title: "Present perfect en profondeur", lessons: [1, 2] },
+      { title: "Les conditionnels", lessons: [3, 4] },
+      { title: "Complexifier les phrases", lessons: [5, 6, 7] },
+      { title: "Nuancer et relier", lessons: [8, 9, 10, 11] }
+    ],
+    B2: [
+      { title: "Hypothèses et temps parfaits", lessons: [1, 2, 3] },
+      { title: "Style et structures", lessons: [4, 5, 6] },
+      { title: "Registres et idiomes", lessons: [7, 8] }
+    ],
+    C1: [
+      { title: "Structures emphatiques", lessons: [1, 2, 3] },
+      { title: "Économie de langue", lessons: [4, 5] },
+      { title: "Nuances lexicales", lessons: [6, 7] }
+    ]
+  },
+
   vocabulary: [
     // A1 — essentials
     { en: "hello", fr: "bonjour", level: "A1", ipa: "/həˈləʊ/", ex: "Hello, my name is Ben.", exfr: "Bonjour, je m'appelle Ben.", syn: ["hi", "hey"], collo: ["say hello", "hello everyone"] },

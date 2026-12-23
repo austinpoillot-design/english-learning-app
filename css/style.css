@@ -641,6 +641,47 @@ button.card:hover {
   line-height: 1.5;
 }
 
+.progress-line.slim {
+  height: 6px;
+  margin: 6px 0;
+}
+
+.unit-card {
+  margin: 12px 0;
+}
+
+.unit-title {
+  margin: 0;
+  font-size: 15px;
+}
+
+.unit-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--fold, rgba(0, 0, 0, 0.08));
+  white-space: nowrap;
+}
+
+.unit-badge.ok {
+  background: #45c98b;
+  color: #161616;
+}
+
+.exam-card {
+  margin: 0 0 16px;
+  border-left: 4px solid #2438b8;
+}
+
+.path-card {
+  margin: 14px 0;
+}
+
+.path-line {
+  margin: 3px 0;
+}
+
 .question {
   margin: 14px 0 6px;
   line-height: 1.5;
