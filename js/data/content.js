@@ -1006,9 +1006,96 @@ window.CONTENT = {
     { level: "B2", sentence: "The survey revealed a widespread bias against remote working.", fr: "L'enquête a révélé un préjugé répandu contre le télétravail." },
     { level: "C1", sentence: "Not only did the policy fail, it actually exacerbated the problem.", fr: "Non seulement la politique a échoué, elle a en réalité aggravé le problème." },
     { level: "C1", sentence: "The minister's remarks were widely construed as a veiled criticism.", fr: "Les remarques du ministre ont été largement interprétées comme une critique voilée." },
-    { level: "C1", sentence: "Despite stringent regulations, emissions continued to rise unabated.", fr: "Malgré des réglementations strictes, les émissions ont continué d'augmenter sans relâche." }
+    { level: "C1", sentence: "Despite stringent regulations, emissions continued to rise unabated.", fr: "Malgré des réglementations strictes, les émissions ont continué d'augmenter sans relâche." },
+    { level: "A1", sentence: "I have two cats and a dog.", fr: "J'ai deux chats et un chien." },
+    { level: "A1", sentence: "The supermarket is next to the bank.", fr: "Le supermarché est à côté de la banque." },
+    { level: "A1", sentence: "My favourite colour is blue.", fr: "Ma couleur préférée est le bleu." },
+    { level: "A1", sentence: "We eat dinner at seven o'clock.", fr: "Nous dînons à sept heures." },
+    { level: "A2", sentence: "I went to the cinema with my friends last Saturday.", fr: "Je suis allé au cinéma avec mes amis samedi dernier." },
+    { level: "A2", sentence: "She is going to start a new job in September.", fr: "Elle va commencer un nouveau travail en septembre." },
+    { level: "A2", sentence: "You shouldn't drink coffee so late at night.", fr: "Tu ne devrais pas boire de café si tard le soir." },
+    { level: "A2", sentence: "London is bigger than Manchester, but it is more expensive.", fr: "Londres est plus grande que Manchester, mais c'est plus cher." },
+    { level: "B1", sentence: "I have been learning English for three years.", fr: "J'apprends l'anglais depuis trois ans." },
+    { level: "B1", sentence: "If I won the lottery, I would travel around the world.", fr: "Si je gagnais au loto, je ferais le tour du monde." },
+    { level: "B1", sentence: "The man who lives upstairs is a jazz musician.", fr: "L'homme qui habite au-dessus est musicien de jazz." },
+    { level: "B1", sentence: "Although it was raining, they decided to go hiking.", fr: "Bien qu'il pleuvât, ils ont décidé de partir en randonnée." },
+    { level: "B2", sentence: "The project, which had been delayed twice, was finally completed in June.", fr: "Le projet, qui avait été retardé deux fois, a finalement été achevé en juin." },
+    { level: "B2", sentence: "You should have told me about the change of plan.", fr: "Tu aurais dû me parler du changement de programme." },
+    { level: "B2", sentence: "There has been a significant increase in online sales this year.", fr: "Il y a eu une augmentation significative des ventes en ligne cette année." },
+    { level: "B2", sentence: "Had I known about the traffic, I would have taken the train.", fr: "Si j'avais su pour les embouteillages, j'aurais pris le train." },
+    { level: "C1", sentence: "The findings suggest that further research is warranted before any policy change.", fr: "Les conclusions suggèrent que des recherches supplémentaires sont nécessaires avant tout changement de politique." },
+    { level: "C1", sentence: "So compelling was the evidence that the committee unanimously approved the proposal.", fr: "Si convaincantes étaient les preuves que le comité a approuvé la proposition à l'unanimité." },
+    { level: "C1", sentence: "What remains unclear is whether the measures will be implemented in the near future.", fr: "Ce qui reste flou, c'est de savoir si les mesures seront mises en œuvre prochainement." },
+    { level: "C1", sentence: "The company's decision to downsize was met with fierce opposition from the unions.", fr: "La décision de l'entreprise de réduire ses effectifs s'est heurtée à une vive opposition des syndicats." },
+    { level: "A1", type: "dialogue", title: "At the café", lines: [
+        { sp: "Waiter", en: "Good morning! What can I get you?", fr: "Bonjour ! Que puis-je vous servir ?" },
+        { sp: "Ben", en: "Hi! A black coffee, please.", fr: "Bonjour ! Un café noir, s'il vous plaît." },
+        { sp: "Waiter", en: "Anything to eat? Our croissants are fresh.", fr: "Quelque chose à manger ? Nos croissants sont frais." },
+        { sp: "Ben", en: "Yes, one croissant. How much is it?", fr: "Oui, un croissant. Ça fait combien ?" },
+        { sp: "Waiter", en: "That's four pounds fifty, please.", fr: "Quatre livres cinquante, s'il vous plaît." },
+        { sp: "Ben", en: "Here you are. Thank you!", fr: "Voilà. Merci !" }
+      ] },
+    { level: "A1", type: "dialogue", title: "The new neighbour", lines: [
+        { sp: "Martha", en: "Hello! Are you the new neighbour?", fr: "Bonjour ! Vous êtes le nouveau voisin ?" },
+        { sp: "Tom", en: "Yes, I'm Tom. I live in flat 3.", fr: "Oui, je suis Tom. J'habite à l'appartement 3." },
+        { sp: "Martha", en: "Welcome! I'm Martha, from flat 1.", fr: "Bienvenue ! Je suis Martha, de l'appartement 1." },
+        { sp: "Tom", en: "Nice to meet you. Is there a supermarket near here?", fr: "Enchanté. Y a-t-il un supermarché près d'ici ?" },
+        { sp: "Martha", en: "Yes, two streets away, next to the bakery.", fr: "Oui, à deux rues, à côté de la boulangerie." },
+        { sp: "Tom", en: "Great! See you soon, Martha.", fr: "Parfait ! À bientôt, Martha." }
+      ] },
+    { level: "A2", type: "dialogue", title: "Weekend plans", lines: [
+        { sp: "Anna", en: "What are you doing this weekend?", fr: "Qu'est-ce que tu fais ce week-end ?" },
+        { sp: "Leo", en: "Nothing special. Why?", fr: "Rien de spécial. Pourquoi ?" },
+        { sp: "Anna", en: "We're going to the lake on Saturday. Do you want to come?", fr: "On va au lac samedi. Tu veux venir ?" },
+        { sp: "Leo", en: "I'd love to! What should I bring?", fr: "Avec plaisir ! Qu'est-ce que je dois apporter ?" },
+        { sp: "Anna", en: "Just a swimsuit and something to eat.", fr: "Juste un maillot et de quoi manger." },
+        { sp: "Leo", en: "Perfect. What time are we leaving?", fr: "Parfait. On part à quelle heure ?" },
+        { sp: "Anna", en: "At nine, in front of the station.", fr: "À neuf heures, devant la gare." }
+      ] },
+    { level: "A2", type: "dialogue", title: "At the train station", lines: [
+        { sp: "Passenger", en: "Good afternoon. A ticket to Manchester, please.", fr: "Bonjour. Un billet pour Manchester, s'il vous plaît." },
+        { sp: "Clerk", en: "Single or return?", fr: "Aller simple ou aller-retour ?" },
+        { sp: "Passenger", en: "Return, please. When is the next train?", fr: "Aller-retour. Quand part le prochain train ?" },
+        { sp: "Clerk", en: "At 2:15, from platform 4.", fr: "À 14h15, voie 4." },
+        { sp: "Passenger", en: "How long does the journey take?", fr: "Combien de temps dure le trajet ?" },
+        { sp: "Clerk", en: "About two hours. It arrives at 4:20.", fr: "Environ deux heures. Arrivée à 16h20." }
+      ] },
+    { level: "B1", type: "dialogue", title: "Job interview", lines: [
+        { sp: "Interviewer", en: "So, tell me a little about yourself.", fr: "Alors, parlez-moi un peu de vous." },
+        { sp: "Candidate", en: "I've been working in marketing for three years.", fr: "Je travaille dans le marketing depuis trois ans." },
+        { sp: "Interviewer", en: "Why do you want to change jobs?", fr: "Pourquoi voulez-vous changer d'emploi ?" },
+        { sp: "Candidate", en: "I'm looking for new challenges and more responsibility.", fr: "Je cherche de nouveaux défis et plus de responsabilités." },
+        { sp: "Interviewer", en: "What are your strengths?", fr: "Quelles sont vos forces ?" },
+        { sp: "Candidate", en: "I'm organised, and I work well under pressure.", fr: "Je suis organisée et je travaille bien sous pression." },
+        { sp: "Interviewer", en: "Great. We'll call you next week.", fr: "Très bien. Nous vous appellerons la semaine prochaine." }
+      ] },
+    { level: "B1", type: "dialogue", title: "Booking a hotel", lines: [
+        { sp: "Guest", en: "Good evening. Do you have a double room for two nights?", fr: "Bonsoir. Avez-vous une chambre double pour deux nuits ?" },
+        { sp: "Receptionist", en: "Yes, we do. It's eighty pounds a night, breakfast included.", fr: "Oui. C'est quatre-vingts livres par nuit, petit-déjeuner inclus." },
+        { sp: "Guest", en: "Does the room have Wi-Fi?", fr: "La chambre a-t-elle le Wi-Fi ?" },
+        { sp: "Receptionist", en: "Of course, and a view of the garden.", fr: "Bien sûr, et une vue sur le jardin." },
+        { sp: "Guest", en: "Perfect, I'll take it.", fr: "Parfait, je la prends." },
+        { sp: "Receptionist", en: "Excellent. Could I have a card, please?", fr: "Très bien. Puis-je avoir une carte, s'il vous plaît ?" }
+      ] },
+    { level: "B2", type: "dialogue", title: "Podcast — the future of remote work", lines: [
+        { sp: "Host", en: "Welcome back to Work Matters. Today: remote work.", fr: "Bienvenue à Work Matters. Aujourd'hui : le télétravail." },
+        { sp: "Guest", en: "Thanks for having me. It's a topic I've been studying for years.", fr: "Merci de m'accueillir. C'est un sujet que j'étudie depuis des années." },
+        { sp: "Host", en: "Is working from home really more productive?", fr: "Le télétravail est-il vraiment plus productif ?" },
+        { sp: "Guest", en: "It depends. Focus improves, but collaboration can suffer.", fr: "Cela dépend. La concentration s'améliore, mais la collaboration peut en pâtir." },
+        { sp: "Host", en: "So what would you recommend to companies?", fr: "Alors que recommanderiez-vous aux entreprises ?" },
+        { sp: "Guest", en: "A hybrid model, with clear rules and regular team days.", fr: "Un modèle hybride, avec des règles claires et des journées d'équipe régulières." },
+        { sp: "Host", en: "Fascinating. We'll be right back after the break.", fr: "Passionnant. Nous revenons juste après la pause." }
+      ] },
+    { level: "C1", type: "dialogue", title: "Radio interview — social media and public debate", lines: [
+        { sp: "Journalist", en: "Your latest book argues that social media reshaped public debate. How so?", fr: "Votre dernier livre soutient que les réseaux sociaux ont transformé le débat public. En quoi ?" },
+        { sp: "Author", en: "Fundamentally, they have redefined who gets heard.", fr: "Fondamentalement, ils ont redéfini qui est écouté." },
+        { sp: "Author", en: "Algorithms reward outrage, not nuance, and public discourse follows.", fr: "Les algorithmes récompensent l'outrage, pas la nuance, et le discours public suit." },
+        { sp: "Journalist", en: "Critics call that view pessimistic. Are you?", fr: "Les critiques trouvent ce point de vue pessimiste. L'êtes-vous ?" },
+        { sp: "Author", en: "I'd say realistic. Regulation is catching up, albeit slowly.", fr: "Je dirais réaliste. La régulation rattrape son retard, fût-ce lentement." },
+        { sp: "Journalist", en: "And what should individual users do?", fr: "Et que devraient faire les utilisateurs ?" },
+        { sp: "Author", en: "Diversify their sources — and log off occasionally.", fr: "Diversifier leurs sources — et déconnecter de temps en temps." }
+      ] },
   ],
-
   reading: [
     {
       level: "A1",
@@ -1198,6 +1285,21 @@ window.CONTENT = {
     { level: "B2", sentence: "The committee will publish its findings next month.", fr: "Le comité publiera ses conclusions le mois prochain." },
     { level: "B2", sentence: "Despite the criticism, the project remained feasible.", fr: "Malgré les critiques, le projet restait réalisable." },
     { level: "C1", sentence: "The evidence substantiates the claim that the policy was counterproductive.", fr: "Les preuves étayent l'affirmation selon laquelle la politique était contre-productive." },
-    { level: "C1", sentence: "Rarely has a scientific discovery galvanised public opinion so swiftly.", fr: "Rarement une découverte scientifique a galvanisé l'opinion publique si rapidement." }
+    { level: "C1", sentence: "Rarely has a scientific discovery galvanised public opinion so swiftly.", fr: "Rarement une découverte scientifique a galvanisé l'opinion publique si rapidement." },
+    { level: "A1", sentence: "My brother is ten years old.", fr: "Mon frère a dix ans." },
+    { level: "A1", sentence: "There is a big park near my house.", fr: "Il y a un grand parc près de chez moi." },
+    { level: "A1", sentence: "She can play the piano very well.", fr: "Elle sait très bien jouer du piano." },
+    { level: "A2", sentence: "We are going to visit Spain next summer.", fr: "Nous allons visiter l'Espagne l'été prochain." },
+    { level: "A2", sentence: "You should take an umbrella; it might rain.", fr: "Tu devrais prendre un parapluie ; il pourrait pleuvoir." },
+    { level: "A2", sentence: "This restaurant is cheaper than the one near the station.", fr: "Ce restaurant est moins cher que celui près de la gare." },
+    { level: "B1", sentence: "If I were you, I would apologise immediately.", fr: "À ta place, je m'excuserais immédiatement." },
+    { level: "B1", sentence: "The report which she wrote last month was excellent.", fr: "Le rapport qu'elle a rédigé le mois dernier était excellent." },
+    { level: "B1", sentence: "He has been working on this project since March.", fr: "Il travaille sur ce projet depuis mars." },
+    { level: "B2", sentence: "The results, which were published last Tuesday, contradict the government's official statement.", fr: "Les résultats, publiés mardi dernier, contredisent la déclaration officielle du gouvernement." },
+    { level: "B2", sentence: "She must have forgotten about the meeting, since she didn't even reply to the invitation.", fr: "Elle a dû oublier la réunion, puisqu'elle n'a même pas répondu à l'invitation." },
+    { level: "B2", sentence: "If the negotiations had continued, both parties would have reached an agreement.", fr: "Si les négociations avaient continué, les deux parties seraient parvenues à un accord." },
+    { level: "C1", sentence: "Rarely has a technological innovation transformed daily life as profoundly as the smartphone has.", fr: "Rarement une innovation technologique a-t-elle transformé la vie quotidienne aussi profondément que le smartphone." },
+    { level: "C1", sentence: "The report highlights that, despite considerable investment, the policy's long-term impact remains negligible.", fr: "Le rapport souligne que, malgré des investissements considérables, l'impact à long terme de la politique reste négligeable." },
+    { level: "C1", sentence: "What the committee failed to acknowledge was the extent to which public trust had eroded.", fr: "Ce que le comité n'a pas reconnu, c'est à quel point la confiance du public s'était érodée." }
   ]
 };

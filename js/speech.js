@@ -10,6 +10,13 @@ window.Speech = (function () {
     return "speechSynthesis" in window;
   }
 
+  function stop() {
+    if (!supportedSpeak()) return;
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
   function speak(text, onEnd, rate) {
     if (!supportedSpeak()) {
       if (onEnd) onEnd();
@@ -175,5 +182,5 @@ window.Speech = (function () {
     }
   }
 
-  return { supportedSpeak, speak, speakChunks, speakSmart, playUrl, lookupAudio, supportedRecognize, recognize, similarity };
+  return { supportedSpeak, speak, stop, speakChunks, speakSmart, playUrl, lookupAudio, supportedRecognize, recognize, similarity };
 })();

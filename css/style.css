@@ -635,6 +635,12 @@ button.card:hover {
   transition: width 0.8s ease;
 }
 
+.ls-line {
+  margin: 6px 0;
+  text-align: left;
+  line-height: 1.5;
+}
+
 .question {
   margin: 14px 0 6px;
   line-height: 1.5;
