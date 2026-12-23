@@ -122,6 +122,14 @@ window.Profile = (function () {
           <button class="btn btn-danger-line" id="pf-logout">Se déconnecter</button>
           <button class="btn danger" id="pf-delete">Supprimer mon compte</button>
         </div>
+        <div id="pf-delete-zone" hidden style="margin-top:12px">
+          <input type="password" id="pf-delete-pass" class="pf-pass" placeholder="Ton mot de passe pour confirmer" autocomplete="current-password" />
+          <div class="row-center" style="margin:8px 0 0">
+            <button class="btn danger" id="pf-delete-confirm">Confirmer la suppression</button>
+            <button class="btn" id="pf-delete-cancel">Annuler</button>
+          </div>
+          <p class="muted small center" style="margin:8px 0 0" id="pf-delete-info"></p>
+        </div>
         <p class="muted small center" style="margin:8px 0 0">Pseudo et email sont gérés par ton compte Supabase.</p>
       </div>`;
 
@@ -173,15 +181,35 @@ window.Profile = (function () {
       el("pf-pip-clear-info").textContent = "Conversation effacée ✓ — Pip repart de zéro à ta prochaine visite.";
     });
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
-    el("pf-delete").addEventListener("click", async () => {
-      if (!confirm("Supprimer définitivement ton compte ? Ta progression cloud et locale sera effacée. Action irréversible.")) return;
-      const btn = el("pf-delete");
+    el("pf-delete").addEventListener("click", () => {
+      const zone = el("pf-delete-zone");
+      zone.hidden = !zone.hidden;
+      if (!zone.hidden) el("pf-delete-pass").focus();
+    });
+    el("pf-delete-cancel").addEventListener("click", () => {
+      el("pf-delete-zone").hidden = true;
+      el("pf-delete-info").textContent = "";
+      el("pf-delete-pass").value = "";
+    });
+    el("pf-delete-confirm").addEventListener("click", async () => {
+      const pass = el("pf-delete-pass").value;
+      const info = el("pf-delete-info");
+      if (!pass) {
+        info.textContent = "Saisis ton mot de passe pour confirmer.";
+        return;
+      }
+      const btn = el("pf-delete-confirm");
       btn.disabled = true;
       btn.textContent = "Suppression…";
-      const res = await window.Auth.deleteAccount();
+      info.textContent = "";
+      const res = await window.Auth.deleteAccount(pass);
       if (!res || !res.ok) {
         btn.disabled = false;
-        btn.textContent = "Erreur — réessaie";
+        btn.textContent = "Confirmer la suppression";
+        info.textContent = res && res.reason === "wrong-password"
+          ? "Mot de passe incorrect — suppression annulée."
+          : "Erreur — réessaie.";
+        el("pf-delete-pass").value = "";
         return;
       }
       window.App.refreshHeader();

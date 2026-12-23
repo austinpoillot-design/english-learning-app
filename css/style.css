@@ -3422,3 +3422,22 @@ body[data-view="reading"] .exercise.card {
   .mw-letter { opacity: 1; }
   .mw-underline { stroke-dashoffset: 0; }
 }
+
+.pf-pass {
+  width: 100%;
+  max-width: 340px;
+  display: block;
+  margin: 0 auto;
+  padding: 10px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--line) 40%, transparent);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.pf-pass:focus {
+  outline: none;
+  border-color: #C4324B;
+}

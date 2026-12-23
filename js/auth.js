@@ -204,8 +204,16 @@ window.Auth = (function () {
     await client.auth.signOut();
   }
 
-  async function deleteAccount() {
+  async function deleteAccount(password) {
     if (!client) return { ok: false, reason: "no-client" };
+    if (password != null) {
+      try {
+        const { error } = await client.auth.signInWithPassword({ email: getEmail() || "", password });
+        if (error) return { ok: false, reason: "wrong-password" };
+      } catch (e) {
+        return { ok: false, reason: "wrong-password" };
+      }
+    }
     let rpcDeleted = false;
     try {
       const { error } = await client.rpc("delete_account");
