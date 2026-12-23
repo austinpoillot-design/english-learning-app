@@ -147,205 +147,801 @@ window.CONTENT = {
   grammar: [
     {
       level: "A1",
-      title: "Le présent simple (Simple Present)",
-      explanation:
-        "On utilise le présent simple pour parler d'habitudes et de faits généraux. " +
-        "À la 3e personne du singulier (he/she/it), on ajoute -s au verbe : he works. " +
-        "Aux formes négatives et interrogatives, on utilise do/does : I don't work, Does she work?",
+      order: 1,
+      title: "Le verbe be (am / is / are)",
+      explanation: "Le verbe be (être) est le premier verbe à connaître. On utilise am avec I, is avec he/she/it et are avec you/we/they. À la négation, on ajoute not : I am not, she isn't, they aren't.",
       examples: [
-        "I work in a bank. — Je travaille dans une banque.",
-        "She lives in Paris. — Elle vit à Paris.",
-        "Do you like coffee? — Aimes-tu le café ?",
-        "He doesn't watch TV. — Il ne regarde pas la télé."
+   "I am a student. — Je suis étudiant.",
+   "She is my sister. — C'est ma sœur.",
+   "We are tired. — Nous sommes fatigués.",
+   "He isn't at home. — Il n'est pas à la maison."
       ],
       exercises: [
-        { type: "blank", question: "She ___ (to work) in a hospital.", answer: "works", hint: "3e personne du singulier : ajoute -s." },
-        { type: "mcq", question: "___ they speak English?", options: ["Do", "Does", "Is", "Are"], answer: "Do", hint: "« they » n'est pas à la 3e personne du singulier." },
-        { type: "blank", question: "I ___ (not / to like) fish.", answer: "don't like", hint: "Négation : do not = don't + verbe à l'infinitif." }
+   { "type": "blank", "question": "She ___ my best friend.", "answer": "is", "hint": "3e personne du singulier : is." },
+   { "type": "mcq", "question": "___ you from England?", "options": ["Am", "Is", "Are", "Be"], "answer": "Are", "hint": "Avec you, on utilise always are." },
+   { "type": "blank", "question": "They ___ not ready.", "answer": "are", "hint": "Avec they : are not = aren't." }
       ]
     },
     {
       level: "A1",
-      title: "Les articles a, an, the",
-      explanation:
-        "« a » et « an » sont indéfinis (une chose non précisée). On utilise « an » devant un son voyelle : an apple. " +
-        "« the » est défini : on parle d'une chose précise, déjà connue.",
+      order: 2,
+      title: "Les pronoms personnels sujets",
+      explanation: "Les pronoms sujets remplacent les noms : I, you, he, she, it, we, they. It sert pour les objets, les animaux et les idées. On les utilise avant le verbe.",
       examples: [
-        "I have a dog. — J'ai un chien.",
-        "She ate an apple. — Elle a mangé une pomme.",
-        "The sun is bright. — Le soleil est brillant."
+   "Tom is here. He is my cousin. — Tom est là. C'est mon cousin.",
+   "The cat is sleeping. It is tired. — Le chat dort. Il est fatigué.",
+   "Anna and I are friends. We are neighbours. — Anna et moi sommes amies. Nous sommes voisines.",
+   "You and John are late. You are slow! — Vous et John êtes en retard. Vous êtes lents !"
       ],
       exercises: [
-        { type: "mcq", question: "This is ___ umbrella.", options: ["a", "an", "the", "—"], answer: "an", hint: "Umbrella commence par un son voyelle." },
-        { type: "blank", question: "___ moon is beautiful tonight.", answer: "the", hint: "Il n'y en a qu'une, elle est unique." }
+   { "type": "mcq", "question": "The dog is big. ___ is black.", "options": ["He", "She", "It", "They"], "answer": "It", "hint": "Un objet ou un animal : it." },
+   { "type": "mcq", "question": "Maria and Paul ___ my friends.", "options": ["is", "am", "are", "be"], "answer": "are", "hint": "Deux personnes = they = are." },
+   { "type": "blank", "question": "My parents live in Rome. ___ work in a hospital.", "answer": "They", "hint": "Remplace my parents : they." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 3,
+      title: "Have / have got",
+      explanation: "Have (avoir) exprime la possession. On peut dire I have a car ou I have got a car. À la négation : I don't have / I haven't got. À la question : Do you have...? / Have you got...?",
+      examples: [
+   "I have two brothers. — J'ai deux frères.",
+   "She has a new phone. — Elle a un nouveau téléphone.",
+   "We haven't got a garden. — Nous n'avons pas de jardin.",
+   "Do you have a pen? — As-tu un stylo ?"
+      ],
+      exercises: [
+   { "type": "blank", "question": "He ___ a bike.", "answer": "has", "hint": "Avec he/she/it : has." },
+   { "type": "mcq", "question": "___ you got a minute?", "options": ["Do", "Does", "Have", "Has"], "answer": "Have", "hint": "Have you got...? = question avec have." },
+   { "type": "blank", "question": "We ___ not have a dog.", "answer": "do", "hint": "Négation : do not have." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 4,
+      title: "Les possessifs",
+      explanation: "Les adjectifs possessifs sont my, your, his, her, its, our, their. Ils s'accordent avec le possesseur, pas avec l'objet. Pour les noms, on ajoute 's : Tom's car.",
+      examples: [
+   "This is my house. — C'est ma maison.",
+   "Her name is Ana. — Son nom (à elle) est Ana.",
+   "The children love their school. — Les enfants aiment leur école.",
+   "This is Ben's pen. — C'est le stylo de Ben."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "Tom has a sister. ___ name is Lucy.", "options": ["His", "Her", "Its", "Their"], "answer": "Her", "hint": "La sœur de Tom : possesseur féminin → her." },
+   { "type": "blank", "question": "We love ___ city.", "answer": "our", "hint": "Possesseur = we → our." },
+   { "type": "blank", "question": "That is ___ book (à elle).", "answer": "her", "hint": "À elle : her book." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 5,
+      title: "Les pluriels",
+      explanation: "Pour la plupart des noms, on ajoute -s : two cats. Après -s, -sh, -ch, -x, -o, on ajoute -es : boxes, watches. Les noms en consonne + y deviennent -ies : city → cities. Attention aux irréguliers : man → men, child → children, foot → feet.",
+      examples: [
+   "I have three cats. — J'ai trois chats.",
+   "She reads two books a month. — Elle lit deux livres par mois.",
+   "There are five children in the park. — Il y a cinq enfants dans le parc.",
+   "My feet hurt. — J'ai mal aux pieds."
+      ],
+      exercises: [
+   { "type": "blank", "question": "one city → two ___", "answer": "cities", "hint": "Consonne + y → -ies." },
+   { "type": "mcq", "question": "three ___ (child)", "options": ["childs", "children", "childrens", "childes"], "answer": "children", "hint": "Irrégulier : child → children." },
+   { "type": "blank", "question": "one box → two ___", "answer": "boxes", "hint": "Après -x : -es." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 6,
+      title: "Le présent simple",
+      explanation: "Le présent simple parle des habitudes et des faits généraux. À la 3e personne du singulier (he/she/it), on ajoute -s : he works. Avec les formes négatives et interrogatives, on utilise do/does.",
+      examples: [
+   "I work in a bank. — Je travaille dans une banque.",
+   "She lives in Paris. — Elle vit à Paris.",
+   "Do you like coffee? — Aimes-tu le café ?",
+   "He doesn't watch TV. — Il ne regarde pas la télévision."
+      ],
+      exercises: [
+   { "type": "blank", "question": "She ___ (to work) in a hospital.", "answer": "works", "hint": "3e personne du singulier : ajoute -s." },
+   { "type": "mcq", "question": "___ they speak English?", "options": ["Do", "Does", "Is", "Are"], "answer": "Do", "hint": "« they » n'est pas à la 3e personne du singulier." },
+   { "type": "blank", "question": "I ___ (not / to like) fish.", "answer": "don't like", "hint": "Négation : do not = don't + verbe à l'infinitif." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 7,
+      title: "Le présent continu",
+      explanation: "Le présent continu (be + verbe-ing) décrit une action en train de se passer maintenant : I am reading. On utilise be + -ing. Attention : les verbes d'état (like, know, want) ne prennent normalement pas la forme -ing.",
+      examples: [
+   "I am reading a book. — Je suis en train de lire un livre.",
+   "She is cooking dinner. — Elle prépare le dîner.",
+   "They aren't sleeping. — Ils ne dorment pas.",
+   "What are you doing? — Que fais-tu ?"
+      ],
+      exercises: [
+   { "type": "blank", "question": "Look! It ___ (to rain).", "answer": "is raining", "hint": "Action en cours : be + -ing." },
+   { "type": "mcq", "question": "They ___ football now.", "options": ["play", "plays", "are playing", "playing"], "answer": "are playing", "hint": "Maintenant + they : are playing." },
+   { "type": "blank", "question": "I ___ (not / to listen) to you.", "answer": "am not listening", "hint": "be not + -ing." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 8,
+      title: "Il y a : there is / there are",
+      explanation: "There is + singulier et there are + pluriel expriment l'existence. À la négation : there isn't / there aren't. À la question : Is there...? / Are there...?",
+      examples: [
+   "There is a bank near here. — Il y a une banque près d'ici.",
+   "There are two chairs in the room. — Il y a deux chaises dans la pièce.",
+   "There isn't any milk. — Il n'y a pas de lait.",
+   "Are there any shops? — Y a-t-il des magasins ?"
+      ],
+      exercises: [
+   { "type": "mcq", "question": "___ a cinema in this street?", "options": ["There is", "Is there", "Are there", "There are"], "answer": "Is there", "hint": "Singulier : is there...?" },
+   { "type": "blank", "question": "There ___ three rooms upstairs.", "answer": "are", "hint": "Pluriel : there are." },
+   { "type": "blank", "question": "There ___ not any bread left.", "answer": "is", "hint": "Bread est indénomable : there is not." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 9,
+      title: "Les prépositions : in, on, at",
+      explanation: "In s'emploie pour les espaces fermés, les mois et les années (in a box, in July). On s'emploie pour les surfaces, les jours et les dates (on the table, on Monday). At s'emploie pour les points précis, les heures et les lieux (at 8 o'clock, at school).",
+      examples: [
+   "The keys are in my bag. — Les clés sont dans mon sac.",
+   "The book is on the table. — Le livre est sur la table.",
+   "I get up at seven. — Je me lève à sept heures.",
+   "We meet on Friday. — Nous nous voyons vendredi."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "The meeting is ___ Monday.", "options": ["in", "on", "at", "to"], "answer": "on", "hint": "Les jours : on." },
+   { "type": "blank", "question": "She was born ___ 2004.", "answer": "in", "hint": "Les années : in." },
+   { "type": "blank", "question": "I'll see you ___ 6 o'clock.", "answer": "at", "hint": "Les heures : at." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 10,
+      title: "Can / can't",
+      explanation: "Can exprime la capacité (je sais faire) et la permission. Il est invariable : I can, she can. À la négation : cannot / can't. À la question, on inverse : Can you swim?",
+      examples: [
+   "I can swim very well. — Je sais très bien nager.",
+   "She can't drive yet. — Elle ne sait pas encore conduire.",
+   "Can you help me? — Peux-tu m'aider ?",
+   "You can sit here. — Tu peux t'asseoir ici."
+      ],
+      exercises: [
+   { "type": "blank", "question": "She ___ (can / not) come tonight.", "answer": "can't", "hint": "Négation de can : can't." },
+   { "type": "mcq", "question": "___ he play the guitar?", "options": ["Do", "Does", "Can", "Is"], "answer": "Can", "hint": "Question avec can : inversion." },
+   { "type": "blank", "question": "I can speak English, but I ___ speak Japanese.", "answer": "can't", "hint": "Contraste avec but : can't." }
+      ]
+    },
+    {
+      level: "A1",
+      order: 11,
+      title: "Les questions et mots interrogatifs",
+      explanation: "Pour poser une question, on utilise un mot interrogatif + auxiliaire + sujet : Where do you live? Les mots de base : what (quoi), where (où), when (quand), who (qui), why (pourquoi), how (comment).",
+      examples: [
+   "Where do you live? — Où habites-tu ?",
+   "What is this? — Qu'est-ce que c'est ?",
+   "When does the train leave? — Quand part le train ?",
+   "Who is she? — Qui est-elle ?"
+      ],
+      exercises: [
+   { "type": "mcq", "question": "___ do you go to school? By bus.", "options": ["What", "Where", "How", "Who"], "answer": "How", "hint": "Comment = how." },
+   { "type": "blank", "question": "___ does the film start? At 8 pm.", "answer": "When", "hint": "Une heure : when." },
+   { "type": "mcq", "question": "___ is your best friend? Tom.", "options": ["What", "Who", "Where", "Why"], "answer": "Who", "hint": "Une personne : who." }
       ]
     },
     {
       level: "A2",
-      title: "Le prétérit (Past Simple)",
-      explanation:
-        "Le prétérit décrit une action terminée dans le passé. Verbes réguliers : verbe + -ed (worked). " +
-        "Verbes irréguliers à mémoriser : go → went, have → had, see → saw, be → was/were. " +
-        "Négation et question avec did : I didn't go, Did you see?",
+      order: 1,
+      title: "Le prétérit (réguliers et irréguliers)",
+      explanation: "Le prétérit (Past Simple) raconte une action finie dans le passé. Les verbes réguliers prennent -ed : worked, played. Beaucoup de verbes sont irréguliers : go → went, see → saw, have → had. À la négation et à la question : did + verbe à l'infinitif.",
       examples: [
-        "I visited London last year. — J'ai visité Londres l'an dernier.",
-        "We went to the cinema. — Nous sommes allés au cinéma.",
-        "Did you finish your homework? — As-tu fini tes devoirs ?"
+   "I visited Rome two years ago. — J'ai visité Rome il y a deux ans.",
+   "She went home early. — Elle est rentrée tôt.",
+   "We didn't see him yesterday. — Nous ne l'avons pas vu hier.",
+   "Did you like the film? — As-tu aimé le film ?"
       ],
       exercises: [
-        { type: "blank", question: "Yesterday, I ___ (to go) to the market.", answer: "went", hint: "Verbe irrégulier : go → ?" },
-        { type: "mcq", question: "She ___ TV last night.", options: ["watch", "watched", "watches", "watching"], answer: "watched", hint: "Verbe régulier + -ed." },
-        { type: "blank", question: "They ___ (not / to come) to the party.", answer: "didn't come", hint: "Négation au prétérit : didn't + base verbale." }
+   { "type": "blank", "question": "Yesterday, we ___ (to walk) to school.", "answer": "walked", "hint": "Régulier : -ed." },
+   { "type": "blank", "question": "He ___ (to go) to London last week.", "answer": "went", "hint": "Irrégulier : go → went." },
+   { "type": "mcq", "question": "___ she call you?", "options": ["Do", "Does", "Did", "Was"], "answer": "Did", "hint": "Question au passé : did + sujet + infinitif." }
       ]
     },
     {
       level: "A2",
-      title: "Le présent continu (Present Continuous)",
-      explanation:
-        "Le présent continu exprime une action en cours au moment où l'on parle : be + verbe-ing. " +
-        "I am eating, you are eating, he is eating…",
+      order: 2,
+      title: "Le présent continu vs le présent simple",
+      explanation: "On utilise le présent simple pour les habitudes (usually, every day) et le présent continu pour l'instant présent (now, at the moment). Certains mots-clés aident : always, often pour le simple ; now, today pour le continu.",
       examples: [
-        "I am reading a book. — Je suis en train de lire un livre.",
-        "They are playing football. — Ils jouent au foot (en ce moment).",
-        "It isn't raining. — Il ne pleut pas (maintenant)."
+   "I usually walk, but today I am taking the bus. — D'habitude je marche, mais aujourd'hui je prends le bus.",
+   "She works in a hospital, but this week she is on holiday. — Elle travaille à l'hôpital, mais cette semaine elle est en vacances.",
+   "He never drinks coffee. — Il ne boit jamais de café.",
+   "Listen! The birds are singing. — Écoute ! Les oiseaux chantent."
       ],
       exercises: [
-        { type: "blank", question: "Look! The baby ___ (to sleep).", answer: "is sleeping", hint: "3e personne du singulier : is + -ing." },
-        { type: "mcq", question: "What ___ you doing?", options: ["is", "am", "are", "do"], answer: "are", hint: "Avec « you », on utilise… ?" }
+   { "type": "mcq", "question": "Look! The children ___ in the garden.", "options": ["play", "are playing", "plays", "played"], "answer": "are playing", "hint": "Look! = maintenant : continu." },
+   { "type": "blank", "question": "We ___ (to go) to the gym every Tuesday.", "answer": "go", "hint": "Habitude : présent simple." },
+   { "type": "blank", "question": "Right now, she ___ (to talk) to the boss.", "answer": "is talking", "hint": "Right now : continu." }
       ]
     },
     {
       level: "A2",
+      order: 3,
       title: "Much, many, a lot of",
-      explanation:
-        "« much » s'emploie avec les indénombrables (water, money, time), « many » avec les dénombrables (books, friends). " +
-        "« a lot of » fonctionne avec les deux, à l'affirmatif comme au négatif. " +
-        "Dans une question ou une négation formelle : How much time? I don't have many friends.",
+      explanation: "Many s'emploie avec les noms dénombrables pluriels (many books), much avec les indénombrables (much water). A lot of fonctionne avec les deux, surtout à l'affirmatif. How many / how much pour les questions.",
       examples: [
-        "How much money do you have? — Combien d'argent as-tu ?",
-        "How many people came? — Combien de personnes sont venues ?",
-        "I have a lot of work. — J'ai beaucoup de travail."
+   "How many brothers have you got? — Combien de frères as-tu ?",
+   "How much sugar do you take? — Combien de sucre prends-tu ?",
+   "We don't have much time. — Nous n'avons pas beaucoup de temps.",
+   "There are a lot of tourists in summer. — Il y a beaucoup de touristes en été."
       ],
       exercises: [
-        { type: "mcq", question: "How ___ sugar do you want?", options: ["many", "much", "lots", "few"], answer: "much", hint: "Sugar est indénombrable." },
-        { type: "blank", question: "There are too ___ cars in the city.", answer: "many", hint: "Cars est dénombrable." }
+   { "type": "mcq", "question": "How ___ money do you need?", "options": ["many", "much", "a lot", "some"], "answer": "much", "hint": "Money est indénomable : much." },
+   { "type": "blank", "question": "There aren't ___ chairs for everyone.", "answer": "many", "hint": "Chairs est dénombrable : many." },
+   { "type": "blank", "question": "I drink ___ of water every day.", "answer": "a lot", "hint": "A lot of water." }
+      ]
+    },
+    {
+      level: "A2",
+      order: 4,
+      title: "Les adverbes de fréquence",
+      explanation: "Always (100 %), usually, often, sometimes, rarely, never (0 %). Ils se placent avant le verbe principal mais après be : She always arrives early. He is never late.",
+      examples: [
+   "I always have breakfast. — Je prends toujours le petit-déjeuner.",
+   "She is usually on time. — Elle est généralement à l'heure.",
+   "We sometimes eat out. — Nous sortons parfois au restaurant.",
+   "He never listens to me. — Il ne m'écoute jamais."
+      ],
+      exercises: [
+   { "type": "blank", "question": "She ___ (always / to be) polite.", "answer": "is always", "hint": "Après be : is always." },
+   { "type": "mcq", "question": "They ___ go to the cinema on Sundays.", "options": ["sometimes", "sometimes go", "go sometimes the", "the sometimes"], "answer": "sometimes", "hint": "Avant le verbe principal." },
+   { "type": "blank", "question": "I ___ (never / to smoke).", "answer": "never smoke", "hint": "Never + verbe." }
+      ]
+    },
+    {
+      level: "A2",
+      order: 5,
+      title: "Le futur avec will",
+      explanation: "Will exprime une décision immédiate, une promesse ou une prédiction. Structure : will + verbe à l'infinitif, invariable. Négation : will not / won't.",
+      examples: [
+   "I'll help you with your bags. — Je vais t'aider avec tes sacs.",
+   "It will rain tomorrow. — Il pleuvra demain.",
+   "We won't be late. — Nous ne serons pas en retard.",
+   "Will you marry me? — M'épouseras-tu ?"
+      ],
+      exercises: [
+   { "type": "blank", "question": "I think she ___ (to win) the race.", "answer": "will win", "hint": "Prédiction : will + infinitif." },
+   { "type": "mcq", "question": "Don't worry, I ___ be careful.", "options": ["will", "am", "going", "was"], "answer": "will", "hint": "Promesse immédiate : will." },
+   { "type": "blank", "question": "They ___ not come tonight. (forme contractée)", "answer": "won't", "hint": "Will not = won't." }
+      ]
+    },
+    {
+      level: "A2",
+      order: 6,
+      title: "Le futur avec going to",
+      explanation: "Going to + verbe exprime une intention décidée à l'avance ou une prédiction basée sur des indices visibles. Structure : be + going to + infinitif.",
+      examples: [
+   "I'm going to study medicine. — Je vais étudier la médecine (décision prise).",
+   "Look at those clouds! It's going to rain. — Regarde ces nuages ! Il va pleuvoir.",
+   "We're going to move house next month. — Nous allons déménager le mois prochain.",
+   "She isn't going to accept. — Elle ne va pas accepter."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "I ___ to visit my grandmother this weekend.", "options": ["will go", "am going", "go", "went"], "answer": "am going", "hint": "Intention : be + going to." },
+   { "type": "blank", "question": "Watch out! You ___ (to fall)!", "answer": "are going to fall", "hint": "Prédiction avec indice visible." },
+   { "type": "blank", "question": "They ___ (not / to sell) their car.", "answer": "aren't going to sell", "hint": "Négation : be not going to." }
+      ]
+    },
+    {
+      level: "A2",
+      order: 7,
+      title: "Should, must, have to",
+      explanation: "Should donne un conseil : You should rest. Must exprime une obligation forte ou une règle : You must wear a seatbelt. Have to exprime une obligation extérieure : I have to work on Saturdays.",
+      examples: [
+   "You should see a doctor. — Tu devrais consulter un médecin.",
+   "Students must be quiet in the library. — Les élèves doivent se taire à la bibliothèque.",
+   "I have to get up at 6. — Je dois me lever à 6 heures.",
+   "You shouldn't eat so fast. — Tu ne devrais pas manger si vite."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "You look tired. You ___ take a break.", "options": ["should", "must", "have", "can"], "answer": "should", "hint": "Conseil : should." },
+   { "type": "blank", "question": "I ___ to wear a uniform at work.", "answer": "have", "hint": "Obligation extérieure : have to." },
+   { "type": "blank", "question": "Passengers ___ fasten their seatbelts. (obligation, règle)", "answer": "must", "hint": "Règle stricte : must." }
+      ]
+    },
+    {
+      level: "A2",
+      order: 8,
+      title: "Les pronoms objets",
+      explanation: "Les pronoms objets remplacent le complément : me, you, him, her, it, us, them. Ils se placent après le verbe ou après une préposition : I love him, talk to her.",
+      examples: [
+   "She knows me well. — Elle me connaît bien.",
+   "I saw him yesterday. — Je l'ai vu hier.",
+   "Can you help us? — Peux-tu nous aider ?",
+   "Give it to them. — Donne-le-leur."
+      ],
+      exercises: [
+   { "type": "blank", "question": "I like Anna. I see ___ every day.", "answer": "her", "hint": "Anna = elle → her." },
+   { "type": "mcq", "question": "The books? I read ___ last week.", "options": ["it", "them", "their", "they"], "answer": "them", "hint": "Books au pluriel : them." },
+   { "type": "blank", "question": "We invited ___ (eux) to the party.", "answer": "them", "hint": "Eux : them." }
+      ]
+    },
+    {
+      level: "A2",
+      order: 9,
+      title: "Les comparatifs et superlatifs",
+      explanation: "Comparatif : adjectif + -er + than pour les courts (bigger than), more + adjectif + than pour les longs (more expensive than). Superlatif : the + -est (the biggest) ou the most + adjectif (the most beautiful). Irréguliers : good → better → the best, bad → worse → the worst.",
+      examples: [
+   "This book is more interesting than that one. — Ce livre est plus intéressant que celui-là.",
+   "She is the youngest in the class. — Elle est la plus jeune de la classe.",
+   "Today is hotter than yesterday. — Aujourd'hui est plus chaud qu'hier.",
+   "It was the worst day of my life. — C'était le pire jour de ma vie."
+      ],
+      exercises: [
+   { "type": "blank", "question": "This film is ___ (good) than the book.", "answer": "better", "hint": "Irrégulier : good → better." },
+   { "type": "blank", "question": "She is the ___ (tall) girl in the class.", "answer": "tallest", "hint": "Court : the + -est." },
+   { "type": "mcq", "question": "Travelling by train is ___ than by car.", "options": ["relaxing", "more relaxing", "most relaxing", "the most relaxing"], "answer": "more relaxing", "hint": "Adjectif long : more + adj + than." }
+      ]
+    },
+    {
+      level: "A2",
+      order: 10,
+      title: "Introduction au present perfect",
+      explanation: "Le present perfect (have/has + participe passé) relie le passé au présent : expériences (ever, never), résultats présents (just, already, yet). Irréguliers : be → been, see → seen, do → done, eat → eaten.",
+      examples: [
+   "I have just finished my homework. — Je viens de finir mes devoirs.",
+   "She has never been to Japan. — Elle n'est jamais allée au Japon.",
+   "Have you ever eaten sushi? — As-tu déjà mangé des sushis ?",
+   "We haven't seen the report yet. — Nous n'avons pas encore vu le rapport."
+      ],
+      exercises: [
+   { "type": "blank", "question": "I have ___ (to see) this film twice.", "answer": "seen", "hint": "Participe passé irrégulier : see → seen." },
+   { "type": "mcq", "question": "Have you ___ been to Ireland?", "options": ["yet", "ever", "just", "since"], "answer": "ever", "hint": "Expérience : ever." },
+   { "type": "blank", "question": "She has ___ (to finish) already.", "answer": "finished", "hint": "Has + participe passé : finished." }
       ]
     },
     {
       level: "B1",
-      title: "Le present perfect (have + participe passé)",
-      explanation:
-        "Le present perfect relie le passé au présent : une action passée avec un résultat présent, ou une expérience de vie. " +
-        "Formation : have/has + participe passé. Marqueurs typiques : already, yet, just, ever, never, since, for.",
+      order: 1,
+      title: "Present perfect : for, since, just, already, yet",
+      explanation: "Le present perfect avec for (durée) et since (point de départ) exprime une situation qui continue : I have lived here for ten years. Just = venir de, already = déjà, yet (négation et question) = encore/pas encore.",
       examples: [
-        "I have finished my work. — J'ai fini mon travail (résultat : il est fait).",
-        "She has lived here since 2010. — Elle vit ici depuis 2010.",
-        "Have you ever been to Japan? — As-tu déjà été au Japon ?"
+   "I have known him since 2015. — Je le connais depuis 2015.",
+   "We have lived here for six months. — Nous habitons ici depuis six mois.",
+   "She has already left. — Elle est déjà partie.",
+   "Have you finished yet? — As-tu enfin fini ?"
       ],
       exercises: [
-        { type: "blank", question: "I ___ (to see) this film three times.", answer: "have seen", hint: "have + participe passé de see (seen)." },
-        { type: "mcq", question: "He has lived here ___ ten years.", options: ["since", "for", "during", "from"], answer: "for", hint: "for = pendant (durée), since = depuis (point de départ)." },
-        { type: "blank", question: "___ you ever ___ (to eat) sushi?", answer: "have eaten", hint: "Question : Have + sujet + ever + participe passé." }
+   { "type": "blank", "question": "They have been married ___ 2010.", "answer": "since", "hint": "Point de départ : since." },
+   { "type": "blank", "question": "I haven't called her ___.", "answer": "yet", "hint": "Fin de phrase négative : yet." },
+   { "type": "mcq", "question": "We've ___ seen this film. Don't show it again!", "options": ["yet", "just", "ever", "since"], "answer": "just", "hint": "Venir de faire : just." }
       ]
     },
     {
       level: "B1",
-      title: "Le conditionnel avec would",
-      explanation:
-        "Pour parler d'une hypothèse, on utilise le conditionnel : would + base verbale, souvent avec une clause en if + prétérit (2e conditionnelle). " +
-        "If I had money, I would travel. — Si j'avais de l'argent, je voyagerais.",
+      order: 2,
+      title: "Present perfect ou prétérit ?",
+      explanation: "On utilise le prétérit pour une action datée et terminée (yesterday, in 2019, last week) et le present perfect quand le moment n'est pas précisé ou que le résultat compte maintenant : I have lost my keys (je ne les ai toujours pas).",
       examples: [
-        "If I were you, I would accept. — Si j'étais toi, j'accepterais.",
-        "I would help you if I could. — Je t'aiderais si je pouvais.",
-        "Would you like some tea? — Voudriez-vous du thé ?"
+   "I saw him yesterday. (daté) — Je l'ai vu hier.",
+   "I have seen this film. (expérience) — J'ai vu ce film.",
+   "She has worked here since May. (continue) — Elle travaille ici depuis mai.",
+   "She worked there in 2020. (terminé) — Elle y travaillait en 2020."
       ],
       exercises: [
-        { type: "blank", question: "If I ___ (to be) rich, I would buy a boat.", answer: "were", hint: "Au subjonctif, on dit « if I were »." },
-        { type: "mcq", question: "If she studied more, she ___ pass the exam.", options: ["will", "would", "wants", "shall"], answer: "would", hint: "Hypothèse irréelle du présent : would + base verbale." }
+   { "type": "mcq", "question": "I ___ him last Friday.", "options": ["have seen", "saw", "see", "had seen"], "answer": "saw", "hint": "Date précise : prétérit." },
+   { "type": "blank", "question": "___ you ever ___ (to eat) oysters?", "answer": "have / eaten", "hint": "Ever + expérience : present perfect. (have eaten)" },
+   { "type": "blank", "question": "We ___ (to live) in Lyon since 2018.", "answer": "have lived", "hint": "Since + present perfect." }
       ]
     },
     {
       level: "B1",
-      title: "Comparatifs et superlatifs",
-      explanation:
-        "Adjectifs courts : -er / the -est (taller, the tallest). Adjectifs longs : more / the most (more beautiful, the most beautiful). " +
-        "Irréguliers : good → better → the best, bad → worse → the worst, far → further → the furthest.",
+      order: 3,
+      title: "Conditionnel : zero et first conditional",
+      explanation: "Zero conditional pour les vérités générales : If you heat water, it boils. First conditional pour le futur possible : If it rains, we will stay home. Structure : if + présent → présent (zero) ou will (first).",
       examples: [
-        "This book is more interesting than that one. — Ce livre est plus intéressant que celui-là.",
-        "She is the best player in the team. — C'est la meilleure joueuse de l'équipe.",
-        "Today is hotter than yesterday. — Aujourd'hui est plus chaud qu'hier."
+   "If you press this button, the light turns on. — Si tu appuies, la lumière s'allume.",
+   "If it rains tomorrow, we will cancel the picnic. — S'il pleut demain, nous annulerons le pique-nique.",
+   "If you don't hurry, you'll miss the train. — Si tu ne te dépêches pas, tu rateras le train.",
+   "I'll call you if I need help. — Je t'appellerai si j'ai besoin d'aide."
       ],
       exercises: [
-        { type: "blank", question: "This exam was ___ (difficult) than the last one.", answer: "more difficult", hint: "Adjectif long : more + adjectif." },
-        { type: "mcq", question: "He is ___ runner in the school.", options: ["the faster", "the fastest", "faster", "most fast"], answer: "the fastest", hint: "Superlatif d'un adjectif court." }
+   { "type": "mcq", "question": "If you ___ me, I will help you.", "options": ["will ask", "ask", "asked", "asks"], "answer": "ask", "hint": "Après if : présent, pas will." },
+   { "type": "blank", "question": "If ice ___ (to melt), it becomes water.", "answer": "melts", "hint": "Vérité générale : zero conditional, -s." },
+   { "type": "blank", "question": "If she ___ (to study), she will pass.", "answer": "studies", "hint": "If + présent simple." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 4,
+      title: "Le second conditional",
+      explanation: "Le second conditional exprime une hypothèse irréelle ou peu probable au présent/futur : If + prétérit → would + infinitif. Avec be, on utilise souvent were à toutes les personnes : If I were you...",
+      examples: [
+   "If I had more time, I would learn the piano. — Si j'avais plus de temps, j'apprendrais le piano.",
+   "If I were you, I would accept. — À ta place, j'accepterais.",
+   "She would travel more if she didn't work so much. — Elle voyagerait plus si elle ne travaillait pas tant.",
+   "Would you come if I invited you? — Viendrais-tu si je t'invitais ?"
+      ],
+      exercises: [
+   { "type": "blank", "question": "If I ___ (to be) rich, I would buy a boat.", "answer": "were", "hint": "Hypothèse irréelle : if I were." },
+   { "type": "mcq", "question": "If he ran faster, he ___ the race.", "options": ["wins", "would win", "will win", "won"], "answer": "would win", "hint": "If + prétérit → would + infinitif." },
+   { "type": "blank", "question": "We ___ (to go) to the beach if the weather were better.", "answer": "would go", "hint": "Hypothèse : would + infinitif." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 5,
+      title: "Les propositions relatives",
+      explanation: "Who pour les personnes, which pour les choses, that pour les deux, where pour les lieux. Elles précisent ou ajoutent une information sur un nom : The man who called is my doctor.",
+      examples: [
+   "The woman who lives next door is a pilot. — La femme qui habite à côté est pilote.",
+   "This is the book which won the prize. — Voici le livre qui a gagné le prix.",
+   "That's the café where we first met. — C'est le café où nous nous sommes rencontrés.",
+   "The film that we watched was boring. — Le film que nous avons vu était ennuyeux."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "The man ___ helped me was a stranger.", "options": ["which", "who", "where", "whose"], "answer": "who", "hint": "Personne : who." },
+   { "type": "blank", "question": "This is the house ___ I was born.", "answer": "where", "hint": "Lieu : where." },
+   { "type": "blank", "question": "I lost the keys ___ open the garage.", "answer": "which/that", "hint": "Objet : which ou that." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 6,
+      title: "La voix passive — première approche",
+      explanation: "La voix passive met l'accent sur l'action, pas sur l'auteur : be + participe passé. Au présent : is built ; au prétérit : was built. On précise l'auteur avec by si nécessaire.",
+      examples: [
+   "This bridge was built in 1900. — Ce pont a été construit en 1900.",
+   "English is spoken here. — On parle anglais ici.",
+   "The window was broken last night. — La vitre a été cassée hier soir.",
+   "These shoes are made in Portugal. — Ces chaussures sont fabriquées au Portugal."
+      ],
+      exercises: [
+   { "type": "blank", "question": "The Eiffel Tower ___ (to build) in 1889.", "answer": "was built", "hint": "Prétérit passif : was + participe passé." },
+   { "type": "mcq", "question": "Pizza ___ in Italy.", "options": ["is made", "makes", "made", "is making"], "answer": "is made", "hint": "Présent passif : is + participe passé." },
+   { "type": "blank", "question": "The letters ___ (to send) every morning.", "answer": "are sent", "hint": "Pluriel au passif : are sent." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 7,
+      title: "Le discours indirect — premières phrases",
+      explanation: "Pour rapporter des paroles, on recule le temps d'un cran : présent → prétérit. I am tired → He said (that) he was tired. Les marqueurs changent : now → then, today → that day, tomorrow → the next day.",
+      examples: [
+   "'I am busy,' he said. → He said he was busy. — Il a dit qu'il était occupé.",
+   "'We are leaving tomorrow,' they said. → They said they were leaving the next day. — Ils ont dit qu'ils partaient le lendemain.",
+   "'I don't like it,' she said. → She said she didn't like it. — Elle a dit qu'elle n'aimait pas ça.",
+   "'I will call you,' he said. → He said he would call me. — Il a dit qu'il m'appellerait."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "'I am hungry,' he said. → He said he ___ hungry.", "options": ["is", "was", "were", "has been"], "answer": "was", "hint": "Présent → prétérit au discours indirect." },
+   { "type": "blank", "question": "'I will help,' she said. → She said she ___ help.", "answer": "would", "hint": "Will → would." },
+   { "type": "blank", "question": "'We live here,' they said. → They said they ___ there.", "answer": "lived", "hint": "Présent → prétérit." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 8,
+      title: "Modaux de déduction : must be, can't be, might be",
+      explanation: "Must be exprime une déduction presque certaine : He must be tired (il a travaillé 12 heures). Can't be exprime l'impossibilité : It can't be true! Might/could be exprime le possible.",
+      examples: [
+   "She must be at work; her car is here. — Elle doit être au travail ; sa voiture est là.",
+   "That can't be Tom — Tom is in Spain. — Ça ne peut pas être Tom — Tom est en Espagne.",
+   "He might be stuck in traffic. — Il est peut-être bloqué dans les embouteillages.",
+   "You must be exhausted after that trip! — Tu dois être épuisé après ce voyage !"
+      ],
+      exercises: [
+   { "type": "mcq", "question": "The lights are off. They ___ be home.", "options": ["must", "can't", "should", "have to"], "answer": "can't", "hint": "Contradiction avec les faits : can't be." },
+   { "type": "blank", "question": "He ___ be ill — he has a fever.", "answer": "must", "hint": "Déduction logique : must be." },
+   { "type": "mcq", "question": "She's not answering. She ___ be in a meeting.", "options": ["might", "must", "can", "will"], "answer": "might", "hint": "Hypothèse possible : might be." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 9,
+      title: "Gerund ou infinitif ?",
+      explanation: "Certains verbes sont suivis de -ing : enjoy, avoid, finish, suggest (I enjoy reading). D'autres de l'infinitif avec to : want, decide, hope, promise (I want to leave). Après les prépositions, toujours -ing : interested in learning.",
+      examples: [
+   "I enjoy walking in the rain. — J'aime marcher sous la pluie.",
+   "She decided to stay. — Elle a décidé de rester.",
+   "He's good at solving problems. — Il est doué pour résoudre les problèmes.",
+   "We hope to see you soon. — Nous espérons te voir bientôt."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "I don't mind ___ early.", "options": ["to get up", "getting up", "get up", "got up"], "answer": "getting up", "hint": "Mind + -ing." },
+   { "type": "blank", "question": "They agreed ___ (to help) us.", "answer": "to help", "hint": "Agree + infinitif." },
+   { "type": "blank", "question": "She's interested in ___ (to learn) Chinese.", "answer": "learning", "hint": "Après une préposition : -ing." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 10,
+      title: "Les connecteurs logiques",
+      explanation: "Les connecteurs structurent le discours : however (cependant), although (bien que), because (parce que), so (donc), despite (malgré), moreover (de plus). Attention : although + sujet + verbe, despite + nom.",
+      examples: [
+   "It was raining; however, we went out. — Il pleuvait ; cependant, nous sommes sortis.",
+   "Although he was tired, he kept working. — Bien qu'il fût fatigué, il a continué.",
+   "She was late because the bus broke down. — Elle était en retard parce que le bus est tombé en panne.",
+   "Despite the rain, the match took place. — Malgré la pluie, le match a eu lieu."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "___ it was late, she called me.", "options": ["Despite", "Although", "However", "Because"], "answer": "Although", "hint": "Although + proposition complète." },
+   { "type": "blank", "question": "The shop was closed, ___ we went home.", "answer": "so", "hint": "Conséquence : so." },
+   { "type": "blank", "question": "___ the noise, he slept well.", "answer": "Despite", "hint": "Despite + nom." }
+      ]
+    },
+    {
+      level: "B1",
+      order: 11,
+      title: "Les phrasal verbs courants",
+      explanation: "Un phrasal verb = verbe + particule avec un sens souvent idiomatique : get up (se lever), look for (chercher), give up (abandonner), find out (découvrir), turn on/off (allumer/éteindre), come back (revenir), put on (enfiler).",
+      examples: [
+   "I get up at six every day. — Je me lève à six heures chaque jour.",
+   "She's looking for her keys. — Elle cherche ses clés.",
+   "Don't give up! — N'abandonne pas !",
+   "Please turn off the lights. — Éteins les lumières, s'il te plaît."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "I can't ___ with this noise!", "options": ["put up", "put off", "put on", "put away"], "answer": "put up", "hint": "Put up with = supporter." },
+   { "type": "blank", "question": "Did you ___ out (découvrir) the truth?", "answer": "find", "hint": "Find out = découvrir." },
+   { "type": "blank", "question": "He ___ (abandonner) smoking last year.", "answer": "gave up", "hint": "Give up = abandonner." }
       ]
     },
     {
       level: "B2",
-      title: "La voix passive (Passive Voice)",
-      explanation:
-        "La voix passive met l'accent sur l'action plutôt que sur l'agent : be + participe passé (+ by). " +
-        "Active : Shakespeare wrote Hamlet. Passive : Hamlet was written by Shakespeare. " +
-        "Elle est fréquente dans les textes formels, scientifiques et journalistiques.",
+      order: 1,
+      title: "Le third conditional",
+      explanation: "Le third conditional exprime une hypothèse irréelle sur le passé : If + had + participe passé → would have + participe passé. Il sert aux regrets et aux reconstitutions.",
       examples: [
-        "The bridge was built in 1900. — Le pont a été construit en 1900.",
-        "English is spoken all over the world. — L'anglais est parlé dans le monde entier.",
-        "The results will be published soon. — Les résultats seront publiés bientôt."
+   "If I had known, I would have come. — Si j'avais su, je serais venu.",
+   "She would have passed if she had revised. — Elle aurait réussi si elle avait révisé.",
+   "If they had left earlier, they wouldn't have missed the flight. — S'ils étaient partis plus tôt, ils n'auraient pas raté l'avion.",
+   "I wouldn't have noticed if you hadn't told me. — Je ne l'aurais pas remarqué si tu ne me l'avais pas dit."
       ],
       exercises: [
-        { type: "blank", question: "This house ___ (to build) in 1920.", answer: "was built", hint: "Prétérit passif : was/were + participe passé." },
-        { type: "mcq", question: "The report ___ being reviewed right now.", options: ["is", "was", "has", "be"], answer: "is", hint: "Passif progressif : is being + participe passé." },
-        { type: "blank", question: "Mistakes were ___ (to make).", answer: "made", hint: "Participe passé irrégulier de make." }
+   { "type": "blank", "question": "If you ___ (to ask) me, I would have helped.", "answer": "had asked", "hint": "If + had + participe passé." },
+   { "type": "mcq", "question": "If we had booked, we ___ a table.", "options": ["would have", "will have", "had", "would has"], "answer": "would have", "hint": "Would have + participe passé." },
+   { "type": "blank", "question": "She ___ (not / to cry) if she had known.", "answer": "wouldn't have cried", "hint": "Négation : wouldn't have + pp." }
       ]
     },
     {
       level: "B2",
-      title: "Les discours indirects (Reported Speech)",
-      explanation:
-        "Au discours indirect, les temps « reculent » d'un cran : présent → prétérit, prétérit → past perfect. " +
-        "Les pronoms et marqueurs de temps changent aussi : now → then, tomorrow → the next day, this → that.",
+      order: 2,
+      title: "Les temps continus parfaits",
+      explanation: "Present perfect continuous (have been + -ing) : action commencée dans le passé qui dure encore, souvent avec for/since : I have been waiting for an hour. Past perfect continuous (had been + -ing) : action qui durait avant un autre moment du passé.",
       examples: [
-        "« I am tired », he said. → He said he was tired.",
-        "« I will call you », she said. → She said she would call me.",
-        "« I saw him yesterday », they said. → They said they had seen him the day before."
+   "I have been working here for five years. — Je travaille ici depuis cinq ans (et j'y suis encore).",
+   "It has been raining all day. — Il pleut depuis toute la journée.",
+   "She had been driving for hours when she stopped. — Elle conduisait depuis des heures quand elle s'est arrêtée.",
+   "They had been living there before the war. — Ils vivaient là avant la guerre."
       ],
       exercises: [
-        { type: "mcq", question: "« I like tea », she said. → She said she ___ tea.", options: ["likes", "liked", "like", "has liked"], answer: "liked", hint: "Le présent recule au prétérit." },
-        { type: "mcq", question: "« I will help », he said. → He said he ___ help.", options: ["will", "would", "had", "is going to"], answer: "would", hint: "will devient would au discours indirect." }
+   { "type": "blank", "question": "I ___ (to wait) for you since 3 pm!", "answer": "have been waiting", "hint": "Depuis 15h, toujours là : present perfect continuous." },
+   { "type": "mcq", "question": "He was tired because he ___ all night.", "options": ["worked", "had been working", "has been working", "works"], "answer": "had been working", "hint": "Avant un moment passé : past perfect continuous." },
+   { "type": "blank", "question": "How long ___ you been learning English?", "answer": "have", "hint": "Question : how long have you been + -ing." }
+      ]
+    },
+    {
+      level: "B2",
+      order: 3,
+      title: "Les modaux parfaits (modal perfects)",
+      explanation: "Modal + have + participe passé fait une déduction ou un regret sur le passé : must have (certain), can't have (impossible), should have (regret), might have (possible).",
+      examples: [
+   "She must have left her phone at home. — Elle a dû laisser son téléphone chez elle.",
+   "He can't have finished already! — Il ne peut pas avoir déjà fini !",
+   "You should have told me. — Tu aurais dû me le dire.",
+   "They might have missed the train. — Ils ont peut-être raté le train."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "The ground is wet. It ___ rained during the night.", "options": ["must have", "must", "should have", "can have"], "answer": "must have", "hint": "Déduction certaine sur le passé." },
+   { "type": "blank", "question": "You ___ (should / to call) earlier. (regret)", "answer": "should have called", "hint": "Regret : should have + pp." },
+   { "type": "blank", "question": "He ___ have stolen it — he was with me all day. (impossible)", "answer": "can't", "hint": "Impossibilité passée : can't have." }
+      ]
+    },
+    {
+      level: "B2",
+      order: 4,
+      title: "Les propositions participiales",
+      explanation: "Une clause participiale (-ing, -ed, having + participe passé) raccourcit une phrase : Walking home, I saw an accident (= While I was walking...). Having finished, she left (= After she had finished...).",
+      examples: [
+   "Walking down the street, I met an old friend. — En descendant la rue, j'ai rencontré un vieil ami.",
+   "Exhausted by the trip, he went straight to bed. — Épuisé par le voyage, il est allé directement au lit.",
+   "Having read the report, she changed her mind. — Après avoir lu le rapport, elle a changé d'avis.",
+   "Built in 1850, the house is protected. — Construite en 1850, la maison est protégée."
+      ],
+      exercises: [
+   { "type": "blank", "question": "___ (to finish) her work, she went home. (Having...)", "answer": "Having finished", "hint": "Antériorité : having + participe passé." },
+   { "type": "mcq", "question": "___ in 1920, the stadium is historic.", "options": ["Building", "Built", "Build", "To build"], "answer": "Built", "hint": "Passé passif : built." },
+   { "type": "blank", "question": "___ (to wait) for an hour, I finally left.", "answer": "Having waited", "hint": "Antériorité : having + pp." }
+      ]
+    },
+    {
+      level: "B2",
+      order: 5,
+      title: "Le discours indirect avancé",
+      explanation: "Au discours indirect, les questions perdent leur structure interrogative : Where do you live? → He asked where I lived. Les ordres passent à told/asked + to + infinitif : Sit down! → He told me to sit down.",
+      examples: [
+   "'Where are you going?' → She asked where I was going. — Elle m'a demandé où j'allais.",
+   "'Do you like it?' → He asked if/whether I liked it. — Il m'a demandé si j'aimais ça.",
+   "'Don't touch it!' → She told me not to touch it. — Elle m'a dit de ne pas y toucher.",
+   "'Could you open the window?' → He asked me to open the window. — Il m'a demandé d'ouvrir la fenêtre."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "He asked me where I ___.", "options": ["live", "lived", "do live", "am living"], "answer": "lived", "hint": "Recul d'un temps : présent → prétérit." },
+   { "type": "blank", "question": "She told me ___ (not / to worry).", "answer": "not to worry", "hint": "Ordre négatif : told + not to." },
+   { "type": "blank", "question": "They asked ___ I had seen the film. (si)", "answer": "if/whether", "hint": "Question oui/non : if/whether." }
+      ]
+    },
+    {
+      level: "B2",
+      order: 6,
+      title: "Les collocations",
+      explanation: "Une collocation est une association de mots naturelle en anglais : make a decision (pas do a decision), take a risk, pay attention, heavy rain, fast food. Les connaître donne un anglais fluide et naturel.",
+      examples: [
+   "We need to make a decision today. — Nous devons prendre une décision aujourd'hui.",
+   "She took a big risk. — Elle a pris un grand risque.",
+   "Pay attention to the details. — Fais attention aux détails.",
+   "There was heavy traffic all morning. — Il y avait des embouteillages toute la matinée."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "We must ___ a decision soon.", "options": ["do", "make", "take", "give"], "answer": "make", "hint": "Make a decision (jamais do)." },
+   { "type": "blank", "question": "It's raining ___ — take an umbrella. (fort)", "answer": "heavily", "hint": "Heavy rain / to rain heavily." },
+   { "type": "blank", "question": "I need to ___ a break.", "answer": "take", "hint": "Take a break." }
+      ]
+    },
+    {
+      level: "B2",
+      order: 7,
+      title: "Registres : formel et informel",
+      explanation: "Le registre varie selon le contexte : buy (neutre) vs purchase (formel), kids (informel) vs children (neutre), thanks (informel) vs thank you very much (formel). Le formel évite les contractions : I am instead of I'm.",
+      examples: [
+   "I'm sorry / I apologise for the delay. (informel / formel) — Désolé / Je présente mes excuses pour le retard.",
+   "Can you help? / Could you possibly assist me? — Peux-tu aider ? / Pourriez-vous m'aider ?",
+   "The results were really good. / The results were highly satisfactory. — Les résultats étaient vraiment bons / très satisfaisants.",
+   "Get in touch soon. / I look forward to hearing from you. — Fais signe bientôt. / Dans l'attente de votre réponse."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "Dans un e-mail formel, on écrit…", "options": ["I wanna", "I would like", "I'm gonna", "Gimme"], "answer": "I would like", "hint": "Formel : pas de contractions ni d'argot." },
+   { "type": "blank", "question": "Formel : ___ (buy) a ticket in advance.", "answer": "purchase", "hint": "Formel de buy : purchase." },
+   { "type": "blank", "question": "Informel : Thanks ___! (= a lot)", "answer": "a lot", "hint": "Thanks a lot, informel." }
+      ]
+    },
+    {
+      level: "B2",
+      order: 8,
+      title: "Les expressions idiomatiques courantes",
+      explanation: "Les idiomes ont un sens figuré qu'il faut connaître : break the ice (briser la glace), once in a blue moon (très rarement), under the weather (patraque), hit the books (se mettre à étudier), piece of cake (jeu d'enfant).",
+      examples: [
+   "He told a joke to break the ice. — Il a raconté une blague pour briser la glace.",
+   "We go to the theatre once in a blue moon. — Nous allons au théâtre une fois par an au plus.",
+   "I'm feeling a bit under the weather. — Je ne me sens pas très bien.",
+   "The exam was a piece of cake. — L'examen était un jeu d'enfant."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "\"Piece of cake\" signifie…", "options": ["un dessert", "très facile", "très cher", "impossible"], "answer": "très facile", "hint": "A piece of cake = facile." },
+   { "type": "blank", "question": "She's ___ the weather. (patraque)", "answer": "under", "hint": "Under the weather = indisposé." },
+   { "type": "blank", "question": "Don't ___ the ice — just say hello. (briser)", "answer": "break", "hint": "Break the ice." }
       ]
     },
     {
       level: "C1",
-      title: "Les inversions emphatiques (Emphatic Inversion)",
-      explanation:
-        "En anglais soutenu, on inverse le sujet et l'auxiliaire pour insister, surtout après des adverbes négatifs ou restrictifs. " +
-        "Never have I seen such a mess. Hardly had she arrived when the phone rang. " +
-        "Cette structure est fréquente dans un registre formel, littéraire ou oratoire.",
+      order: 1,
+      title: "Les conditionnels mixtes",
+      explanation: "Les conditionnels mixtes croisent les temps : passé irréel avec conséquence présente (If I had studied, I would be a doctor) ou présent irréel avec résultat passé (If she were brave, she would have spoken).",
       examples: [
-        "Never have I felt so happy. — Je ne me suis jamais senti si heureux.",
-        "Not only did he apologise, but he also offered to pay. — Non seulement il s'est excusé, mais il a aussi proposé de payer.",
-        "Rarely does she complain. — Elle se plaint rarement."
+   "If I had taken that job, I would be in Berlin now. — Si j'avais pris ce poste, je serais à Berlin aujourd'hui.",
+   "If he weren't so shy, he would have asked her out. — S'il n'était pas si timide, il l'aurait invitée.",
+   "If we had bought the flat, we wouldn't be renting now. — Si nous avions acheté l'appartement, nous ne serions pas en location aujourd'hui.",
+   "If I spoke Japanese, I would have got the job. — Si je parlais japonais, j'aurais eu le poste."
       ],
       exercises: [
-        { type: "mcq", question: "Never ___ such a beautiful sunset.", options: ["I have seen", "have I seen", "I saw", "did I saw"], answer: "have I seen", hint: "Adverbe négatif en tête : inversion auxiliaire + sujet." },
-        { type: "blank", question: "Not only ___ she sing, but she also dances.", answer: "does", hint: "Inversion avec do/does au présent." }
+   { "type": "blank", "question": "If I had saved money, I ___ (to be) on holiday now.", "answer": "would be", "hint": "Passé → présent : would + infinitif." },
+   { "type": "mcq", "question": "If she ___ more confident, she would have applied.", "options": ["is", "was", "were", "had been"], "answer": "were", "hint": "Présent irréel : were." },
+   { "type": "blank", "question": "If I ___ (to know) the language, I would have translated it.", "answer": "knew/spoke", "hint": "Compétence présente : prétérit. (knew ou spoke)" }
       ]
     },
     {
       level: "C1",
-      title: "Les verbes à particule avancés et registres",
-      explanation:
-        "Au niveau C1, la nuance compte : certains verbes à particule ont un registre formel équivalent. " +
-        "put off ↔ postpone, look into ↔ investigate, cut down on ↔ reduce. " +
-        "Savoir alterner entre les deux enrichit et précise le style.",
+      order: 2,
+      title: "Les phrases clivées (cleft sentences)",
+      explanation: "Les cleft sentences mettent un élément en relief : It was John who called (c'est John qui a appelé), What I need is time (ce qu'il me faut, c'est du temps), The reason why... is... Elles corrigent, contrastent ou insistent.",
       examples: [
-        "The meeting was put off until Friday. (familier) — La réunion a été reportée à vendredi.",
-        "The committee postponed the meeting. (formel)",
-        "We are looking into the issue. (courant) — Nous examinons le problème."
+   "It was in 1998 that we first met. — C'est en 1998 que nous nous sommes rencontrés.",
+   "What surprises me is his patience. — Ce qui me surprend, c'est sa patience.",
+   "The reason why he left is still unclear. — La raison de son départ reste floue.",
+   "All I want is a quiet weekend. — Tout ce que je veux, c'est un week-end tranquille."
       ],
       exercises: [
-        { type: "mcq", question: "Choose the formal equivalent of « put off »:", options: ["postpone", "drop", "throw", "delay off"], answer: "postpone", hint: "Registre formel = latinate verb." },
-        { type: "mcq", question: "« Look into » means:", options: ["ignore", "investigate", "enter", "overlook"], answer: "investigate", hint: "On examine en profondeur." }
+   { "type": "mcq", "question": "___ surprised me was the price.", "options": ["That", "What", "Which", "It"], "answer": "What", "hint": "What + verbe : what surprised me." },
+   { "type": "blank", "question": "It ___ the noise that woke me, not the light.", "answer": "was", "hint": "It was + élément + that." },
+   { "type": "blank", "question": "All ___ need is a chance.", "answer": "I", "hint": "All + sujet + need." }
+      ]
+    },
+    {
+      level: "C1",
+      order: 3,
+      title: "La nominalisation",
+      explanation: "La nominalisation transforme verbes et adjectifs en noms : decide → decision, fail → failure, important → importance. Elle est typique des textes académiques : They decided quickly → The quickness of their decision.",
+      examples: [
+   "The government implemented the reform. → The implementation of the reform… — La mise en œuvre de la réforme…",
+   "Prices increased sharply. → The sharp increase in prices… — La forte hausse des prix…",
+   "The city grew fast. → The rapid growth of the city… — La croissance rapide de la ville…",
+   "They failed to act. → Their failure to act… — Leur incapacité à agir…"
+      ],
+      exercises: [
+   { "type": "blank", "question": "Nom : to decide → a ___", "answer": "decision", "hint": "Verbe → nom : decision." },
+   { "type": "blank", "question": "Nom : important → ___", "answer": "importance", "hint": "Adjectif → nom : importance." },
+   { "type": "mcq", "question": "« The ___ of the company surprised everyone. » (to grow)", "options": ["grow", "growing", "growth", "grown"], "answer": "growth", "hint": "Nom de to grow : growth." }
+      ]
+    },
+    {
+      level: "C1",
+      order: 4,
+      title: "Ellipsis et substitution",
+      explanation: "L'ellipsis supprime les mots répétés et compris : She can help and I can (help) too. La substitution remplace par do/so/one : I think so, I'll do it later, this one rather than that one.",
+      examples: [
+   "I'll come if I can. — Je viendrai si je peux.",
+   "She said she would call, and she did. — Elle a dit qu'elle appellerait, et elle l'a fait.",
+   "Would you like tea? — I'd love some. — Du thé ? — Volontiers.",
+   "This laptop is better than that one. — Ce portable est meilleur que celui-là."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "Will it rain? I hope ___.", "options": ["it", "so", "that", "this"], "answer": "so", "hint": "Substitution : I hope so." },
+   { "type": "blank", "question": "She wanted to leave and he did ___.", "answer": "too", "hint": "Ellipsis : did too." },
+   { "type": "blank", "question": "I'll get the blue ___. (= laptop)", "answer": "one", "hint": "Substitution de nom : one." }
+      ]
+    },
+    {
+      level: "C1",
+      order: 5,
+      title: "Le fronting et l'inversion emphatique",
+      explanation: "Placer en tête de phrase un élément habituellement en fin crée l'emphase : Never have I seen such a mess. Rarely does he complain. After the storm came the silence. L'inversion (auxiliaire avant le sujet) suit les adverbes négatifs.",
+      examples: [
+   "Never have I heard such a beautiful voice. — Je n'ai jamais entendu une si belle voix.",
+   "Rarely does she raise her voice. — Rarement élève-t-elle la voix.",
+   "Not only did he apologise, but he also paid. — Non seulement il s'est excusé, mais il a aussi payé.",
+   "Hardly had we sat down when the phone rang. — À peine étions-nous assis que le téléphone a sonné."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "Never ___ such chaos.", "options": ["I have seen", "have I seen", "I saw", "did I saw"], "answer": "have I seen", "hint": "Never en tête : inversion have I." },
+   { "type": "blank", "question": "Not only ___ he lie, but he also ran away.", "answer": "did", "hint": "Not only + auxiliaire + sujet." },
+   { "type": "blank", "question": "Hardly ___ we arrived when it started to rain.", "answer": "had", "hint": "Hardly had + sujet + participe passé." }
+      ]
+    },
+    {
+      level: "C1",
+      order: 6,
+      title: "Connotations et nuance lexicale",
+      explanation: "Les mots proches ne sont pas interchangeables : slim (flatteur), thin (neutre), skinny (péjoratif). Petite (cute) vs tiny (technique), stubborn (négatif) vs determined (positif). Le bon registre dépend du contexte et de l'intention.",
+      examples: [
+   "She is slim. (compliment) — Elle est svelte.",
+   "He is stubborn. (critique) — Il est têtu.",
+   "The plan is risky. (neutre) / reckless. (blâme) — Le plan est risqué. / téméraire.",
+   "The room was tiny but cosy. — La pièce était minuscule mais douillette."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "Pour dire « mince » avec gentillesse : ", "options": ["skinny", "slim", "bony", "scrawny"], "answer": "slim", "hint": "Slim est le terme flatteur." },
+   { "type": "blank", "question": "Positif : determined / Négatif : ___", "answer": "stubborn", "hint": "Stubborn = têtu, péjoratif." },
+   { "type": "mcq", "question": "« Economical » a une connotation…", "options": ["négative", "positive", "agressive", "poétique"], "answer": "positive", "hint": "Économe = qualifié positivement ; « stingy » = radin, négatif." }
+      ]
+    },
+    {
+      level: "C1",
+      order: 7,
+      title: "Vocabulaire académique et spécialisé",
+      explanation: "L'anglais académique préfère les verbes latins et les structures impersonnelles : demonstrate rather than show, endeavour rather than try, It is widely acknowledged that... Les connecteurs : furthermore, nonetheless, consequently, with regard to.",
+      examples: [
+   "The study demonstrates a clear correlation. — L'étude démontre une corrélation claire.",
+   "It is widely acknowledged that urbanisation is accelerating. — Il est largement admis que l'urbanisation s'accélère.",
+   "Furthermore, the data remain inconclusive. — De plus, les données restent non concluantes.",
+   "This endeavour requires stringent criteria. — Cette entreprise exige des critères stricts."
+      ],
+      exercises: [
+   { "type": "mcq", "question": "Registre académique de « show » : ", "options": ["display", "demonstrate", "point", "tell"], "answer": "demonstrate", "hint": "Demonstrate = montrer, registre savant." },
+   { "type": "blank", "question": "Synonyme académique de « try » : ___", "answer": "endeavour", "hint": "Endeavour = s'efforcer." },
+   { "type": "blank", "question": "Connecteur : « ___, the results are conclusive. » (de plus)", "answer": "Furthermore/Moreover", "hint": "Furthermore ou Moreover." }
       ]
     }
   ],
