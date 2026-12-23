@@ -172,7 +172,7 @@
     }
     const noBack = view === "dictionary" || view === "vocab" || view === "quiz";
     const backBtn = noBack ? "" : `<button class="btn btn-ico head-back" id="head-back" title="Retour">←</button>`;
-    head.innerHTML = `<div class="head-pill">${backBtn}<span class="head-title">${esc(ACTIVITY_LABELS[view] || view)}</span></div>`;
+    head.innerHTML = `<div class="head-pill${noBack ? " head-solo" : ""}">${backBtn}<span class="head-title">${esc(ACTIVITY_LABELS[view] || view)}</span></div>`;
     head.classList.add("show");
     const back = el("head-back");
     if (back) {

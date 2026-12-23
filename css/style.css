@@ -2605,6 +2605,10 @@ body[data-view="onboarding"] .view {
   padding: 5px 18px 5px 5px;
 }
 
+.head-pill.head-solo {
+  padding: 5px 18px;
+}
+
 .head-pill .head-back {
   width: 36px;
   height: 36px;
