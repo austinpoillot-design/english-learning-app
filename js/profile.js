@@ -68,6 +68,9 @@ window.Profile = (function () {
       <div class="pf-card">
         <h4>${window.icon("progress")} Niveau</h4>
         <div id="profile-level" class="level-picker"></div>
+        <div class="row-center" style="margin-top:10px">
+          <button class="btn" id="pf-level-test">🎯 Calibrer mon niveau (test)</button>
+        </div>
       </div>
 
       <div class="pf-card">
@@ -302,14 +305,12 @@ window.Profile = (function () {
 
   function renderLevelPicker(current) {
     const wrap = el("profile-level");
-    wrap.innerHTML =
-      window.CONTENT.levels
-        .map(
-          (l) =>
-            `<button class="level-pill ${l.id === current ? "active" : ""}" data-level="${l.id}" style="--level-color:${l.color}" title="${l.name}">${l.id}</button>`
-        )
-        .join("") +
-      `<div class="row-center" style="margin-top:10px"><button class="btn pl-launch">🎯 Calibrer mon niveau (test)</button></div>`;
+    wrap.innerHTML = window.CONTENT.levels
+      .map(
+        (l) =>
+          `<button class="level-pill ${l.id === current ? "active" : ""}" data-level="${l.id}" style="--level-color:${l.color}" title="${l.name}">${l.id}</button>`
+      )
+      .join("");
     wrap.querySelectorAll(".level-pill").forEach((btn) =>
       btn.addEventListener("click", () => {
         window.Storage.setLevel(btn.dataset.level);
@@ -317,16 +318,19 @@ window.Profile = (function () {
         window.App.refreshHeader();
       })
     );
-    wrap.querySelectorAll(".pl-launch").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        wrap.innerHTML = `<div id="pf-test"></div>`;
+    const testBtn = el("pf-level-test");
+    if (testBtn) {
+      testBtn.style.display = "";
+      testBtn.addEventListener("click", () => {
+        testBtn.style.display = "none";
+        wrap.innerHTML = "";
         window.Placement.start(wrap, (lvl) => {
           window.Storage.setLevel(lvl);
           window.App.refreshHeader();
           start();
         }, { doneLabel: "Appliquer ce niveau" });
-      })
-    );
+      });
+    }
   }
 
   function openAvatarPicker(current) {
