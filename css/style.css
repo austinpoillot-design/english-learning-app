@@ -682,6 +682,28 @@ button.card:hover {
   margin: 3px 0;
 }
 
+.ob-test-card {
+  margin: 14px 0;
+}
+
+.ob-q {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 14px 0 18px;
+}
+
+.ob-result {
+  font-family: var(--font-display, Anton), sans-serif;
+  font-size: 44px;
+  letter-spacing: 0.02em;
+  margin: 6px 0;
+}
+
+.option.selected {
+  border-color: var(--accent, #2438B8);
+  box-shadow: 0 0 0 2px var(--accent, #2438B8) inset;
+}
+
 .question {
   margin: 14px 0 6px;
   line-height: 1.5;
