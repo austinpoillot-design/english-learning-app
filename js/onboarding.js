@@ -33,48 +33,7 @@ window.Onboarding = (function () {
     { id: "C1", desc: "Je veux perfectionner ma nuance" }
   ];
 
-  const PLACEMENT = {
-    start: 2,
-    maxAsked: 10,
-    questions: [
-      { q: "___ your name?", options: ["What's", "What", "How's"], answer: "What's" },
-      { q: "They ___ my friends.", options: ["is", "am", "are"], answer: "are" },
-      { q: "Yesterday, I ___ to the cinema.", options: ["go", "went", "gone"], answer: "went" },
-      { q: "How ___ sugar do you want?", options: ["much", "many", "lot"], answer: "much" },
-      { q: "I have lived here ___ 2019.", options: ["since", "for", "during"], answer: "since" },
-      { q: "If it rains, we ___ inside.", options: ["stay", "will stay", "stayed"], answer: "will stay" },
-      { q: "The book ___ I read was great.", options: ["who", "which", "where"], answer: "which" },
-      { q: "If I ___ earlier, I wouldn't have missed the train.", options: ["left", "had left", "would leave"], answer: "had left" },
-      { q: "The report ___ by the committee last week.", options: ["approved", "was approved", "has approved"], answer: "was approved" },
-      { q: "I look forward ___ from you.", options: ["to hearing", "hearing", "to hear"], answer: "to hearing" },
-      { q: "Rarely ___ such dedication.", options: ["I have seen", "have I seen", "I saw"], answer: "have I seen" },
-      { q: "The scheme was ambitious; its execution, ___, was flawed.", options: ["moreover", "however", "although"], answer: "however" }
-    ],
-    results: {
-      A1: "On commence par les bases — en douceur.",
-      A2: "Les bases sont là. On attaque le quotidien.",
-      B1: "Bon niveau ! On approfondit les structures.",
-      B2: "Solide. On travaille le style et la nuance.",
-      C1: "Excellent. Place à la finesse : emphase, registres, nuance."
-    }
-  };
-
-  let test = null;
-
-  function startTest() {
-    test = { phase: "intro", pos: PLACEMENT.start, asked: 0, lastIdx: -1 };
-  }
-
-  function testLevel(pos) {
-    return pos < 2.4 ? "A1" : pos < 4.8 ? "A2" : pos < 7.2 ? "B1" : pos < 9.6 ? "B2" : "C1";
-  }
-
-  function nextQuestionIndex() {
-    let idx = Math.max(0, Math.min(11, Math.round(test.pos)));
-    if (idx === test.lastIdx) idx = idx > 0 ? idx - 1 : idx + 1;
-    test.lastIdx = idx;
-    return idx;
-  }
+  let levelStep = "intro";
 
   function el(id) {
     return document.getElementById(id);
@@ -94,7 +53,7 @@ window.Onboarding = (function () {
       level: window.Storage.load().level || "A1"
     });
     step = 0;
-    test = null;
+    levelStep = "intro";
     render();
   }
 
@@ -118,7 +77,7 @@ window.Onboarding = (function () {
     const prev = el("ob-prev");
     if (prev) prev.addEventListener("click", () => { step--; render(); });
 
-    if (step === 4 && test && test.phase !== "manual") {
+    if (step === 4 && levelStep !== "manual") {
       el("ob-next").style.display = "none";
       if (prev) prev.style.display = "none";
       el("ob-skip").textContent = "Passer le test";
@@ -131,9 +90,7 @@ window.Onboarding = (function () {
 
   function title() {
     if (step === 4) {
-      if (!test || test.phase === "intro" || test.phase === "q") return "On calibre ton niveau";
-      if (test.phase === "result") return "Ton point de départ";
-      return "Évalue ton niveau actuel";
+      return levelStep === "manual" ? "Évalue ton niveau actuel" : "On calibre ton niveau";
     }
     return [
       "Bienvenue ! Choisis ton avatar",
@@ -195,9 +152,7 @@ window.Onboarding = (function () {
         })
       );
     } else {
-      if (!test) startTest();
-
-      if (test.phase === "intro") {
+      if (levelStep === "intro") {
         body.innerHTML = `
           <p class="muted">Quelques questions, 2 minutes, pas de score et pas de stress. On ajuste automatiquement : trop facile ou trop dur, le test s'adapte.</p>
           <div class="card center ob-test-card">
@@ -211,9 +166,9 @@ window.Onboarding = (function () {
           <div class="row-center" style="margin-top:8px">
             <button class="btn link" id="ob-test-manual">Je préfère choisir moi-même</button>
           </div>`;
-        el("ob-test-start").addEventListener("click", () => { test.phase = "q"; renderBody(); });
-        el("ob-test-manual").addEventListener("click", () => { test.phase = "manual"; render(); });
-      } else if (test.phase === "manual") {
+        el("ob-test-start").addEventListener("click", () => { levelStep = "test"; renderBody(); });
+        el("ob-test-manual").addEventListener("click", () => { levelStep = "manual"; render(); });
+      } else if (levelStep === "manual") {
         body.innerHTML = `
           <p class="muted">Sois honnête : on ajustera automatiquement selon tes résultats.</p>
           <div class="ob-grid ob-rows">
@@ -226,50 +181,10 @@ window.Onboarding = (function () {
         body.querySelectorAll(".sel-card").forEach((b) =>
           b.addEventListener("click", () => { draft.level = b.dataset.v; renderBody(); })
         );
-      } else if (test.phase === "q") {
-        const idx = nextQuestionIndex();
-        const q = PLACEMENT.questions[idx];
-        body.innerHTML = `
-          <div class="progress-line slim"><div class="progress-fill" style="width:${(test.asked / PLACEMENT.maxAsked) * 100}%"></div></div>
-          <p class="muted small">Question ${test.asked + 1} · ${test.asked + 1}/${PLACEMENT.maxAsked}</p>
-          <p class="ob-q">${esc(q.q)}</p>
-          <div class="options">
-            ${q.options.map((o) => `<button class="btn option" data-o="${esc(o)}">${esc(o)}</button>`).join("")}
-          </div>`;
-        body.querySelectorAll(".option").forEach((btn) =>
-          btn.addEventListener("click", () => {
-            body.querySelectorAll(".option").forEach((b) => { b.disabled = true; b.classList.remove("selected"); });
-            btn.classList.add("selected");
-            const ok = btn.dataset.o === q.answer;
-            setTimeout(() => {
-              test.asked++;
-              test.pos = Math.max(0, Math.min(11, test.pos + (ok ? 1.3 : -1.3)));
-              const finished =
-                test.asked >= PLACEMENT.maxAsked ||
-                (test.asked >= 6 && (test.pos >= 11 || test.pos <= 0.45));
-              if (finished) {
-                test.phase = "result";
-                test.result = testLevel(test.pos);
-                render();
-              } else {
-                renderBody();
-              }
-            }, 320);
-          })
-        );
       } else {
-        body.innerHTML = `
-          <div class="card center ob-test-card">
-            <p class="muted small">D'après tes réponses :</p>
-            <p class="ob-result">${test.result}</p>
-            <p class="muted">${PLACEMENT.results[test.result]}</p>
-            <p class="muted small" style="margin-top:8px">Modifiable à tout moment dans le profil.</p>
-          </div>
-          <div class="row-center" style="margin-top:14px">
-            <button class="btn primary" id="ob-test-go">C'est parti ✨</button>
-          </div>`;
-        el("ob-test-go").addEventListener("click", () => {
-          draft.level = test.result;
+        body.innerHTML = `<div id="ob-test"></div>`;
+        window.Placement.start(el("ob-test"), (lvl) => {
+          draft.level = lvl;
           finish();
         });
       }
@@ -302,7 +217,7 @@ window.Onboarding = (function () {
       return;
     }
     step++;
-    if (step === 4) startTest();
+    if (step === 4) levelStep = "intro";
     render();
   }
 

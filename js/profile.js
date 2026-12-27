@@ -301,17 +301,30 @@ window.Profile = (function () {
   }
 
   function renderLevelPicker(current) {
-    el("profile-level").innerHTML = window.CONTENT.levels
-      .map(
-        (l) =>
-          `<button class="level-pill ${l.id === current ? "active" : ""}" data-level="${l.id}" style="--level-color:${l.color}" title="${l.name}">${l.id}</button>`
-      )
-      .join("");
-    el("profile-level").querySelectorAll(".level-pill").forEach((btn) =>
+    const wrap = el("profile-level");
+    wrap.innerHTML =
+      window.CONTENT.levels
+        .map(
+          (l) =>
+            `<button class="level-pill ${l.id === current ? "active" : ""}" data-level="${l.id}" style="--level-color:${l.color}" title="${l.name}">${l.id}</button>`
+        )
+        .join("") +
+      `<div class="row-center" style="margin-top:10px"><button class="btn pl-launch">🎯 Calibrer mon niveau (test)</button></div>`;
+    wrap.querySelectorAll(".level-pill").forEach((btn) =>
       btn.addEventListener("click", () => {
         window.Storage.setLevel(btn.dataset.level);
         start();
         window.App.refreshHeader();
+      })
+    );
+    wrap.querySelectorAll(".pl-launch").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        wrap.innerHTML = `<div id="pf-test"></div>`;
+        window.Placement.start(wrap, (lvl) => {
+          window.Storage.setLevel(lvl);
+          window.App.refreshHeader();
+          start();
+        }, { doneLabel: "Appliquer ce niveau" });
       })
     );
   }
