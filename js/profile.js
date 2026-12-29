@@ -250,22 +250,16 @@ window.Profile = (function () {
   function pathHtml(s) {
     const level = s.level;
     const lessons = window.CONTENT.grammar.filter((l) => l.level === level);
-    const units = (window.CONTENT.units && window.CONTENT.units[level]) || [];
+    if (!lessons.length) {
+      return `<p class="muted small">Le cours de ce niveau est en préparation 🛠 — les autres modules restent disponibles.</p>`;
+    }
     const prog = window.Storage.getProgress();
     const doneLessons = lessons.filter((l) => prog.lessons[level + ":" + l.order]).length;
     const pct = lessons.length ? Math.round((doneLessons / lessons.length) * 100) : 0;
-    const unitRows = units
-      .map((u, i) => {
-        const rec = prog.units[level + ":" + i];
-        const done = u.lessons.filter((o) => prog.lessons[level + ":" + o]).length;
-        return `<p class="muted small path-line">${rec ? "✅" : done ? "🔓" : "·"} Unité ${i + 1} — ${esc(u.title)} ${rec ? `(${rec.pct}%)` : `(${done}/${u.lessons.length})`}</p>`;
-      })
-      .join("");
     const exam = prog.exams[level];
     return `
       <div class="progress-line slim"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <p class="muted small">${doneLessons}/${lessons.length} leçons terminées${exam ? ` · Examen : ${exam.pct}% ${exam.pct >= 80 ? "✓" : ""}` : ""}</p>
-      ${unitRows}
+      <p class="muted small">${doneLessons}/${lessons.length} points terminés${exam ? ` · Bilan : ${exam.pct}% ${exam.pct >= 80 ? "✓" : ""}` : ""}</p>
       <p class="muted small" style="margin-top:6px">Le parcours est libre : tout reste accessible, la progression est juste là pour te guider.</p>`;
   }
 

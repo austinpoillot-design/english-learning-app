@@ -3510,3 +3510,47 @@ body[data-view="reading"] .exercise.card {
   outline: none;
   border-color: #C4324B;
 }
+
+.gr-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+
+.gr-table th,
+.gr-table td {
+  border: 1px solid #d9d2c2;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.gr-table th {
+  background: #efe8d8;
+}
+
+.gr-steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.gr-step {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #efe8d8;
+  font-size: 0.75rem;
+  color: #161616;
+}
+
+.gr-step.on {
+  background: #2438B8;
+  color: #F7F1E5;
+}
+
+.gr-discovery {
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.6;
+}

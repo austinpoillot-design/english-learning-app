@@ -86,7 +86,28 @@ window.Auth = (function () {
     el("user-pseudo").textContent = getPseudo();
   }
 
+  function maintenanceLocked() {
+    const m = window.MAINTENANCE;
+    if (!m || !m.on) return false;
+    return (getEmail() || "").toLowerCase() !== String(m.email).toLowerCase();
+  }
+
+  function renderMaintenance() {
+    const root = el("auth-root");
+    root.innerHTML = `
+      <div class="auth-card">
+        <div class="auth-badge">🛠️</div>
+        <h1 class="auth-title">Maintenance</h1>
+        <p class="auth-sub">Learn English est en cours de maintenance. L'app revient très bientôt, encore plus complète !</p>
+        <p class="muted small">Merci de ta patience 💛</p>
+      </div>`;
+  }
+
   function renderAuthScreen(mode) {
+    if (maintenanceLocked()) {
+      renderMaintenance();
+      return;
+    }
     const root = el("auth-root");
     const isSignup = mode !== "login";
     root.innerHTML = `

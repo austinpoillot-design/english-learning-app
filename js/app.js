@@ -192,7 +192,27 @@
     if (heroHtml) viewEl.insertAdjacentHTML("afterbegin", heroHtml);
   }
 
+  function maintenanceOn() {
+    const m = window.MAINTENANCE;
+    if (!m || !m.on) return false;
+    return (window.Auth.getEmail() || "").toLowerCase() !== String(m.email).toLowerCase();
+  }
+
+  function renderMaintenance() {
+    el("view").innerHTML = `
+      <div class="card center" style="margin-top:26px">
+        <p class="big">🛠️</p>
+        <h3>Maintenance en cours</h3>
+        <p class="muted">L'app fait peau neuve : le cours est en pleine refonte. Reviens très bientôt — ça va valoir le coup !</p>
+      </div>`;
+  }
+
   function go(view) {
+    if (maintenanceOn()) {
+      renderMaintenance();
+      window.scrollTo(0, 0);
+      return;
+    }
     closeSheet();
     const nav = el("nav");
     nav.dataset.view = view;
@@ -332,10 +352,18 @@
   function pathCard(s) {
     const level = s.level;
     const lessons = window.CONTENT.grammar.filter((l) => l.level === level);
-    const units = (window.CONTENT.units && window.CONTENT.units[level]) || [];
+    if (!lessons.length) {
+      return `
+      <div class="card path-card">
+        <div class="row-between">
+          <h4>📖 Parcours ${level}</h4>
+          <span class="unit-badge">🛠 En préparation</span>
+        </div>
+        <p class="muted small">Le cours de ce niveau arrive bientôt. Les outils restent disponibles en attendant !</p>
+      </div>`;
+    }
     const prog = window.Storage.getProgress();
     const doneLessons = lessons.filter((l) => prog.lessons[level + ":" + l.order]).length;
-    const doneUnits = units.filter((u, i) => prog.units[level + ":" + i]).length;
     const exam = prog.exams[level];
     const pct = lessons.length ? Math.round((doneLessons / lessons.length) * 100) : 0;
     const next = lessons.find((l) => !prog.lessons[level + ":" + l.order]);
@@ -343,7 +371,7 @@
       <div class="card path-card">
         <div class="row-between">
           <h4>📖 Parcours ${level}</h4>
-          <span class="unit-badge ${exam && exam.pct >= 80 ? "ok" : ""}">${exam && exam.pct >= 80 ? "✓ Examen validé" : doneUnits + "/" + units.length + " unités"}</span>
+          <span class="unit-badge ${exam && exam.pct >= 80 ? "ok" : ""}">${exam && exam.pct >= 80 ? "✓ Examen validé" : doneLessons + "/" + lessons.length + " points"}</span>
         </div>
         <div class="progress-line slim"><div class="progress-fill" style="width:${pct}%"></div></div>
         <p class="muted small">${doneLessons}/${lessons.length} leçons · ${next ? `prochaine : ${next.title}` : "toutes les leçons terminées, bravo !"}</p>

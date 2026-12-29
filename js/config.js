@@ -5,6 +5,13 @@ window.SUPABASE_CONFIG = {
   anonKey: "sb_publishable_KcTG37poTLO-n9j9FR9Y_A_Pl7mCFRs"
 };
 
+// Maintenance : mets on: false pour rouvrir l'app à tout le monde.
+// L'email listé passe toujours ; tous les autres comptes (et visiteurs) voient l'écran de maintenance.
+window.MAINTENANCE = {
+  on: true,
+  email: "austin.poillot@icloud.com"
+};
+
 // Blague de Pip : pop-up affiché UNE fois à la connexion du compte ciblé.
 // Mets l'email exact du compte (insensible à la casse) et le message.
 // Laisse email vide ("" ) pour désactiver.
