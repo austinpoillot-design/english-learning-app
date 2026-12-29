@@ -132,8 +132,11 @@ window.Grammar = (function () {
           ${l.discovery.prompt ? `<p class="muted">${esc(l.discovery.prompt)}</p>` : ""}
         </div>
         <div class="row-center" style="margin-top:12px">
+          <button class="btn" id="gr-prev">← Retour</button>
           <button class="btn primary" id="gr-next">Continuer →</button>
         </div>`);
+      if (phase === 0) el("gr-prev").addEventListener("click", renderList);
+      else el("gr-prev").addEventListener("click", () => { phase--; renderPhase(); });
       el("gr-next").addEventListener("click", () => { phase = 1; renderPhase(); });
     } else if (phase === 1) {
       const tables = l.tables
@@ -151,8 +154,10 @@ window.Grammar = (function () {
           ${tables}
         </div>
         <div class="row-center" style="margin-top:12px">
+          <button class="btn" id="gr-prev">← Retour</button>
           <button class="btn primary" id="gr-next">Continuer →</button>
         </div>`);
+      el("gr-prev").addEventListener("click", () => { phase--; renderPhase(); });
       el("gr-next").addEventListener("click", () => { phase = 2; renderPhase(); });
     } else if (phase === 2) {
       chrome(`
@@ -164,14 +169,20 @@ window.Grammar = (function () {
           </div>
         </div>
         <div class="row-center" style="margin-top:12px">
+          <button class="btn" id="gr-prev">← Retour</button>
           <button class="btn primary" id="gr-next">Continuer →</button>
         </div>`);
+      el("gr-prev").addEventListener("click", () => { phase--; renderPhase(); });
       el("gr-next").addEventListener("click", () => { phase = 3; renderPhase(); });
     } else if (phase === 3) {
       chrome(`
+        <div class="row-center" style="margin-bottom:8px">
+          <button class="btn" id="gr-prev">← Retour à la leçon</button>
+        </div>
         <p class="muted small">Réponds à chaque exercice, puis passe au quiz.</p>
         <div id="gr-exercises"></div>
         <div id="gr-result"></div>`);
+      el("gr-prev").addEventListener("click", () => { phase = 2; renderPhase(); });
       const exArea = el("gr-exercises");
       l.exercises.forEach((ex, i) => {
         const wrapper = document.createElement("div");
@@ -228,7 +239,11 @@ window.Grammar = (function () {
     let qi = 0;
     let score = 0;
 
-    chrome(`<div id="gr-quiz"></div>`);
+    chrome(`<div class="row-center" style="margin-bottom:8px">
+        <button class="btn" id="gr-prev">← Retour aux exercices</button>
+      </div>
+      <div id="gr-quiz"></div>`);
+    el("gr-prev").addEventListener("click", () => { phase = 3; renderPhase(); });
     const area = el("gr-quiz");
     renderQ();
 
@@ -299,6 +314,7 @@ window.Grammar = (function () {
     function renderQ() {
       const q = qs[qi];
       el("view").innerHTML = `
+        <button class="btn link" id="gr-bback">← Retour au parcours</button>
         <div class="progress-line"><div class="progress-fill" style="width:${(qi / qs.length) * 100}%"></div></div>
         <p class="muted small">🎓 Bilan ${currentLevel} — Question ${qi + 1}/${qs.length} · Score : ${score}</p>
         <h3 class="question">${esc(q.question)}</h3>
@@ -306,6 +322,7 @@ window.Grammar = (function () {
           ${q.options.map((o) => `<button class="btn option" data-answer="${esc(o)}">${esc(o)}</button>`).join("")}
         </div>
         <div id="gr-bfeedback"></div>`;
+      el("gr-bback").addEventListener("click", renderList);
       document.querySelectorAll(".option").forEach((btn) =>
         btn.addEventListener("click", () => {
           const ok = btn.dataset.answer === q.answer;

@@ -169,16 +169,46 @@ window.CONTENT = {
               "I'm not"
             ],
             [
-              "he, she, it",
+              "you",
+              "are",
+              "you're",
+              "you aren't"
+            ],
+            [
+              "he",
               "is",
               "he's",
               "he isn't"
             ],
             [
-              "you, we, they",
+              "she",
+              "is",
+              "she's",
+              "she isn't"
+            ],
+            [
+              "it",
+              "is",
+              "it's",
+              "it isn't"
+            ],
+            [
+              "we",
+              "are",
+              "we're",
+              "we aren't"
+            ],
+            [
+              "you (pluriel)",
               "are",
               "you're",
               "you aren't"
+            ],
+            [
+              "they",
+              "are",
+              "they're",
+              "they aren't"
             ]
           ]
         }
