@@ -40,3 +40,4 @@ js/data/content.js    Contenu pédagogique par niveau CECRL
 ## Ajouter du contenu
 
 Tout le contenu pédagogique vit dans `js/data/content.js` : vocabulaire (`vocabulary`), leçons et exercices (`grammar`), questions (`quiz`), phrases d'écoute (`listening`). Il suffit d'ajouter des entrées avec le champ `level` correspondant (A1–C1).
+ 
