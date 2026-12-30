@@ -8,7 +8,7 @@ window.SUPABASE_CONFIG = {
 // Maintenance : mets on: false pour rouvrir l'app à tout le monde.
 // L'email listé passe toujours ; tous les autres comptes (et visiteurs) voient l'écran de maintenance.
 window.MAINTENANCE = {
-  on: true,
+  on: false,
   email: "austin.poillot@icloud.com"
 };
 
