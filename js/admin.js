@@ -31,7 +31,7 @@ window.Admin = (function () {
             <button type="submit" class="adm-btn full">Se connecter</button>
             <p class="adm-msg err" id="adm-login-err" style="display:none"></p>
           </form>
-          <p class="adm-desc" style="margin:14px 0 0">Pas encore de compte ? <a href="index.html">Crée-le sur l'app</a> — seul ${esc(ADMIN_EMAIL)} peut entrer ici.</p>
+          <p class="adm-desc" style="margin:14px 0 0">Pas encore de compte ? <a href="index.html">Crée-le sur l'app</a>. Accès strictement réservé au compte admin.</p>
         `)}
       </div>`;
 
