@@ -54,7 +54,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
   const authHeader = req.headers.get("Authorization") || "";
   const serviceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const isCron = serviceRole !== "" && authHeader === `Bearer ${serviceRole}`;
+  const vapidPrivate = Deno.env.get("VAPID_PRIVATE_KEY") || "";
+  const isCron =
+    (serviceRole !== "" && authHeader === `Bearer ${serviceRole}`) ||
+    (vapidPrivate !== "" && authHeader === `Bearer ${vapidPrivate}`);
 
   let isAdmin = false;
   if (!isCron) {
