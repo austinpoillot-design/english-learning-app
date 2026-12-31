@@ -20,3 +20,9 @@ drop policy if exists "admin_insert_progress" on public.progress;
 create policy "admin_insert_progress" on public.progress
   for insert
   with check (auth.jwt() ->> 'email' = 'austin.poillot@icloud.com');
+
+-- Nécessaire pour le bouton 🗑️ Supprimer le compte
+drop policy if exists "admin_delete_progress" on public.progress;
+create policy "admin_delete_progress" on public.progress
+  for delete
+  using (auth.jwt() ->> 'email' = 'austin.poillot@icloud.com');

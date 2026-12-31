@@ -903,6 +903,43 @@ create policy "admin_write_progress" on public.progress
     return { 5: 30, 10: 60, 20: 120, 30: 200 }[minutes] || 60;
   }
 
+  function bindAccountTools(uid, name) {
+    const rn = document.getElementById("adm-rename");
+    if (rn) rn.addEventListener("click", async () => {
+      const np = prompt("Nouveau pseudo pour « " + name + " » :", name);
+      if (!np || np.trim() === "" || np.trim() === name) return;
+      rn.disabled = true;
+      const { data, error } = await client.from("progress").select("data").eq("user_id", uid).maybeSingle();
+      if (error || !data) {
+        alert("Lecture impossible : " + ((error && error.message) || "?"));
+        rn.disabled = false;
+        return;
+      }
+      const d = data.data || {};
+      d.pseudo = np.trim();
+      if (d.profile && typeof d.profile === "object") d.profile.pseudo = np.trim();
+      const { error: err2 } = await client.from("progress").upsert({ user_id: uid, data: d, updated_at: new Date().toISOString() });
+      if (err2) {
+        alert("Échec : " + (err2.message || "?"));
+        rn.disabled = false;
+      } else {
+        renderAccountsTab();
+      }
+    });
+    const del = document.getElementById("adm-delete-account");
+    if (del) del.addEventListener("click", async () => {
+      if (!confirm("Supprimer DÉFINITIVEMENT le compte de « " + name + " » ?\n(Sa progression cloud sera effacée. Action irréversible.)")) return;
+      del.disabled = true;
+      const { error } = await client.from("progress").delete().eq("user_id", uid);
+      if (error) {
+        alert("Échec : " + (error.message || "?"));
+        del.disabled = false;
+      } else {
+        renderAccountsTab();
+      }
+    });
+  }
+
   function renderStudentDetail(uid) {
     const u = accountsRows.find((x) => x.uid === uid);
     if (!u) {
@@ -968,11 +1005,16 @@ create policy "admin_write_progress" on public.progress
         ? u.mistakes.map((m) => `<p class="adm-desc" style="margin:4px 0"><span class="adm-badge">${esc((m && m.t) || "?")}</span> ${esc((m && m.d) || "?")} <span class="muted small">${esc(fmtDay((m && m.at) || ""))}</span></p>`).join("")
         : '<p class="adm-desc">Aucune erreur enregistrée. 🎉</p>'))}
 
+      <p style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="adm-mini" id="adm-rename">✏️ Renommer le pseudo</button>
+        <button class="adm-mini danger" id="adm-delete-account">🗑️ Supprimer le compte</button>
+      </p>
       <p><button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || "Élève")}">♻️ Réinitialiser la progression de cet élève</button></p>
     `;
 
     const backBtn = document.getElementById("adm-back-accounts");
     if (backBtn) backBtn.addEventListener("click", () => renderAccountsTab());
+    bindAccountTools(u.uid, u.pseudo || "Élève");
     bindResetButtons(root());
   }
 
