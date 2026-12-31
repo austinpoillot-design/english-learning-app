@@ -1352,6 +1352,146 @@ create policy "admin_write_progress" on public.progress
     }
   }
 
+  // ============ ANNONCES PUSH ============
+
+  function bytesToB64url(bytes) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  async function getVapidPublic() {
+    try {
+      const { data, error } = await client.from("app_settings").select("value").eq("key", "vapid_public").maybeSingle();
+      if (error) return null;
+      const v = data && data.value;
+      return typeof v === "string" && v.length > 10 ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function saveVapidPublic(pub) {
+    const { error } = await client.from("app_settings").upsert({ key: "vapid_public", value: pub });
+    if (error) throw new Error(error.message || "enregistrement impossible");
+  }
+
+  async function generateVapidKeys() {
+    const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const rawPub = new Uint8Array(await crypto.subtle.exportKey("raw", kp.publicKey));
+    const jwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+    return { pub: bytesToB64url(rawPub), priv: jwk.d };
+  }
+
+  async function sendPushNotification(title, body, userId) {
+    const { data } = await client.auth.getSession();
+    const token = data && data.session && data.session.access_token;
+    if (!token) throw new Error("Non connecté.");
+    const res = await fetch(window.SUPABASE_CONFIG.url.replace(/\/$/, "") + "/functions/v1/send-push", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+      body: JSON.stringify({ title, body, user_id: userId || null }),
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || "HTTP " + res.status);
+    return j;
+  }
+
+  async function renderPushTab() {
+    root().innerHTML = `<p class="adm-desc">⏳ Chargement…</p>`;
+    const vapid = await getVapidPublic();
+    if (!vapid) {
+      root().innerHTML = card("🔔 Annonces", `
+        <p class="adm-desc">Les notifications push ne sont pas encore configurées. Les 3 étapes :</p>
+        <p class="adm-desc" style="margin:6px 0">1️⃣ Génère les clés ci-dessous (la clé privée ne s'affiche qu'UNE fois)<br />
+        2️⃣ Colle la clé privée dans Supabase → Edge Functions → secrets de « send-push » → nom : <strong>VAPID_PRIVATE_KEY</strong><br />
+        3️⃣ Déploie la fonction « send-push » (code fourni dans le fichier supabase/functions/send-push/index.ts)</p>
+        <button class="adm-btn" id="adm-vapid-gen">🔑 Générer les clés VAPID</button>
+        <div id="adm-vapid-out"></div>`);
+      const gen = document.getElementById("adm-vapid-gen");
+      if (gen) gen.addEventListener("click", async () => {
+        gen.disabled = true;
+        gen.textContent = "Génération…";
+        try {
+          const keys = await generateVapidKeys();
+          await saveVapidPublic(keys.pub);
+          const out = document.getElementById("adm-vapid-out");
+          if (out) out.innerHTML = `
+            <p class="adm-desc" style="margin-top:10px">✓ Clé publique enregistrée dans l'app. Les élèves peuvent maintenant s'abonner.</p>
+            <p class="adm-desc" style="margin-top:8px">🔑 Clé PRIVÉE à coller dans les secrets de la fonction « send-push » (nom : VAPID_PRIVATE_KEY). Note-la aussi en lieu sûr, elle ne se réaffichera pas :</p>
+            <div class="adm-sql">${esc(keys.priv)}</div>`;
+          gen.remove();
+        } catch (e) {
+          alert("Génération impossible : " + (e.message || e));
+          gen.disabled = false;
+          gen.textContent = "🔑 Générer les clés VAPID";
+        }
+      });
+      return;
+    }
+
+    let usersList = [];
+    let subsCount = 0;
+    try {
+      const { data, error } = await client.from("progress").select("user_id, data");
+      if (!error && data) {
+        usersList = data
+          .map((r) => {
+            const d = r.data || {};
+            return { uid: r.user_id, name: d.pseudo || (d.profile && d.profile.pseudo) || (d.email ? d.email.split("@")[0] : "") || "Élève " + String(r.user_id).slice(0, 6) };
+          })
+          .sort((a, b) => a.name.localeCompare(b.name));
+      }
+    } catch (e) {}
+    try {
+      const { data, error } = await client.from("push_subscriptions").select("user_id");
+      if (!error && data) subsCount = data.length;
+    } catch (e) {}
+
+    root().innerHTML = `
+      ${card("🔔 Annonces push", `
+        <p class="adm-desc">📱 Appareils abonnés : <strong>${subsCount}</strong></p>
+        <label class="adm-field"><span>Destinataire</span>
+          <select id="push-target" class="adm-input">
+            <option value="all">📢 Tous les élèves</option>
+            ${usersList.map((u) => `<option value="${esc(u.uid)}">${esc(u.name)}</option>`).join("")}
+          </select>
+        </label>
+        <label class="adm-field"><span>Titre (optionnel)</span>
+          <input id="push-title" class="adm-input" placeholder="Learn English 🇬🇧" maxlength="80" />
+        </label>
+        <label class="adm-field"><span>Message (240 caractères max)</span>
+          <textarea id="push-body" class="adm-input" rows="3" maxlength="240" placeholder="Nouveau chapitre disponible : le passé composé ! 💪"></textarea>
+        </label>
+        <p class="adm-desc" id="push-result" style="min-height:1.2em"></p>
+        <button class="adm-btn" id="push-send">🚀 Envoyer l'annonce</button>
+      `)}
+      <p class="adm-desc">💡 Sur iPhone, seuls les élèves qui ont installé l'app sur leur écran d'accueil ET accepté les notifications les reçoivent.</p>
+    `;
+
+    const sendBtn = document.getElementById("push-send");
+    if (sendBtn) sendBtn.addEventListener("click", async () => {
+      const title = document.getElementById("push-title").value.trim() || "Learn English 🇬🇧";
+      const body = document.getElementById("push-body").value.trim();
+      const msg = document.getElementById("push-result");
+      if (!body) {
+        msg.textContent = "Écris d'abord le message.";
+        return;
+      }
+      const target = document.getElementById("push-target").value;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Envoi…";
+      try {
+        const res = await sendPushNotification(title, body, target === "all" ? null : target);
+        msg.textContent = "✓ Envoyé à " + res.sent + " appareil(s)" + (res.failed ? " (" + res.failed + " échec(s))" : "") + (res.message ? " — " + res.message : "");
+      } catch (e) {
+        msg.textContent = "Échec : " + (e.message || e);
+      }
+      sendBtn.disabled = false;
+      sendBtn.textContent = "🚀 Envoyer l'annonce";
+    });
+  }
+
   // ============ SQUELETTE + ROUTAGE ============
 
   function tabBar() {
@@ -1360,6 +1500,7 @@ create policy "admin_write_progress" on public.progress
       ["content", "📚 Contenu"],
       ["stats", "📊 Statistiques"],
       ["accounts", "👥 Comptes"],
+      ["push", "🔔 Annonces"],
       ["settings", "⚙️ Réglages"],
     ];
     return `<div class="adm-tabs">${tabs.map(([id, label]) => `<button class="adm-tab ${tab === id ? "on" : ""}" data-tab="${id}">${label}</button>`).join("")}</div>`;
@@ -1379,6 +1520,7 @@ create policy "admin_write_progress" on public.progress
     else if (tab === "settings") renderSettingsTab();
     else if (tab === "accounts") renderAccountsTab();
     else if (tab === "stats") renderStatsTab();
+    else if (tab === "push") renderPushTab();
     else renderSoon();
   }
 

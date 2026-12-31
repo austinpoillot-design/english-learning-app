@@ -124,6 +124,14 @@ window.Profile = (function () {
         </div>
       </div>
 
+      <div class="pf-card">
+        <h4>🔔 Notifications</h4>
+        <p class="muted small" style="margin:4px 0 8px">Reçois les annonces du cours sur ton téléphone (nouveaux chapitres, rappels).</p>
+        <div class="row-center" style="margin:0">
+          <button class="btn" id="pf-push">🔔 Notifications</button>
+        </div>
+      </div>
+
       ${(window.MAINTENANCE && window.MAINTENANCE.matches && window.MAINTENANCE.matches(window.Auth.getEmail())) ? `
       <div class="pf-card">
         <h4>🎛️ Dashboard admin</h4>
@@ -201,6 +209,8 @@ window.Profile = (function () {
       el("pf-pip-clear-info").textContent = "Conversation effacée ✓ — Pip repart de zéro à ta prochaine visite.";
     });
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
+    const pushBtn = el("pf-push");
+    if (pushBtn) pushBtn.addEventListener("click", () => window.Push.openFromProfile());
     el("pf-open-pass").addEventListener("click", openPasswordSheet);
     el("pf-open-devices").addEventListener("click", openDevicesSheet);
     el("pf-delete").addEventListener("click", () => {

@@ -242,6 +242,7 @@
       go(views[last] ? last : "home");
     }
     maybeShowPrank();
+    try { if (window.Push && window.Push.maybePrompt) window.Push.maybePrompt(); } catch (e) {}
   }
 
   function maybeShowPrank() {
