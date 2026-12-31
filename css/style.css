@@ -3554,3 +3554,31 @@ body[data-view="reading"] .exercise.card {
   font-style: italic;
   line-height: 1.6;
 }
+
+/* ---------- Feuilles plein écran (sécurité) ---------- */
+
+.pf-sheet {
+  justify-content: flex-start;
+  padding-top: max(20px, env(safe-area-inset-top));
+  overflow-y: auto;
+}
+
+.pf-sheet-inner {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: auto 0;
+}
+
+.pf-sheet-inner h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.pf-sheet-inner .pf-pass {
+  width: 100%;
+  box-sizing: border-box;
+}

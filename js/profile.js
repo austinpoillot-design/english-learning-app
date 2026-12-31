@@ -134,13 +134,9 @@ window.Profile = (function () {
 
       <div class="pf-card">
         <h4>${window.icon("logout")} Compte</h4>
-        <div id="pf-security-zone">
-          <input type="password" id="pf-new-pass" class="pf-pass" placeholder="Nouveau mot de passe (6 caractères min.)" autocomplete="new-password" />
-          <div class="row-center" style="margin:8px 0 0">
-            <button class="btn" id="pf-pass-save">🔒 Changer le mot de passe</button>
-            <button class="btn btn-danger-line" id="pf-other-devices">📱 Déconnecter les autres appareils</button>
-          </div>
-          <p class="muted small center" style="margin:8px 0 0" id="pf-pass-info"></p>
+        <div class="row-center" style="margin:12px 0 0">
+          <button class="btn" id="pf-open-pass">🔒 Changer le mot de passe</button>
+          <button class="btn btn-danger-line" id="pf-open-devices">📱 Déconnecter les autres appareils</button>
         </div>
         <div class="row-center" style="margin:12px 0 0">
           <button class="btn btn-danger-line" id="pf-logout">Se déconnecter</button>
@@ -205,37 +201,8 @@ window.Profile = (function () {
       el("pf-pip-clear-info").textContent = "Conversation effacée ✓ — Pip repart de zéro à ta prochaine visite.";
     });
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
-    el("pf-pass-save").addEventListener("click", async () => {
-      const pass = el("pf-new-pass").value;
-      const info = el("pf-pass-info");
-      if (pass.length < 6) {
-        info.textContent = "Mot de passe trop court (6 caractères minimum).";
-        return;
-      }
-      const btn = el("pf-pass-save");
-      btn.disabled = true;
-      btn.textContent = "Enregistrement…";
-      const res = await window.Auth.changePassword(pass);
-      btn.disabled = false;
-      btn.textContent = "🔒 Changer le mot de passe";
-      if (res.ok) {
-        el("pf-new-pass").value = "";
-        info.textContent = "✓ Mot de passe changé. Les autres appareils connectés à ton compte seront déconnectés d'ici une heure.";
-      } else {
-        info.textContent = "Échec : " + res.message;
-      }
-    });
-    el("pf-other-devices").addEventListener("click", async () => {
-      if (!confirm("Déconnecter les autres appareils connectés à ton compte ?\n(Ton appareil actuel reste connecté.)")) return;
-      const btn = el("pf-other-devices");
-      const info = el("pf-pass-info");
-      btn.disabled = true;
-      const res = await window.Auth.signOutOthers();
-      btn.disabled = false;
-      info.textContent = res.ok
-        ? "✓ Les autres appareils connectés à ton compte seront déconnectés d'ici une heure. Ton appareil reste connecté."
-        : "Échec : " + res.message;
-    });
+    el("pf-open-pass").addEventListener("click", openPasswordSheet);
+    el("pf-open-devices").addEventListener("click", openDevicesSheet);
     el("pf-delete").addEventListener("click", () => {
       const zone = el("pf-delete-zone");
       zone.hidden = !zone.hidden;
@@ -372,6 +339,94 @@ window.Profile = (function () {
         }, { doneLabel: "Appliquer ce niveau" });
       });
     }
+  }
+
+  function openSheet(html) {
+    const overlay = document.createElement("div");
+    overlay.className = "avatar-picker pf-sheet";
+    document.body.appendChild(overlay);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+    function close() {
+      document.removeEventListener("keydown", onKey);
+      overlay.classList.add("closing");
+      setTimeout(() => overlay.remove(), 180);
+      document.body.style.overflow = prevOverflow;
+    }
+    document.addEventListener("keydown", onKey);
+    overlay.innerHTML = html;
+    overlay.querySelector("[data-close]").addEventListener("click", close);
+    return { overlay, close };
+  }
+
+  function openPasswordSheet() {
+    const { overlay, close } = openSheet(`
+      <div class="pf-sheet-inner">
+        <h3>🔒 Changer le mot de passe</h3>
+        <p class="muted small center">Choisis un mot de passe que tu ne partages pas.<br />Les autres appareils connectés à ton compte seront déconnectés d'ici une heure.</p>
+        <input type="password" id="pfs-pass1" class="pf-pass" placeholder="Nouveau mot de passe (6 car. min.)" autocomplete="new-password" />
+        <input type="password" id="pfs-pass2" class="pf-pass" placeholder="Confirme le nouveau mot de passe" autocomplete="new-password" />
+        <p id="pfs-msg" class="muted small center" style="min-height:1.2em;margin:0"></p>
+        <button class="btn primary" id="pfs-save">Enregistrer</button>
+        <button class="btn" data-close>Annuler</button>
+      </div>`);
+    overlay.querySelector("#pfs-save").addEventListener("click", async () => {
+      const p1 = overlay.querySelector("#pfs-pass1").value;
+      const p2 = overlay.querySelector("#pfs-pass2").value;
+      const msg = overlay.querySelector("#pfs-msg");
+      if (p1.length < 6) {
+        msg.textContent = "Mot de passe trop court (6 caractères minimum).";
+        return;
+      }
+      if (p1 !== p2) {
+        msg.textContent = "Les deux mots de passe ne sont pas identiques. Vérifie la saisie.";
+        return;
+      }
+      const btn = overlay.querySelector("#pfs-save");
+      btn.disabled = true;
+      btn.textContent = "Enregistrement…";
+      const res = await window.Auth.changePassword(p1);
+      if (res.ok) {
+        msg.textContent = "✓ Mot de passe changé ! Les autres appareils seront déconnectés d'ici une heure.";
+        btn.textContent = "Enregistré ✓";
+        setTimeout(close, 2200);
+      } else {
+        msg.textContent = "Échec : " + res.message;
+        btn.disabled = false;
+        btn.textContent = "Enregistrer";
+      }
+    });
+    overlay.querySelector("#pfs-pass1").focus();
+  }
+
+  function openDevicesSheet() {
+    const { overlay, close } = openSheet(`
+      <div class="pf-sheet-inner">
+        <h3>📱 Déconnecter les autres appareils</h3>
+        <p class="muted small center">Tous les autres appareils connectés à ton compte seront déconnectés d'ici une heure.<br /><strong>Ton appareil actuel reste connecté.</strong></p>
+        <p id="pfs-msg2" class="muted small center" style="min-height:1.2em;margin:0"></p>
+        <button class="btn danger" id="pfs-confirm">Déconnecter les autres appareils</button>
+        <button class="btn" data-close>Annuler</button>
+      </div>`);
+    overlay.querySelector("#pfs-confirm").addEventListener("click", async () => {
+      const btn = overlay.querySelector("#pfs-confirm");
+      const msg = overlay.querySelector("#pfs-msg2");
+      btn.disabled = true;
+      btn.textContent = "Déconnexion…";
+      const res = await window.Auth.signOutOthers();
+      if (res.ok) {
+        msg.textContent = "✓ C'est fait ! Les autres appareils seront déconnectés d'ici une heure.";
+        btn.textContent = "Fait ✓";
+        setTimeout(close, 2200);
+      } else {
+        msg.textContent = "Échec : " + res.message;
+        btn.disabled = false;
+        btn.textContent = "Déconnecter les autres appareils";
+      }
+    });
   }
 
   function openAvatarPicker(current) {
