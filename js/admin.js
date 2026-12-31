@@ -937,6 +937,240 @@ create policy "admin_write_progress" on public.progress
     });
   }
 
+  // ============ STATISTIQUES ============
+
+  const CHART_COLORS = ["#2438B8", "#C4324B", "#E8A13D", "#3E8E5A", "#8A5BB8", "#6b6455", "#2FA3B8", "#D96AA7"];
+  let statCharts = [];
+
+  function loadChartJs() {
+    return new Promise((res, rej) => {
+      if (window.Chart) return res();
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
+      s.onload = () => res();
+      s.onerror = () => rej(new Error("Impossible de charger les graphiques"));
+      document.head.appendChild(s);
+    });
+  }
+
+  function destroyStatCharts() {
+    statCharts.forEach((c) => { try { c.destroy(); } catch (e) {} });
+    statCharts = [];
+  }
+
+  function pctOf(part, total) { return total > 0 ? Math.round((part / total) * 100) : 0; }
+
+  function moduleLabel(m) {
+    return { quiz: "Quiz", flashcards: "Cartes", grammar: "Grammaire", listening: "Écoute", reading: "Lecture", dictation: "Dictée" }[m] || m;
+  }
+
+  function fmtDay(iso) {
+    try { return new Date(iso).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }); } catch (e) { return "?"; }
+  }
+
+  function pctTooltip(ctx) {
+    const data = (ctx.dataset && ctx.dataset.data) || [];
+    const tot = data.reduce((a, b) => a + (Number(b) || 0), 0);
+    const v = Number(ctx.raw) || 0;
+    return " " + ctx.label + " : " + v + " (" + pctOf(v, tot) + "%)";
+  }
+
+  function chartCard(title, canvasId, fallbackHtml, wide) {
+    return card(title, `
+      <div class="adm-chart-box"><canvas data-chart-canvas id="${canvasId}"></canvas></div>
+      <div data-chart-fallback style="display:none">${fallbackHtml}</div>`,
+      wide ? "adm-wide" : "");
+  }
+
+  function fallbackList(entries, labelFn) {
+    const tot = entries.reduce((a, e) => a + e[1], 0);
+    if (!entries.length) return '<p class="adm-desc" style="margin:3px 0">Aucune donnée pour le moment.</p>';
+    return entries.map((e) => `<p class="adm-desc" style="margin:3px 0">${esc(labelFn(e[0]))} : ${e[1]} (${pctOf(e[1], tot)}%)</p>`).join("");
+  }
+
+  async function renderStatsTab() {
+    root().innerHTML = `<p class="adm-desc">⏳ Calcul des statistiques…</p>`;
+    let rows = null;
+    let err = null;
+    try {
+      const res = await client.from("progress").select("user_id, data, updated_at");
+      if (res.error) throw res.error;
+      rows = res.data || [];
+    } catch (e) {
+      err = e;
+    }
+    if (err) {
+      root().innerHTML = card("📊 Statistiques", progressSqlHint(err));
+      return;
+    }
+
+    const users = rows.map((r) => {
+      const d = r.data || {};
+      return {
+        uid: r.user_id,
+        pseudo: d.pseudo || (d.profile && d.profile.pseudo) || (d.email ? d.email.split("@")[0] : ""),
+        level: d.level || "?",
+        xp: d.xp || 0,
+        streak: d.streak || 0,
+        stats: d.stats || {},
+        lessons: (d.progress && d.progress.lessons) || {},
+        exams: (d.progress && d.progress.exams) || {},
+        mistakes: Array.isArray(d.mistakes) ? d.mistakes : [],
+        lastActiveDay: d.lastActiveDay || "",
+        updated: r.updated_at,
+      };
+    });
+
+    const WEEK = 7 * 86400000;
+    const nowMs = Date.now();
+    const isActive = (u) => {
+      const t1 = u.updated ? Date.parse(u.updated) : 0;
+      const t2 = u.lastActiveDay ? Date.parse(u.lastActiveDay + "T12:00:00Z") : 0;
+      return Math.max(t1, t2) >= nowMs - WEEK;
+    };
+
+    const totalXp = users.reduce((a, u) => a + u.xp, 0);
+    const totalPoints = users.reduce((a, u) => a + Object.keys(u.lessons).length, 0);
+    const activeCount = users.filter(isActive).length;
+    const streakAvg = users.length ? Math.round(users.reduce((a, u) => a + (u.streak || 0), 0) / users.length) : 0;
+
+    const examsList = [];
+    users.forEach((u) => Object.entries(u.exams).forEach(([lvl, e]) => {
+      examsList.push({ level: lvl, pct: Number(e && e.pct) || 0, at: (e && e.at) || "", pseudo: u.pseudo });
+    }));
+    examsList.sort((a, b) => (a.at || "").localeCompare(b.at || ""));
+    const examsPassed = examsList.filter((e) => e.pct >= 80).length;
+    const examAvgPct = examsList.length ? Math.round(examsList.reduce((a, e) => a + e.pct, 0) / examsList.length) : null;
+
+    const pointsByLevel = {};
+    users.forEach((u) => Object.keys(u.lessons).forEach((k) => {
+      const lvl = String(k).split(":")[0] || "?";
+      pointsByLevel[lvl] = (pointsByLevel[lvl] || 0) + 1;
+    }));
+    const levelOrder = LEVELS.filter((l) => pointsByLevel[l]).concat(Object.keys(pointsByLevel).filter((l) => LEVELS.indexOf(l) === -1));
+
+    const actAgg = {};
+    users.forEach((u) => Object.entries(u.stats).forEach(([m, n]) => { if (n) actAgg[m] = (actAgg[m] || 0) + n; }));
+    const actEntries = Object.entries(actAgg).sort((a, b) => b[1] - a[1]);
+
+    const mistTypeAgg = {};
+    const mistDetailAgg = {};
+    users.forEach((u) => u.mistakes.forEach((m) => {
+      if (!m) return;
+      const t = m.t || "?";
+      mistTypeAgg[t] = (mistTypeAgg[t] || 0) + 1;
+      const d = m.d ? String(m.d) : "?";
+      mistDetailAgg[d] = (mistDetailAgg[d] || 0) + 1;
+    }));
+    const mistTypeEntries = Object.entries(mistTypeAgg).sort((a, b) => b[1] - a[1]);
+    const topDetails = Object.entries(mistDetailAgg).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const totalMistakes = mistTypeEntries.reduce((a, e) => a + e[1], 0);
+
+    const kpi = (icon, val, sub) => `<div class="adm-kpi"><p class="adm-desc" style="margin:0">${icon} ${val}<br /><span class="muted small">${sub}</span></p></div>`;
+
+    root().innerHTML = `
+      ${card("📊 Vue d'ensemble", `<div class="adm-kpis">
+        ${kpi("👥", users.length, "élève(s) inscrit(s)")}
+        ${kpi("🟢", activeCount + " (" + pctOf(activeCount, users.length) + "%)", "actif(s) sur 7 jours")}
+        ${kpi("⚡", totalXp, "XP cumulés")}
+        ${kpi("✅", totalPoints, "point(s) validé(s)")}
+        ${kpi("🎓", examAvgPct === null ? "—" : examAvgPct + "%", "réussite moyenne aux bilans")}
+        ${kpi("🔥", streakAvg + " j", "streak moyen")}
+      </div>`)}
+
+      <div class="adm-charts">
+        ${chartCard("📚 Activités par module", "st-ch-acts", fallbackList(actEntries, moduleLabel))}
+        ${chartCard("📉 Erreurs par type", "st-ch-mist", fallbackList(mistTypeEntries, (t) => t))}
+        ${chartCard("📈 Taux de réussite aux bilans (%)", "st-ch-exams", examsList.length
+          ? examsList.map((e) => `<p class="adm-desc" style="margin:3px 0">${esc(e.level)} · ${esc(fmtDay(e.at))} : ${e.pct}%${e.pseudo ? " — " + esc(e.pseudo) : ""}</p>`).join("")
+          : '<p class="adm-desc" style="margin:3px 0">Aucun bilan passé pour le moment.</p>', true)}
+        ${chartCard("⚡ XP par élève", "st-ch-xp", fallbackList(users.slice().sort((a, b) => b.xp - a.xp).slice(0, 10).map((u) => [u.pseudo || "Élève", u.xp]), (x) => x))}
+      </div>
+
+      ${card("✅ Points validés par niveau", (levelOrder.length
+        ? levelOrder.map((l) => `<p class="adm-desc" style="margin:4px 0">${esc(l)} : ${pointsByLevel[l]} point(s) <span class="adm-badge">${pctOf(pointsByLevel[l], totalPoints)}%</span></p>`).join("")
+        : '<p class="adm-desc">Aucun point validé pour le moment.</p>'))}
+
+      ${card("📉 Top erreurs (détail)", (topDetails.length
+        ? topDetails.map(([d, n], i) => `<p class="adm-desc" style="margin:4px 0">${i + 1}. ${esc(d)} <span class="adm-badge">${n}x · ${pctOf(n, totalMistakes)}%</span></p>`).join("")
+        : '<p class="adm-desc">Aucune erreur enregistrée. 🎉</p>'))}
+    `;
+
+    await drawStatCharts({ actEntries, mistTypeEntries, examsList, users });
+  }
+
+  async function drawStatCharts(A) {
+    let chartOk = false;
+    try {
+      await loadChartJs();
+      chartOk = !!window.Chart;
+    } catch (e) {
+      chartOk = false;
+    }
+    if (!chartOk) {
+      root().querySelectorAll("[data-chart-canvas]").forEach((el) => { el.style.display = "none"; });
+      root().querySelectorAll("[data-chart-fallback]").forEach((el) => { el.style.display = "block"; });
+      return;
+    }
+    destroyStatCharts();
+    const mk = (id, cfg) => {
+      const el = document.getElementById(id);
+      if (el) statCharts.push(new window.Chart(el.getContext("2d"), cfg));
+    };
+    const baseOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right" }, tooltip: { callbacks: { label: pctTooltip } } } };
+
+    if (A.actEntries.length) {
+      mk("st-ch-acts", {
+        type: "doughnut",
+        data: { labels: A.actEntries.map((e) => moduleLabel(e[0])), datasets: [{ data: A.actEntries.map((e) => e[1]), backgroundColor: CHART_COLORS }] },
+        options: baseOpts,
+      });
+    }
+
+    if (A.mistTypeEntries.length) {
+      mk("st-ch-mist", {
+        type: "doughnut",
+        data: { labels: A.mistTypeEntries.map((e) => e[0]), datasets: [{ data: A.mistTypeEntries.map((e) => e[1]), backgroundColor: CHART_COLORS }] },
+        options: baseOpts,
+      });
+    }
+
+    if (A.examsList.length) {
+      mk("st-ch-exams", {
+        type: "line",
+        data: {
+          labels: A.examsList.map((e) => e.level + " · " + fmtDay(e.at)),
+          datasets: [{
+            label: "Réussite (%)",
+            data: A.examsList.map((e) => e.pct),
+            borderColor: "#2438B8",
+            backgroundColor: "rgba(36, 56, 184, 0.12)",
+            fill: true,
+            tension: 0.3,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 0, max: 100, ticks: { callback: (v) => v + "%" } } },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+
+    const topXp = A.users.slice().sort((a, b) => b.xp - a.xp).slice(0, 10).filter((u) => u.xp > 0);
+    if (topXp.length) {
+      mk("st-ch-xp", {
+        type: "bar",
+        data: {
+          labels: topXp.map((u) => u.pseudo || "Élève"),
+          datasets: [{ label: "XP", data: topXp.map((u) => u.xp), backgroundColor: "#2438B8", borderRadius: 6 }],
+        },
+        options: { responsive: true, maintainAspectRatio: false, indexAxis: "y", plugins: { legend: { display: false } } },
+      });
+    }
+  }
+
   // ============ SQUELETTE + ROUTAGE ============
 
   function tabBar() {
@@ -952,7 +1186,6 @@ create policy "admin_write_progress" on public.progress
 
   function renderSoon() {
     const map = {
-      stats: ["📊 Statistiques", "Erreurs des élèves, XP, streaks, points validés par compte. Arrive en phase 3."],
       accounts: ["👥 Comptes", "Liste des inscrits, progression, réinitialisation. Arrive en phase 3."],
     };
     const [t, d] = map[tab] || ["", ""];
@@ -964,6 +1197,7 @@ create policy "admin_write_progress" on public.progress
     else if (tab === "content") renderContentTab();
     else if (tab === "settings") renderSettingsTab();
     else if (tab === "accounts") renderAccountsTab();
+    else if (tab === "stats") renderStatsTab();
     else renderSoon();
   }
 

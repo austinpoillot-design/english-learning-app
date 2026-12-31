@@ -328,3 +328,34 @@ textarea.adm-input {
   border-radius: 5px;
   font-size: 0.82em;
 }
+
+/* ---------- Statistiques ---------- */
+
+.adm-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.adm-kpi {
+  background: #faf6ef;
+  border: 1px solid #e8e1d2;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.adm-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.adm-charts .adm-card { margin-bottom: 0; }
+
+.adm-charts .adm-wide { grid-column: 1 / -1; }
+
+.adm-chart-box {
+  position: relative;
+  height: 220px;
+}
