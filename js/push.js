@@ -193,9 +193,12 @@ window.Push = (function () {
   async function maybePrompt() {
     if (!supported() || dismissedRecently()) return;
     if (!(window.Auth && window.Auth.getUserId && window.Auth.getUserId())) return;
-    if (isIOS() && !isStandalone()) return;
     const vapid = await getVapidPublic();
     if (!vapid) return;
+    if (isIOS() && !isStandalone()) {
+      openInstallSheet();
+      return;
+    }
     if (await alreadySubscribed()) return;
     openEnableSheet();
   }

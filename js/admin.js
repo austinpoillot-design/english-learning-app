@@ -1397,6 +1397,15 @@ create policy "admin_write_progress" on public.progress
     return j;
   }
 
+  async function fetchRules() {
+    try {
+      const { data, error } = await client.from("notification_rules").select("*").order("send_time");
+      return error ? [] : data || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
   async function renderPushTab() {
     root().innerHTML = `<p class="adm-desc">⏳ Chargement…</p>`;
     const vapid = await getVapidPublic();
@@ -1448,6 +1457,8 @@ create policy "admin_write_progress" on public.progress
       if (!error && data) subsCount = data.length;
     } catch (e) {}
 
+    const rules = await fetchRules();
+
     root().innerHTML = `
       ${card("🔔 Annonces push", `
         <p class="adm-desc">📱 Appareils abonnés : <strong>${subsCount}</strong></p>
@@ -1466,8 +1477,26 @@ create policy "admin_write_progress" on public.progress
         <p class="adm-desc" id="push-result" style="min-height:1.2em"></p>
         <button class="adm-btn" id="push-send">🚀 Envoyer l'annonce</button>
       `)}
+
+      ${card("⏰ Notifications régulières", `
+        <p class="adm-desc">Envois automatiques chaque jour, personnalisés pour chaque élève (les variables {pseudo}, {xp}, {streak}, {level} sont remplacées par SES valeurs).</p>
+        <button class="adm-btn ghost" id="rule-new" style="margin-bottom:8px">➕ Nouvelle notification quotidienne</button>
+        <div id="rule-form-zone"></div>
+        ${rules.length ? rules.map(ruleRow).join("") : '<p class="adm-desc">Aucune notification régulière pour le moment.</p>'}
+      `)}
       <p class="adm-desc">💡 Sur iPhone, seuls les élèves qui ont installé l'app sur leur écran d'accueil ET accepté les notifications les reçoivent.</p>
     `;
+
+    const newBtn = document.getElementById("rule-new");
+    if (newBtn) newBtn.addEventListener("click", () => {
+      const zone = document.getElementById("rule-form-zone");
+      if (zone) {
+        zone.innerHTML = ruleFormHtml(null);
+        bindRuleForm(null, rules);
+        zone.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    bindRuleButtons(rules);
 
     const sendBtn = document.getElementById("push-send");
     if (sendBtn) sendBtn.addEventListener("click", async () => {
@@ -1490,6 +1519,175 @@ create policy "admin_write_progress" on public.progress
       sendBtn.disabled = false;
       sendBtn.textContent = "🚀 Envoyer l'annonce";
     });
+  }
+
+  function ruleTargetLabel(rule) {
+    if (rule.target === "inactive") return "élèves inactifs depuis " + (rule.min_days || 3) + " jour(s)";
+    if (rule.target === "active") return "élèves actifs (24 dernières heures)";
+    if (rule.target === "streak") return "élèves avec streak ≥ " + (rule.min_streak || 1);
+    if (rule.target === "level") return "élèves de niveau " + (rule.level || "A1");
+    return "tous les élèves";
+  }
+
+  function ruleRow(r) {
+    const body = String(r.body || "");
+    return `<div class="adm-row" style="flex-wrap:wrap">
+      <span class="adm-row-title"><strong>${esc(r.name || "Sans nom")}</strong> <span class="adm-badge">⏰ ${esc(r.send_time || "?")}</span>${r.enabled ? "" : ' <span class="adm-badge">en pause</span>'}<br />
+        <span class="muted small">${esc(ruleTargetLabel(r))} — « ${esc(body.slice(0, 60))}${body.length > 60 ? "…" : ""} »</span>
+      </span>
+      <span class="adm-row-actions">
+        <button class="adm-mini" data-rule-toggle="${esc(r.id)}">${r.enabled ? "⏸️ Mettre en pause" : "▶️ Réactiver"}</button>
+        <button class="adm-mini" data-rule-edit="${esc(r.id)}">✏️</button>
+        <button class="adm-mini" data-rule-test="${esc(r.id)}">▶️ Tester</button>
+        <button class="adm-mini danger" data-rule-del="${esc(r.id)}" data-name="${esc(r.name || "")}">🗑️</button>
+      </span>
+    </div>`;
+  }
+
+  function ruleFormHtml(r) {
+    const v = r || { target: "all", send_time: "08:30", min_days: 3, min_streak: 3, level: "A1" };
+    const opt = (val, label) => `<option value="${val}" ${v.target === val ? "selected" : ""}>${label}</option>`;
+    return `
+      <label class="adm-field"><span>Nom (pour toi)</span><input id="rule-name" class="adm-input" value="${esc(v.name || "")}" placeholder="Rappel du matin" maxlength="60" /></label>
+      <label class="adm-field"><span>Heure d'envoi (heure de Paris, arrondie au quart d'heure)</span><input id="rule-time" class="adm-input" type="time" value="${esc(v.send_time || "08:30")}" /></label>
+      <label class="adm-field"><span>Destinataires</span>
+        <select id="rule-target" class="adm-input">
+          ${opt("all", "📢 Tous les élèves")}
+          ${opt("inactive", "😴 Élèves inactifs (à relancer)")}
+          ${opt("active", "🔥 Élèves actifs (24 h)")}
+          ${opt("streak", "⚡ Élèves avec un bon streak")}
+          ${opt("level", "🎓 Élèves d'un niveau précis")}
+        </select>
+      </label>
+      <label class="adm-field" id="rule-min-days-zone" ${v.target === "inactive" ? "" : "hidden"}><span>Inactifs depuis au moins (jours)</span><input id="rule-min-days" class="adm-input" type="number" min="1" max="60" value="${Number(v.min_days) || 3}" /></label>
+      <label class="adm-field" id="rule-min-streak-zone" ${v.target === "streak" ? "" : "hidden"}><span>Streak minimum</span><input id="rule-min-streak" class="adm-input" type="number" min="1" max="365" value="${Number(v.min_streak) || 3}" /></label>
+      <label class="adm-field" id="rule-level-zone" ${v.target === "level" ? "" : "hidden"}><span>Niveau</span>
+        <select id="rule-level" class="adm-input">${LEVELS.map((l) => `<option ${l === (v.level || "A1") ? "selected" : ""}>${l}</option>`).join("")}</select>
+      </label>
+      <label class="adm-field"><span>Titre (optionnel — variables : {pseudo} {xp} {streak} {level})</span><input id="rule-title" class="adm-input" value="${esc(v.title || "Learn English 🇬🇧")}" maxlength="80" /></label>
+      <label class="adm-field"><span>Message (variables : {pseudo} {xp} {streak} {level})</span><textarea id="rule-body" class="adm-input" rows="3" maxlength="240" placeholder="Salut {pseudo} ! ${esc("${streak}")} jour(s) d'affilée, ${esc("{xp}")} XP — continue comme ça ! 💪">${esc(v.body || "")}</textarea></label>
+      <p class="adm-desc" id="rule-msg" style="min-height:1.2em"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="adm-btn" id="rule-save">💾 Enregistrer</button>
+        <button class="adm-btn ghost" id="rule-cancel">Annuler</button>
+      </div>`;
+  }
+
+  function bindRuleForm(existing, rules) {
+    const zone = document.getElementById("rule-form-zone");
+    if (!zone) return;
+    const targetSel = zone.querySelector("#rule-target");
+    targetSel.addEventListener("change", () => {
+      const t = targetSel.value;
+      const show = (id, on) => { const elz = zone.querySelector(id); if (elz) elz.hidden = !on; };
+      show("#rule-min-days-zone", t === "inactive");
+      show("#rule-min-streak-zone", t === "streak");
+      show("#rule-level-zone", t === "level");
+    });
+    zone.querySelector("#rule-cancel").addEventListener("click", () => { zone.innerHTML = ""; });
+    zone.querySelector("#rule-save").addEventListener("click", async () => {
+      const msg = zone.querySelector("#rule-msg");
+      const name = zone.querySelector("#rule-name").value.trim() || "Notification";
+      const sendTime = zone.querySelector("#rule-time").value || "08:30";
+      const target = targetSel.value;
+      const payload = {
+        id: existing ? existing.id : undefined,
+        name,
+        send_time: sendTime.slice(0, 5),
+        target,
+        min_days: target === "inactive" ? Number(zone.querySelector("#rule-min-days").value) || 3 : null,
+        min_streak: target === "streak" ? Number(zone.querySelector("#rule-min-streak").value) || 3 : null,
+        level: target === "level" ? zone.querySelector("#rule-level").value : null,
+        title: zone.querySelector("#rule-title").value.trim() || "Learn English 🇬🇧",
+        body: zone.querySelector("#rule-body").value.trim(),
+        enabled: existing ? existing.enabled : true,
+      };
+      if (!payload.body) {
+        msg.textContent = "Écris d'abord le message.";
+        return;
+      }
+      const btn = zone.querySelector("#rule-save");
+      btn.disabled = true;
+      btn.textContent = "Enregistrement…";
+      const { error } = await client.from("notification_rules").upsert(payload);
+      if (error) {
+        msg.textContent = "Échec : " + (error.message || "?");
+        btn.disabled = false;
+        btn.textContent = "💾 Enregistrer";
+      } else {
+        renderPushTab();
+      }
+    });
+  }
+
+  function bindRuleButtons(rules) {
+    root().querySelectorAll("[data-rule-edit]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const rule = rules.find((r) => r.id === b.dataset.ruleEdit);
+        if (!rule) return;
+        const zone = document.getElementById("rule-form-zone");
+        if (zone) zone.innerHTML = ruleFormHtml(rule);
+        bindRuleForm(rule, rules);
+        zone.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    root().querySelectorAll("[data-rule-toggle]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const rule = rules.find((r) => r.id === b.dataset.ruleToggle);
+        if (!rule) return;
+        b.disabled = true;
+        const { error } = await client.from("notification_rules").upsert({ id: rule.id, enabled: !rule.enabled });
+        if (error) {
+          alert("Échec : " + (error.message || "?"));
+          b.disabled = false;
+        } else {
+          renderPushTab();
+        }
+      });
+    });
+    root().querySelectorAll("[data-rule-del]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        if (!confirm("Supprimer la notification « " + (b.dataset.name || "") + " » ?")) return;
+        b.disabled = true;
+        const { error } = await client.from("notification_rules").delete().eq("id", b.dataset.ruleDel);
+        if (error) {
+          alert("Échec : " + (error.message || "?"));
+          b.disabled = false;
+        } else {
+          renderPushTab();
+        }
+      });
+    });
+    root().querySelectorAll("[data-rule-test]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        b.disabled = true;
+        b.textContent = "⏳";
+        try {
+          const res = await callDailyPush({ rule_id: b.dataset.ruleTest });
+          b.textContent = "▶️";
+          b.disabled = false;
+          alert("Test envoyé : " + res.totalSent + " notification(s). " + (res.results && res.results[0] ? "Règle : " + res.results[0].rule : ""));
+        } catch (e) {
+          b.textContent = "▶️";
+          b.disabled = false;
+          alert("Échec du test : " + (e.message || e));
+        }
+      });
+    });
+  }
+
+  async function callDailyPush(payload) {
+    const { data } = await client.auth.getSession();
+    const token = data && data.session && data.session.access_token;
+    if (!token) throw new Error("Non connecté.");
+    const res = await fetch(window.SUPABASE_CONFIG.url.replace(/\/$/, "") + "/functions/v1/daily-push", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+      body: JSON.stringify(payload || {}),
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || "HTTP " + res.status);
+    return j;
   }
 
   // ============ SQUELETTE + ROUTAGE ============
