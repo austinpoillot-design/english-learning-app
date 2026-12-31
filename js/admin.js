@@ -1,36 +1,47 @@
 window.Admin = (function () {
   const ADMIN_SQL_EMAIL = "austin.poillot@icloud.com";
+  const REPO = "austinpoillot-design/english-learning-app";
+  const CONTENT_PATH = "js/data/content.js";
+  const GH_TOKEN_KEY = "le_gh_token";
+  const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
   let client = null;
-
-  function isAdminEmail(email) {
-    return !!(window.MAINTENANCE && window.MAINTENANCE.matches && window.MAINTENANCE.matches(email));
-  }
+  let tab = "maintenance";
+  let CONTENT = null;
+  let dirty = false;
+  let editing = null;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function root() {
-    return document.getElementById("admin-root");
-  }
-
+  function root() { return document.getElementById("admin-root"); }
   function who(text) {
     const el = document.getElementById("admin-who");
     if (el) el.textContent = text;
   }
+  function isAdminEmail(email) {
+    return !!(window.MAINTENANCE && window.MAINTENANCE.matches && window.MAINTENANCE.matches(email));
+  }
+  function ghToken() {
+    try { return localStorage.getItem(GH_TOKEN_KEY) || ""; } catch (e) { return ""; }
+  }
+  function markDirty() { dirty = true; }
+  function cloneContent() { CONTENT = JSON.parse(JSON.stringify(window.CONTENT)); }
 
   function card(title, body, extraClass) {
     return `<div class="adm-card ${extraClass || ""}"><h3>${title}</h3>${body}</div>`;
   }
 
-  function renderLogin(prefillEmail) {
+  // ============ AUTH ============
+
+  function renderLogin() {
     who("Connexion requise");
     root().innerHTML = `
       <div class="adm-login">
         ${card(`Connexion admin`, `
           <p class="adm-desc">Connecte-toi avec ton compte admin pour accéder au dashboard.</p>
           <form id="adm-login-form">
-            <input type="email" id="adm-email" class="adm-input" placeholder="Email" value="${esc(prefillEmail || "")}" autocomplete="email" />
+            <input type="email" id="adm-email" class="adm-input" placeholder="Email" autocomplete="email" />
             <input type="password" id="adm-pass" class="adm-input" placeholder="Mot de passe" autocomplete="current-password" />
             <button type="submit" class="adm-btn full">Se connecter</button>
             <p class="adm-msg err" id="adm-login-err" style="display:none"></p>
@@ -75,6 +86,8 @@ window.Admin = (function () {
     });
   }
 
+  // ============ MAINTENANCE ============
+
   async function readMaintenance() {
     const { data, error } = await client
       .from("app_settings")
@@ -89,7 +102,7 @@ window.Admin = (function () {
   function maintenanceSqlHint(err) {
     return `
       <p class="adm-msg err">Erreur : ${esc(err.message || err)}</p>
-      <p class="adm-desc" style="margin-top:8px">Si l'erreur parle de table absente ou de permission, exécute ce SQL dans Supabase → SQL Editor (le fichier <strong>supabase-app-settings.sql</strong> du repo contient la même chose) :</p>
+      <p class="adm-desc" style="margin-top:8px">Si l'erreur parle de table absente ou de permission, exécute ce SQL dans Supabase → SQL Editor :</p>
       <div class="adm-sql">create table if not exists public.app_settings (
   key text primary key,
   value jsonb not null,
@@ -106,15 +119,10 @@ insert into public.app_settings (key, value)
 values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
   }
 
-  async function renderDashboard() {
-    who("Connecté · Admin");
+  async function renderMaintenanceTab() {
     let current = null;
     let loadErr = null;
-    try {
-      current = await readMaintenance();
-    } catch (err) {
-      loadErr = err;
-    }
+    try { current = await readMaintenance(); } catch (err) { loadErr = err; }
 
     root().innerHTML = `
       ${card(`🛠️ Maintenance <span class="adm-state ${current ? "on" : "off"}" id="adm-state">${current ? "● ACTIVÉE" : "○ DÉSACTIVÉE"}</span>`, `
@@ -126,29 +134,13 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
         <div id="adm-maint-msg"></div>
         ${loadErr ? maintenanceSqlHint(loadErr) : ""}
       `)}
-
-      ${card(`📥 Contenu <span class="adm-badge">Phase 2</span>`, `
-        <p class="adm-desc">Import drag & drop de ton contenu (PDF, texte) → mise en forme automatique (approche large, tableaux, leçon, exercices, quiz) → prévisualisation → publication. Éditeur des points existants.</p>
-        <button class="adm-btn ghost" disabled>En construction</button>
-      `, "adm-soon")}
-
-      ${card(`📊 Statistiques <span class="adm-badge">Phase 3</span>`, `
-        <p class="adm-desc">Erreurs des élèves, XP, streaks, points validés par compte.</p>
-        <button class="adm-btn ghost" disabled>En construction</button>
-      `, "adm-soon")}
-
-      ${card(`👥 Comptes <span class="adm-badge">Phase 3</span>`, `
-        <p class="adm-desc">Liste des inscrits, progression, réinitialisation.</p>
-        <button class="adm-btn ghost" disabled>En construction</button>
-      `, "adm-soon")}
     `;
-
-    const sw = document.getElementById("adm-switch");
-    sw.addEventListener("click", () => toggleMaintenance(!current, sw));
+    document.getElementById("adm-switch").addEventListener("click", () => toggleMaintenance(!current));
   }
 
-  async function toggleMaintenance(on, sw) {
+  async function toggleMaintenance(on) {
     const msg = document.getElementById("adm-maint-msg");
+    const sw = document.getElementById("adm-switch");
     msg.innerHTML = "";
     sw.disabled = true;
     try {
@@ -156,11 +148,706 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
         .from("app_settings")
         .upsert({ key: "maintenance", value: on, updated_at: new Date().toISOString() });
       if (error) throw error;
-      renderDashboard();
+      renderMaintenanceTab();
     } catch (err) {
       sw.disabled = false;
       msg.innerHTML = maintenanceSqlHint(err);
     }
+  }
+
+  // ============ CONTENU : LISTE ============
+
+  function renderContentTab() {
+    const byLevel = {};
+    (CONTENT.grammar || []).forEach((p) => {
+      (byLevel[p.level] = byLevel[p.level] || []).push(p);
+    });
+    LEVELS.forEach((l) => byLevel[l] = byLevel[l] || []);
+
+    const levelBlocks = LEVELS.map((lv) => {
+      const pts = byLevel[lv].sort((a, b) => a.order - b.order);
+      const bilan = (CONTENT.bilans && CONTENT.bilans[lv]) || [];
+      const rows = pts.map((p, i) => `
+        <div class="adm-row">
+          <span class="adm-row-title">${p.order}. ${esc(p.title)}</span>
+          <span class="adm-row-actions">
+            ${i > 0 ? `<button class="adm-mini" data-act="up" data-lv="${lv}" data-i="${i}" title="Monter">↑</button>` : ""}
+            ${i < pts.length - 1 ? `<button class="adm-mini" data-act="down" data-lv="${lv}" data-i="${i}" title="Descendre">↓</button>` : ""}
+            <button class="adm-mini" data-act="edit" data-lv="${lv}" data-order="${p.order}">✏️</button>
+            <button class="adm-mini danger" data-act="del" data-lv="${lv}" data-order="${p.order}" title="Supprimer">🗑</button>
+          </span>
+        </div>`).join("");
+      return card(`📗 Niveau ${lv} <span class="adm-badge">${pts.length} point(s) · bilan : ${bilan.length} question(s)</span>`, `
+        ${rows || '<p class="adm-desc">Aucun point pour ce niveau.</p>'}
+        <div class="adm-actions">
+          <button class="adm-btn" data-act="add" data-lv="${lv}">➕ Ajouter un point</button>
+          <button class="adm-btn ghost" data-act="bilan" data-lv="${lv}">🎓 Bilan ${lv} (${bilan.length})</button>
+          <button class="adm-btn ghost" data-act="import" data-lv="${lv}">📥 Importer avec l'IA</button>
+        </div>
+      `);
+    }).join("");
+
+    root().innerHTML = `
+      ${dirty ? `<div class="adm-card" style="border-color:#C4324B"><p class="adm-desc" style="margin:0">⚠️ <strong>Modifications non publiées.</strong> Pense à publier, sinon elles seront perdues en rechargeant la page.</p></div>` : ""}
+      ${card("🚀 Publication", `
+        <p class="adm-desc">Envoie le contenu modifié vers GitHub → Cloudflare redéploie l'app en ~30 secondes.</p>
+        <div class="adm-actions">
+          <button class="adm-btn" id="adm-publish">🚀 Publier maintenant</button>
+          <button class="adm-btn ghost" id="adm-download">💾 Télécharger content.js (secours)</button>
+          <a class="adm-btn ghost" href="#settings" data-act="tab-settings">⚙️ Token GitHub</a>
+        </div>
+        <div id="adm-publish-msg"></div>
+      `)}
+      ${card("📥 Importer du contenu avec l'IA", `
+        <p class="adm-desc">Dépose un fichier (PDF, .txt, .md) ou colle ton texte : l'IA le structure au format du cours (approche large, tableaux, leçon, 8 exercices, 8 quiz) et tu pourras le corriger avant publication.</p>
+        <div class="adm-actions">
+          <select id="adm-import-level" class="adm-input" style="width:auto;margin:0">
+            ${LEVELS.map((l) => `<option value="${l}">Niveau ${l}</option>`).join("")}
+          </select>
+          <button class="adm-btn" data-act="import">📥 Ouvrir l'import</button>
+        </div>
+      `)}
+      ${levelBlocks}
+    `;
+
+    root().querySelectorAll("[data-act]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const act = b.dataset.act;
+        const lv = b.dataset.lv;
+        if (act === "edit") {
+          const p = (CONTENT.grammar || []).find((x) => x.level === lv && x.order === Number(b.dataset.order));
+          if (p) openEditor(p, false);
+        } else if (act === "add") {
+          const maxOrder = (CONTENT.grammar || []).filter((x) => x.level === lv).reduce((m, x) => Math.max(m, x.order), 0);
+          openEditor(emptyPoint(lv, maxOrder + 1), true);
+        } else if (act === "import") {
+          const sel = document.getElementById("adm-import-level");
+          openImport(b.dataset.importLevel || lv || (sel ? sel.value : "A1"));
+        } else if (act === "bilan") {
+          openBilan(lv);
+        } else if (act === "del") {
+          const p = (CONTENT.grammar || []).find((x) => x.level === lv && x.order === Number(b.dataset.order));
+          if (p && confirm(`Supprimer « ${p.title} » ?\n(rien n'est publié tant que tu n'as pas cliqué sur Publier)`)) {
+            CONTENT.grammar = CONTENT.grammar.filter((x) => x !== p);
+            reindex(lv);
+            markDirty();
+            renderContentTab();
+          }
+        } else if (act === "up" || act === "down") {
+          const i = Number(b.dataset.i);
+          const pts = (CONTENT.grammar || []).filter((x) => x.level === lv).sort((a, b) => a.order - b.order);
+          const j = act === "up" ? i - 1 : i + 1;
+          if (pts[j]) {
+            const t = pts[i].order; pts[i].order = pts[j].order; pts[j].order = t;
+            markDirty();
+            renderContentTab();
+          }
+        } else if (act === "tab-settings") {
+          e2prevent(b);
+          tab = "settings";
+          render();
+        }
+      });
+    });
+    const pub = document.getElementById("adm-publish");
+    if (pub) pub.addEventListener("click", publish);
+    const dl = document.getElementById("adm-download");
+    if (dl) dl.addEventListener("click", downloadContent);
+  }
+
+  function e2prevent(b) { b.preventDefault(); }
+
+  function reindex(lv) {
+    (CONTENT.grammar || [])
+      .filter((x) => x.level === lv)
+      .sort((a, b) => a.order - b.order)
+      .forEach((x, i) => (x.order = i + 1));
+  }
+
+  function emptyPoint(lv, order) {
+    return {
+      level: lv,
+      order: order,
+      title: "Nouveau point",
+      discovery: { text: "Phrase d'accroche en anglais avec les **mots clés** en gras.", prompt: "Que remarques-tu ?" },
+      tables: [{ headers: ["Colonne 1", "Colonne 2"], rows: [["...", "..."]] }],
+      lesson: { intro: "Intro de la leçon.", points: ["Point clé 1", "Point clé 2"] },
+      exercises: Array.from({ length: 8 }, (_, i) => ({ question: "Exercice " + (i + 1) + " : ...", answer: "", hint: "" })),
+      quiz: Array.from({ length: 8 }, (_, i) => ({ question: "Question " + (i + 1) + " : ...", options: ["...", "...", "...", "..."], answer: "...", hint: "" })),
+    };
+  }
+
+  // ============ CONTENU : ÉDITEUR POINT ============
+
+  function openPointEditor(p, isNew, afterSave) {
+    const tablesHtml = p.tables.map((t, ti) => `
+      <div class="adm-subcard" data-ti="${ti}">
+        <p class="adm-desc"><strong>Tableau ${ti + 1}</strong> — en-têtes séparés par <code>|</code>, lignes ci-dessous (une ligne = une ligne, cellules séparées par <code>|</code>)</p>
+        <input type="text" class="adm-input t-headers" value="${esc(t.headers.join(" | "))}" />
+        <textarea class="adm-input t-rows" rows="${Math.max(3, t.rows.length + 1)}">${esc(t.rows.map((r) => r.join(" | ")).join("\n"))}</textarea>
+        <div class="adm-actions">
+          <button class="adm-mini t-addrow">+ ligne</button>
+          <button class="adm-mini danger t-del" data-ti="${ti}">supprimer ce tableau</button>
+        </div>
+      </div>`).join("");
+
+    root().innerHTML = `
+      <div class="adm-actions" style="margin-bottom:14px">
+        <button class="adm-btn ghost" id="adm-ed-back">← Retour à la liste</button>
+        <button class="adm-btn ghost" id="adm-ed-preview">👁 Aperçu</button>
+      </div>
+      ${card(`${isNew ? "➕ Nouveau point" : "✏️ Éditer"} · ${esc(p.level)} #${p.order}`, `
+        <div class="adm-grid2">
+          <label class="adm-field"><span>Titre</span>
+            <input type="text" id="ed-title" class="adm-input" value="${esc(p.title)}" />
+          </label>
+          <label class="adm-field"><span>Niveau</span>
+            <select id="ed-level" class="adm-input">${LEVELS.map((l) => `<option ${l === p.level ? "selected" : ""}>${l}</option>`).join("")}</select>
+          </label>
+        </div>
+        <h4 class="adm-h4">1. Approche large</h4>
+        <label class="adm-field"><span>Citation (mots clés entre **double astérisques**)</span>
+          <textarea id="ed-disc-text" class="adm-input" rows="2">${esc(p.discovery.text)}</textarea>
+        </label>
+        <label class="adm-field"><span>Question posée à l'élève</span>
+          <input type="text" id="ed-disc-prompt" class="adm-input" value="${esc(p.discovery.prompt)}" />
+        </label>
+        <h4 class="adm-h4">2. Point de grammaire — tableaux</h4>
+        <div id="ed-tables">${tablesHtml}</div>
+        <div class="adm-actions"><button class="adm-btn ghost" id="ed-addtable">➕ Ajouter un tableau</button></div>
+        <h4 class="adm-h4">3. Leçon</h4>
+        <label class="adm-field"><span>Intro</span>
+          <textarea id="ed-les-intro" class="adm-input" rows="2">${esc(p.lesson.intro)}</textarea>
+        </label>
+        <label class="adm-field"><span>Points clés (un par ligne)</span>
+          <textarea id="ed-les-points" class="adm-input" rows="4">${esc(p.lesson.points.join("\n"))}</textarea>
+        </label>
+        <h4 class="adm-h4">4. Exercices (réponse ouverte)</h4>
+        <div id="ed-exs">
+          ${p.exercises.map((ex, i) => `
+            <div class="adm-subcard">
+              <p class="adm-desc"><strong>Exercice ${i + 1}</strong></p>
+              <textarea class="adm-input ex-q" data-i="${i}" rows="2" placeholder="Question">${esc(ex.question)}</textarea>
+              <div class="adm-grid2">
+                <input type="text" class="adm-input ex-a" data-i="${i}" placeholder="Réponse attendue" value="${esc(ex.answer)}" />
+                <input type="text" class="adm-input ex-h" data-i="${i}" placeholder="Indice (facultatif)" value="${esc(ex.hint || "")}" />
+              </div>
+            </div>`).join("")}
+        </div>
+        <h4 class="adm-h4">5. Quiz (QCM, une bonne réponse)</h4>
+        <div id="ed-quiz">
+          ${p.quiz.map((q, i) => quizEditorHtml(q, i)).join("")}
+        </div>
+        <div class="adm-actions" style="margin-top:16px">
+          <button class="adm-btn" id="ed-save">💾 Enregistrer ce point</button>
+          <button class="adm-btn ghost" id="adm-ed-preview2">👁 Aperçu</button>
+        </div>
+        <p class="adm-msg err" id="ed-err" style="display:none"></p>
+      `)}
+    `;
+
+    function wirePreviews() {
+      ["adm-ed-preview", "adm-ed-preview2"].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener("click", () => { if (collectPoint(p, true)) renderPreview(p, () => openPointEditor(p, isNew, afterSave)); });
+      });
+    }
+
+    document.getElementById("adm-ed-back").addEventListener("click", () => renderContentTab());
+    document.getElementById("ed-addtable").addEventListener("click", () => {
+      p.tables.push({ headers: ["Colonne 1", "Colonne 2"], rows: [["...", "..."]] });
+      openPointEditor(p, isNew, afterSave);
+    });
+    root().querySelectorAll(".t-del").forEach((b) => b.addEventListener("click", () => {
+      p.tables.splice(Number(b.dataset.ti), 1);
+      if (!p.tables.length) p.tables.push({ headers: ["Colonne 1"], rows: [["..."]] });
+      openPointEditor(p, isNew, afterSave);
+    }));
+    root().querySelectorAll(".t-addrow").forEach((b) => b.addEventListener("click", () => {
+      const cardEl = b.closest(".adm-subcard");
+      const ta = cardEl.querySelector(".t-rows");
+      ta.value = (ta.value.trim() ? ta.value.trimEnd() + "\n" : "") + "cellule 1 | cellule 2";
+    }));
+    wirePreviews();
+
+    document.getElementById("ed-save").addEventListener("click", () => {
+      const errEl = document.getElementById("ed-err");
+      const oldLevel = p.level;
+      if (!collectPoint(p, false, errEl)) return;
+      if (isNew) {
+        CONTENT.grammar = CONTENT.grammar || [];
+        CONTENT.grammar.push(p);
+      }
+      reindex(oldLevel);
+      if (p.level !== oldLevel) reindex(p.level);
+      markDirty();
+      renderContentTab();
+    });
+
+    function collectPoint(p2, silent, errEl) {
+      const get = (id) => { const e = document.getElementById(id); return e ? e.value : ""; };
+      const fail = (m) => { if (errEl) { errEl.textContent = m; errEl.style.display = "block"; } else if (!silent) alert(m); return false; };
+      const title = get("ed-title").trim();
+      if (!title) return fail("Le titre est obligatoire.");
+      p2.title = title;
+      p2.level = get("ed-level") || p2.level;
+      p2.discovery = { text: get("ed-disc-text").trim(), prompt: get("ed-disc-prompt").trim() };
+      const tables = [];
+      root().querySelectorAll(".adm-subcard[data-ti]").forEach((c) => {
+        const headers = c.querySelector(".t-headers").value.split("|").map((s) => s.trim()).filter(Boolean);
+        const rows = c.querySelector(".t-rows").value.split("\n").map((l) => l.split("|").map((s) => s.trim())).filter((r) => r.some((c2) => c2));
+        if (headers.length && rows.length) tables.push({ headers, rows });
+      });
+      if (!tables.length) return fail("Ajoute au moins un tableau avec en-têtes et lignes.");
+      p2.tables = tables;
+      p2.lesson = {
+        intro: get("ed-les-intro").trim(),
+        points: get("ed-les-points").split("\n").map((s) => s.trim()).filter(Boolean),
+      };
+      const exs = [];
+      root().querySelectorAll(".ex-q").forEach((ta) => {
+        const i = Number(ta.dataset.i);
+        const q = ta.value.trim();
+        const a = root().querySelector('.ex-a[data-i="' + i + '"]').value.trim();
+        const h = root().querySelector('.ex-h[data-i="' + i + '"]').value.trim();
+        if (q) exs.push({ question: q, answer: a, hint: h });
+      });
+      if (exs.length < 4) return fail("Il faut au moins 4 exercices (8 recommandés).");
+      p2.exercises = exs;
+      const quiz = [];
+      let qi = 0;
+      while (root().querySelector('.q-q[data-i="' + qi + '"]')) {
+        const q = root().querySelector('.q-q[data-i="' + qi + '"]').value.trim();
+        const opts = root().querySelector('.q-opts[data-i="' + qi + '"]').value.split("\n").map((s) => s.trim()).filter(Boolean);
+        const ans = root().querySelector('.q-ans[data-i="' + qi + '"]').value.trim();
+        const h = root().querySelector('.q-hint[data-i="' + qi + '"]').value.trim();
+        if (q) quiz.push({ question: q, options: opts, answer: ans, hint: h });
+        qi++;
+      }
+      if (quiz.length < 4) return fail("Il faut au moins 4 questions de quiz (8 recommandées).");
+      for (const q of quiz) {
+        if (!q.options.length) return fail("Chaque question de quiz a besoin d'au moins 2 options.");
+        if (!q.options.includes(q.answer)) return fail("La bonne réponse doit faire partie des options : " + q.question);
+      }
+      p2.quiz = quiz;
+      return true;
+    }
+  }
+
+  function quizEditorHtml(q, i) {
+    return `
+      <div class="adm-subcard">
+        <p class="adm-desc"><strong>Question ${i + 1}</strong></p>
+        <textarea class="adm-input q-q" data-i="${i}" rows="2" placeholder="Question">${esc(q.question)}</textarea>
+        <textarea class="adm-input q-opts" data-i="${i}" rows="4" placeholder="Une option par ligne">${esc(q.options.join("\n"))}</textarea>
+        <div class="adm-grid2">
+          <input type="text" class="adm-input q-ans" data-i="${i}" placeholder="Bonne réponse (exacte)" value="${esc(q.answer)}" />
+          <input type="text" class="adm-input q-hint" data-i="${i}" placeholder="Indice" value="${esc(q.hint || "")}" />
+        </div>
+      </div>`;
+  }
+
+  // ============ CONTENU : BILAN ============
+
+  function openBilan(lv) {
+    CONTENT.bilans = CONTENT.bilans || {};
+    if (!CONTENT.bilans[lv]) CONTENT.bilans[lv] = [];
+    const qs = CONTENT.bilans[lv];
+
+    root().innerHTML = `
+      <div class="adm-actions" style="margin-bottom:14px">
+        <button class="adm-btn ghost" id="adm-bi-back">← Retour à la liste</button>
+      </div>
+      ${card(`🎓 Bilan ${lv} — ${qs.length} question(s) <span class="adm-badge">validé à 8/10</span>`, `
+        <div id="bi-list">
+          ${qs.map((q, i) => quizEditorHtml(q, i)).join("")}
+        </div>
+        <div class="adm-actions">
+          <button class="adm-btn ghost" id="bi-add">➕ Ajouter une question</button>
+          <button class="adm-btn" id="bi-save">💾 Enregistrer le bilan</button>
+        </div>
+        <p class="adm-msg err" id="bi-err" style="display:none"></p>
+      `)}
+    `;
+
+    document.getElementById("adm-bi-back").addEventListener("click", () => renderContentTab());
+    document.getElementById("bi-add").addEventListener("click", () => {
+      qs.push({ question: "Nouvelle question ?", options: ["...", "...", "...", "..."], answer: "...", hint: "" });
+      openBilan(lv);
+    });
+    document.getElementById("bi-save").addEventListener("click", () => {
+      const errEl = document.getElementById("bi-err");
+      const out = [];
+      let i = 0;
+      while (root().querySelector('.q-q[data-i="' + i + '"]')) {
+        const q = root().querySelector('.q-q[data-i="' + i + '"]').value.trim();
+        const opts = root().querySelector('.q-opts[data-i="' + i + '"]').value.split("\n").map((s) => s.trim()).filter(Boolean);
+        const ans = root().querySelector('.q-ans[data-i="' + i + '"]').value.trim();
+        const h = root().querySelector('.q-hint[data-i="' + i + '"]').value.trim();
+        if (q) {
+          if (!opts.includes(ans)) { errEl.textContent = "Question " + (i + 1) + " : la bonne réponse doit être une des options."; errEl.style.display = "block"; return; }
+          out.push({ question: q, options: opts, answer: ans, hint: h });
+        }
+        i++;
+      }
+      if (out.length < 5) { errEl.textContent = "Un bilan a besoin d'au moins 5 questions (10 recommandées)."; errEl.style.display = "block"; return; }
+      CONTENT.bilans[lv] = out;
+      markDirty();
+      renderContentTab();
+    });
+  }
+
+  // ============ CONTENU : APERÇU ============
+
+  function md(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function renderPreview(p, back) {
+    const hr = '<hr style="border:none;border-top:1px solid #e8e1d2;margin:12px 0" />';
+    let tablesHtml = "";
+    p.tables.forEach((t) => {
+      let h = '<table class="gr-table"><thead><tr>';
+      t.headers.forEach((x) => { h += "<th>" + esc(x) + "</th>"; });
+      h += "</tr></thead><tbody>";
+      t.rows.forEach((r) => {
+        h += "<tr>";
+        r.forEach((c) => { h += "<td>" + esc(c) + "</td>"; });
+        h += "</tr>";
+      });
+      h += "</tbody></table>";
+      tablesHtml += h;
+    });
+    let lesHtml = "<p>" + esc(p.lesson.intro) + "</p>";
+    p.lesson.points.forEach((pt) => { lesHtml += '<p class="example">• ' + esc(pt) + "</p>"; });
+    let exHtml = "";
+    p.exercises.forEach((ex, i) => { exHtml += "<p>" + (i + 1) + ". " + esc(ex.question) + ' <span class="muted small">→ ' + esc(ex.answer) + "</span></p>"; });
+    let qzHtml = "";
+    p.quiz.forEach((q, i) => {
+      qzHtml += "<p>" + (i + 1) + ". " + esc(q.question) + "<br />";
+      qzHtml += q.options.map((o) => (o === q.answer ? "✅ " : "▫️ ") + esc(o)).join(" · ");
+      qzHtml += "</p>";
+    });
+    root().innerHTML = [
+      '<div class="adm-actions" style="margin-bottom:14px"><button class="adm-btn ghost" id="adm-pv-back">← Retour à l\'édition</button></div>',
+      card("👁 Aperçu · " + esc(p.title), [
+        '<p class="gr-discovery" style="font-size:1.1rem;font-style:italic;line-height:1.6">« ' + md(p.discovery.text) + ' »</p>',
+        '<p class="adm-desc">' + esc(p.discovery.prompt) + "</p>",
+        hr, tablesHtml, hr, lesHtml, hr,
+        '<p class="adm-desc"><strong>' + p.exercises.length + " exercices</strong> (réponse ouverte)</p>",
+        exHtml,
+        '<p class="adm-desc"><strong>' + p.quiz.length + " questions de quiz</strong></p>",
+        qzHtml,
+      ].join("")),
+    ].join("");
+    document.getElementById("adm-pv-back").addEventListener("click", back);
+  }
+
+  // ============ CONTENU : IMPORT IA ============
+
+  let importRaw = "";
+  let importLevel = "A1";
+
+  function loadPdfJs() {
+    return new Promise((res, rej) => {
+      if (window.pdfjsLib) return res();
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+      s.onload = () => {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+        res();
+      };
+      s.onerror = () => rej(new Error("Impossible de charger le lecteur PDF"));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function fileToText(file) {
+    if (/\.pdf$/i.test(file.name)) {
+      await loadPdfJs();
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      let out = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const tc = await page.getTextContent();
+        out += tc.items.map((it) => it.str).join(" ") + "\n\n";
+      }
+      return out;
+    }
+    return await file.text();
+  }
+
+  function openImport(lv) {
+    importLevel = lv || "A1";
+    root().innerHTML = `
+      <div class="adm-actions" style="margin-bottom:14px">
+        <button class="adm-btn ghost" id="adm-im-back">← Retour à la liste</button>
+      </div>
+      ${card(`📥 Import avec l'IA — niveau ${esc(importLevel)}`, `
+        <p class="adm-desc">Colle ton cours ci-dessous (ou dépose un fichier .txt / .md / .pdf n'importe où dans la page). L'IA créera un point complet : approche large, tableaux, leçon, 8 exercices, 8 questions de quiz. Tu pourras tout corriger avant de publier.</p>
+        <textarea id="im-raw" class="adm-input" rows="12" placeholder="Colle ici ton contenu brut...">${esc(importRaw)}</textarea>
+        <div class="adm-actions">
+          <label class="adm-btn ghost" style="cursor:pointer">📎 Choisir un fichier
+            <input type="file" id="im-file" accept=".txt,.md,.pdf" style="display:none" />
+          </label>
+          <button class="adm-btn" id="im-go">✨ Structurer avec l'IA</button>
+        </div>
+        <div id="im-msg"></div>
+        <p class="adm-desc" style="margin-top:10px">⏳ La structuration peut prendre 30-60 secondes. Garde cette page ouverte.</p>
+      `)}
+    `;
+
+    document.getElementById("adm-im-back").addEventListener("click", () => renderContentTab());
+    const ta = document.getElementById("im-raw");
+    ta.addEventListener("input", () => { importRaw = ta.value; });
+
+    const fi = document.getElementById("im-file");
+    fi.addEventListener("change", async () => {
+      const f = fi.files && fi.files[0];
+      if (!f) return;
+      const msg = document.getElementById("im-msg");
+      msg.innerHTML = `<p class="adm-desc">⏳ Lecture de ${esc(f.name)}…</p>`;
+      try {
+        const txt = await fileToText(f);
+        ta.value = txt;
+        importRaw = txt;
+        msg.innerHTML = `<p class="adm-msg ok">✓ ${esc(f.name)} lu (${txt.length} caractères). Clique sur « Structurer avec l'IA ».</p>`;
+      } catch (e) {
+        msg.innerHTML = `<p class="adm-msg err">Impossible de lire ce fichier : ${esc(e.message)}</p>`;
+      }
+    });
+
+    document.getElementById("im-go").addEventListener("click", () => runImport());
+  }
+
+  function aiPrompt(raw, lv) {
+    return [
+      "Voici du contenu de cours d'anglais brut. Transforme-le en UN point de grammaire structuré pour une app d'apprentissage, niveau CECRL " + lv + ".",
+      "",
+      "Réponds UNIQUEMENT avec un objet JSON valide (aucun texte autour, pas de balises markdown), avec exactement cette structure :",
+      "{",
+      '  "title": "titre court du point en français",',
+      '  "discovery": { "text": "citation en anglais montrant le point de grammaire en contexte, avec les mots clés en **gras**", "prompt": "question en français invitant à observer" },',
+      '  "tables": [ { "headers": ["col1","col2"], "rows": [["val1","val2"], ["val3","val4"]] } ],',
+      '  "lesson": { "intro": "explication en français", "points": ["règle 1", "règle 2", "règle 3"] },',
+      '  "exercises": [ { "question": "phrase à compléter ou transformer en anglais", "answer": "réponse attendue exacte", "hint": "indice en français" } ]  (8 exercices),',
+      '  "quiz": [ { "question": "question QCM en anglais", "options": ["opt1","opt2","opt3","opt4"], "answer": "la bonne option EXACTEMENT comme dans options", "hint": "explication" } ]  (8 questions)',
+      "}",
+      "",
+      "Règles : le contenu doit être adapté au niveau " + lv + ". Les exercices sont à réponse ouverte (écrire la forme correcte). Chaque quiz a 4 options avec UNE bonne réponse identique à une option. Garde fidèlement le contenu fourni, complète seulement si nécessaire.",
+      "",
+      "=== CONTENU BRUT ===",
+      raw.slice(0, 12000),
+    ].join("\n");
+  }
+
+  async function callAI(userPrompt) {
+    const token = (client && (await client.auth.getSession()).data.session) ? (await client.auth.getSession()).data.session.access_token : "";
+    if (!token) throw new Error("Session expirée — recharge la page.");
+    const res = await fetch(
+      (window.SUPABASE_CONFIG.url.replace(/\/$/, "")) + "/functions/v1/ai-chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+          apikey: window.SUPABASE_CONFIG.anonKey || "",
+        },
+        body: JSON.stringify({
+          messages: [
+            { role: "system", content: "Tu es un assistant de création de contenu pédagogique. Tu réponds uniquement en JSON valide, sans texte autour." },
+            { role: "user", content: userPrompt },
+          ],
+        }),
+      }
+    );
+    if (!res.ok) throw new Error("IA indisponible (HTTP " + res.status + ")");
+    const body = await res.json();
+    if (!body || !body.reply) throw new Error("Réponse IA vide");
+    return body.reply;
+  }
+
+  function parseJsonLoose(text) {
+    let t = text.trim();
+    t = t.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    const start = t.indexOf("{");
+    const end = t.lastIndexOf("}");
+    if (start === -1 || end === -1) throw new Error("Pas de JSON trouvé dans la réponse de l'IA");
+    return JSON.parse(t.slice(start, end + 1));
+  }
+
+  async function runImport() {
+    const msg = document.getElementById("im-msg");
+    const btn = document.getElementById("im-go");
+    const raw = (document.getElementById("im-raw").value || "").trim();
+    importRaw = raw;
+    if (raw.length < 40) {
+      msg.innerHTML = `<p class="adm-msg err">Colle d'abord du contenu (au moins quelques phrases).</p>`;
+      return;
+    }
+    btn.disabled = true;
+    msg.innerHTML = `<p class="adm-desc">⏳ L'IA structure ton contenu… (30-60 s, ne ferme pas la page)</p>`;
+    try {
+      const reply = await callAI(aiPrompt(raw, importLevel));
+      const obj = parseJsonLoose(reply);
+      const p = emptyPoint(importLevel, 1);
+      if (obj.title) p.title = String(obj.title);
+      if (obj.discovery && obj.discovery.text) p.discovery = { text: String(obj.discovery.text), prompt: String(obj.discovery.prompt || "Que remarques-tu ?") };
+      if (Array.isArray(obj.tables) && obj.tables.length) {
+        p.tables = obj.tables
+          .filter((t) => t && Array.isArray(t.headers) && Array.isArray(t.rows))
+          .map((t) => ({ headers: t.headers.map(String), rows: t.rows.map((r) => (Array.isArray(r) ? r.map(String) : [String(r)])) }));
+      }
+      if (obj.lesson && obj.lesson.intro) p.lesson = { intro: String(obj.lesson.intro), points: (obj.lesson.points || []).map(String) };
+      if (Array.isArray(obj.exercises) && obj.exercises.length) {
+        p.exercises = obj.exercises.map((e) => ({ question: String(e.question || ""), answer: String(e.answer || ""), hint: String(e.hint || "") }));
+      }
+      if (Array.isArray(obj.quiz) && obj.quiz.length) {
+        p.quiz = obj.quiz.map((q) => ({ question: String(q.question || ""), options: (q.options || []).map(String), answer: String(q.answer || ""), hint: String(q.hint || "") }));
+      }
+      markDirty();
+      msg.innerHTML = `<p class="adm-msg ok">✓ Contenu structuré ! Vérifie et corrige ci-dessous.</p>`;
+      openPointEditor(p, true, null);
+    } catch (e) {
+      msg.innerHTML = `<p class="adm-msg err">Échec : ${esc(e.message)}. Vérifie ta connexion et réessaie ; si ça persiste, colle le texte dans l'éditeur manuellement.</p>`;
+      btn.disabled = false;
+    }
+  }
+
+  // ============ PUBLICATION ============
+
+  function serializeContent() {
+    return "window.CONTENT = " + JSON.stringify(CONTENT, null, 1) + ";\n";
+  }
+
+  function downloadContent() {
+    const blob = new Blob([serializeContent()], { type: "text/javascript" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "content.js";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  async function ghRequest(path, opts) {
+    const token = ghToken();
+    if (!token) throw new Error("Aucun token GitHub enregistré (onglet ⚙️ Réglages).");
+    const res = await fetch("https://api.github.com" + path, Object.assign({
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+    }, opts || {}));
+    const body = await res.json().catch(() => null);
+    if (!res.ok) {
+      const m = body && body.message ? body.message : "HTTP " + res.status;
+      throw new Error(m === "Bad credentials" ? "Token invalide ou expiré (onglet ⚙️ Réglages)." : m);
+    }
+    return body;
+  }
+
+  async function publish() {
+    const msg = document.getElementById("adm-publish-msg");
+    msg.innerHTML = `<p class="adm-desc">⏳ Publication vers GitHub…</p>`;
+    try {
+      const cur = await ghRequest("/repos/" + REPO + "/contents/" + CONTENT_PATH + "?ref=main");
+      const content = btoa(unescape(encodeURIComponent(serializeContent())));
+      const put = await ghRequest("/repos/" + REPO + "/contents/" + CONTENT_PATH, {
+        method: "PUT",
+        body: JSON.stringify({
+          message: "Contenu : mise a jour depuis le dashboard admin",
+          content: content,
+          sha: cur.sha,
+        }),
+      });
+      const commitUrl = put && put.commit && put.commit.html_url ? put.commit.html_url : "";
+      msg.innerHTML = `<p class="adm-msg ok">✓ Publié ! Cloudflare met l'app à jour dans ~30 secondes. ${commitUrl ? `<a href="${esc(commitUrl)}" target="_blank">Voir le commit</a>` : ""}</p>`;
+      dirty = false;
+    } catch (e) {
+      msg.innerHTML = `<p class="adm-msg err">Échec : ${esc(e.message)}</p>
+        <p class="adm-desc">En attendant, utilise « 💾 Télécharger content.js » et glisse le fichier sur github.com (repo → js/data/content.js → crayon → remplacer le contenu → Commit).</p>`;
+    }
+  }
+
+  // ============ RÉGLAGES ============
+
+  function renderSettingsTab() {
+    const saved = ghToken();
+    root().innerHTML = `
+      ${card("⚙️ Token GitHub (publication en 1 clic)", `
+        <p class="adm-desc">Le token est stocké uniquement dans ce navigateur, jamais dans le code. Pour le créer : github.com → photo → Settings → Developer settings → Fine-grained tokens → Generate new token → <strong>Only select repositories</strong> (english-learning-app) → Permissions → <strong>Contents : Read and write</strong>.</p>
+        <input type="password" id="st-token" class="adm-input" placeholder="ghp_… ou github_pat_…" value="${esc(saved)}" autocomplete="off" />
+        <div class="adm-actions">
+          <button class="adm-btn" id="st-save">💾 Enregistrer le token</button>
+          <button class="adm-btn ghost" id="st-test">🔍 Tester la connexion</button>
+        </div>
+        <div id="st-msg"></div>
+      `)}
+      ${card("ℹ️ Comment ça marche", `
+        <p class="adm-desc">Le dashboard modifie une copie du contenu ici, dans ton navigateur. « Publier » envoie le fichier <code>js/data/content.js</code> sur GitHub, ce qui déclenche le redéploiement Cloudflare automatique (~30 s). Tant que tu n'as pas publié, l'app en ligne ne change pas.</p>
+      `)}
+    `;
+    document.getElementById("st-save").addEventListener("click", () => {
+      try { localStorage.setItem(GH_TOKEN_KEY, document.getElementById("st-token").value.trim()); } catch (e) {}
+      const m = document.getElementById("st-msg");
+      m.innerHTML = `<p class="adm-msg ok">✓ Token enregistré dans ce navigateur.</p>`;
+    });
+    document.getElementById("st-test").addEventListener("click", async () => {
+      try { localStorage.setItem(GH_TOKEN_KEY, document.getElementById("st-token").value.trim()); } catch (e) {}
+      const m = document.getElementById("st-msg");
+      m.innerHTML = `<p class="adm-desc">⏳ Test en cours…</p>`;
+      try {
+        const repo = await ghRequest("/repos/" + REPO);
+        m.innerHTML = `<p class="adm-msg ok">✓ Connecté au repo ${esc(repo.full_name)} — publication prête.</p>`;
+      } catch (e) {
+        m.innerHTML = `<p class="adm-msg err">✗ ${esc(e.message)}</p>`;
+      }
+    });
+  }
+
+  // ============ SQUELETTE + ROUTAGE ============
+
+  function tabBar() {
+    const tabs = [
+      ["maintenance", "🛠️ Maintenance"],
+      ["content", "📚 Contenu"],
+      ["stats", "📊 Statistiques"],
+      ["accounts", "👥 Comptes"],
+      ["settings", "⚙️ Réglages"],
+    ];
+    return `<div class="adm-tabs">${tabs.map(([id, label]) => `<button class="adm-tab ${tab === id ? "on" : ""}" data-tab="${id}">${label}</button>`).join("")}</div>`;
+  }
+
+  function renderSoon() {
+    const map = {
+      stats: ["📊 Statistiques", "Erreurs des élèves, XP, streaks, points validés par compte. Arrive en phase 3."],
+      accounts: ["👥 Comptes", "Liste des inscrits, progression, réinitialisation. Arrive en phase 3."],
+    };
+    const [t, d] = map[tab] || ["", ""];
+    root().innerHTML = card(t + ' <span class="adm-badge">Phase 3</span>', `<p class="adm-desc">${esc(d)}</p><button class="adm-btn ghost" disabled>En construction</button>`, "adm-soon");
+  }
+
+  async function render() {
+    if (tab === "maintenance") await renderMaintenanceTab();
+    else if (tab === "content") renderContentTab();
+    else if (tab === "settings") renderSettingsTab();
+    else renderSoon();
+  }
+
+  function renderDashboard() {
+    who("Connecté · Admin" + (dirty ? " · ⚠️ modifications non publiées" : ""));
+    const r = root();
+    r.innerHTML = `<div id="adm-tabs-holder">${tabBar()}</div><div id="adm-tab-body"></div>`;
+    r.querySelectorAll("[data-tab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        tab = b.dataset.tab;
+        r.querySelectorAll("[data-tab]").forEach((x) => x.classList.toggle("on", x.dataset.tab === tab));
+        render();
+      });
+    });
+    render();
   }
 
   async function boot() {
@@ -176,7 +863,8 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
     if (!session) return renderLogin();
     const email = (session.user.email || "").toLowerCase();
     if (!isAdminEmail(email)) return renderDenied(email);
-    return renderDashboard();
+    cloneContent();
+    renderDashboard();
   }
 
   return { boot };
