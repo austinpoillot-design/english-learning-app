@@ -216,10 +216,10 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
         const lv = b.dataset.lv;
         if (act === "edit") {
           const p = (CONTENT.grammar || []).find((x) => x.level === lv && x.order === Number(b.dataset.order));
-          if (p) openEditor(p, false);
+          if (p) openPointEditor(p, false);
         } else if (act === "add") {
           const maxOrder = (CONTENT.grammar || []).filter((x) => x.level === lv).reduce((m, x) => Math.max(m, x.order), 0);
-          openEditor(emptyPoint(lv, maxOrder + 1), true);
+          openPointEditor(emptyPoint(lv, maxOrder + 1), true);
         } else if (act === "import") {
           const sel = document.getElementById("adm-import-level");
           openImport(b.dataset.importLevel || lv || (sel ? sel.value : "A1"));
