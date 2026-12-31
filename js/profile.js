@@ -134,7 +134,15 @@ window.Profile = (function () {
 
       <div class="pf-card">
         <h4>${window.icon("logout")} Compte</h4>
-        <div class="row-center" style="margin:6px 0 0">
+        <div id="pf-security-zone">
+          <input type="password" id="pf-new-pass" class="pf-pass" placeholder="Nouveau mot de passe (6 caractères min.)" autocomplete="new-password" />
+          <div class="row-center" style="margin:8px 0 0">
+            <button class="btn" id="pf-pass-save">🔒 Changer le mot de passe</button>
+            <button class="btn btn-danger-line" id="pf-other-devices">📱 Déconnecter les autres appareils</button>
+          </div>
+          <p class="muted small center" style="margin:8px 0 0" id="pf-pass-info"></p>
+        </div>
+        <div class="row-center" style="margin:12px 0 0">
           <button class="btn btn-danger-line" id="pf-logout">Se déconnecter</button>
           <button class="btn danger" id="pf-delete">Supprimer mon compte</button>
         </div>
@@ -197,6 +205,37 @@ window.Profile = (function () {
       el("pf-pip-clear-info").textContent = "Conversation effacée ✓ — Pip repart de zéro à ta prochaine visite.";
     });
     el("pf-logout").addEventListener("click", () => window.Auth.signOut());
+    el("pf-pass-save").addEventListener("click", async () => {
+      const pass = el("pf-new-pass").value;
+      const info = el("pf-pass-info");
+      if (pass.length < 6) {
+        info.textContent = "Mot de passe trop court (6 caractères minimum).";
+        return;
+      }
+      const btn = el("pf-pass-save");
+      btn.disabled = true;
+      btn.textContent = "Enregistrement…";
+      const res = await window.Auth.changePassword(pass);
+      btn.disabled = false;
+      btn.textContent = "🔒 Changer le mot de passe";
+      if (res.ok) {
+        el("pf-new-pass").value = "";
+        info.textContent = "✓ Mot de passe changé. Les autres appareils connectés à ton compte seront déconnectés d'ici une heure.";
+      } else {
+        info.textContent = "Échec : " + res.message;
+      }
+    });
+    el("pf-other-devices").addEventListener("click", async () => {
+      if (!confirm("Déconnecter les autres appareils connectés à ton compte ?\n(Ton appareil actuel reste connecté.)")) return;
+      const btn = el("pf-other-devices");
+      const info = el("pf-pass-info");
+      btn.disabled = true;
+      const res = await window.Auth.signOutOthers();
+      btn.disabled = false;
+      info.textContent = res.ok
+        ? "✓ Les autres appareils connectés à ton compte seront déconnectés d'ici une heure. Ton appareil reste connecté."
+        : "Échec : " + res.message;
+    });
     el("pf-delete").addEventListener("click", () => {
       const zone = el("pf-delete-zone");
       zone.hidden = !zone.hidden;

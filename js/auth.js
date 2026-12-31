@@ -225,6 +225,29 @@ window.Auth = (function () {
     await client.auth.signOut();
   }
 
+  async function signOutOthers() {
+    if (!client) return { ok: false, message: "Connexion indisponible." };
+    try {
+      const { error } = await client.auth.signOut({ scope: "others" });
+      if (error) return { ok: false, message: traduisErreur(error.message) };
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, message: "Connexion à Supabase impossible. Vérifie ta connexion internet." };
+    }
+  }
+
+  async function changePassword(newPassword) {
+    if (!client) return { ok: false, message: "Connexion indisponible." };
+    try {
+      const { error } = await client.auth.updateUser({ password: newPassword });
+      if (error) return { ok: false, message: traduisErreur(error.message) };
+      try { await client.auth.signOut({ scope: "others" }); } catch (e) {}
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, message: "Connexion à Supabase impossible. Vérifie ta connexion internet." };
+    }
+  }
+
   async function deleteAccount(password) {
     if (!client) return { ok: false, reason: "no-client" };
     if (password != null) {
@@ -298,7 +321,7 @@ window.Auth = (function () {
     if (logoutBtn) logoutBtn.addEventListener("click", signOut);
   }
 
-  return { init, setSession, getClient, getUserId, getEmail, getAccessToken, getPseudo, isFreshSignup, signOut, deleteAccount, configured, syncMaintenance };
+  return { init, setSession, getClient, getUserId, getEmail, getAccessToken, getPseudo, isFreshSignup, signOut, signOutOthers, changePassword, deleteAccount, configured, syncMaintenance };
 })();
 
 document.addEventListener("DOMContentLoaded", () => window.Auth.init());
