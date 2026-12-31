@@ -124,6 +124,14 @@ window.Profile = (function () {
         </div>
       </div>
 
+      ${(window.Auth.getEmail() || "").toLowerCase() === (((window.MAINTENANCE || {}).email) || "").toLowerCase() ? `
+      <div class="pf-card">
+        <h4>🎛️ Dashboard admin</h4>
+        <div class="row-center" style="margin:6px 0 0">
+          <a class="btn" href="admin.html" style="text-decoration:none">🎛️ Ouvrir le dashboard</a>
+        </div>
+      </div>` : ""}
+
       <div class="pf-card">
         <h4>${window.icon("logout")} Compte</h4>
         <div class="row-center" style="margin:6px 0 0">

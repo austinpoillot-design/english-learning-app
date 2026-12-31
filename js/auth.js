@@ -254,14 +254,30 @@ window.Auth = (function () {
     return { ok: true, rpcDeleted };
   }
 
+  async function syncMaintenance() {
+    if (!configured() || !client) return;
+    try {
+      const { data, error } = await client
+        .from("app_settings")
+        .select("value")
+        .eq("key", "maintenance")
+        .maybeSingle();
+      if (!error && data && typeof data.value === "boolean") {
+        if (!window.MAINTENANCE) window.MAINTENANCE = { on: data.value, email: "" };
+        else window.MAINTENANCE.on = data.value;
+      }
+    } catch (e) {}
+  }
+
   async function init() {
     if (!configured()) {
       console.warn("Supabase non configuré : js/config.js contient encore les placeholders.");
       return;
     }
+    client = supabase.createClient(window.SUPABASE_CONFIG.url, window.SUPABASE_CONFIG.anonKey);
+    await syncMaintenance();
     document.body.classList.add("auth-locked");
     renderAuthScreen("signup");
-    client = supabase.createClient(window.SUPABASE_CONFIG.url, window.SUPABASE_CONFIG.anonKey);
     client.auth.getSession().then(({ data }) => {
       if (data.session) {
         setSession(data.session);
@@ -282,7 +298,7 @@ window.Auth = (function () {
     if (logoutBtn) logoutBtn.addEventListener("click", signOut);
   }
 
-  return { init, setSession, getClient, getUserId, getEmail, getAccessToken, getPseudo, isFreshSignup, signOut, deleteAccount, configured };
+  return { init, setSession, getClient, getUserId, getEmail, getAccessToken, getPseudo, isFreshSignup, signOut, deleteAccount, configured, syncMaintenance };
 })();
 
 document.addEventListener("DOMContentLoaded", () => window.Auth.init());

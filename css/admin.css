@@ -1,0 +1,218 @@
+.admin-body {
+  background: #faf6ef;
+  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+  color: #161616;
+  margin: 0;
+}
+
+.admin-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 18px 60px;
+}
+
+.admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.admin-head h1 {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: 0.5px;
+  margin: 0 0 4px;
+}
+
+.admin-sub {
+  margin: 0;
+  color: #6b6455;
+  font-size: 0.9rem;
+}
+
+.admin-backlink {
+  color: #2438B8;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  padding-top: 6px;
+}
+
+.adm-card {
+  background: #fff;
+  border: 1px solid #e8e1d2;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(22, 22, 22, 0.04);
+}
+
+.adm-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.adm-desc {
+  color: #6b6455;
+  font-size: 0.88rem;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.adm-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.adm-state.off {
+  background: #e5f3e2;
+  color: #1e7a2e;
+}
+
+.adm-state.on {
+  background: #fdeaea;
+  color: #C4324B;
+}
+
+.adm-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.adm-switch {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #c9c2b2;
+  transition: background 0.2s;
+  padding: 0;
+}
+
+.adm-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.adm-switch.checked {
+  background: #C4324B;
+}
+
+.adm-switch.checked::after {
+  left: 27px;
+}
+
+.adm-switch:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.adm-msg {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+}
+
+.adm-msg.ok { color: #1e7a2e; }
+.adm-msg.err { color: #C4324B; }
+
+.adm-login {
+  max-width: 380px;
+  margin: 40px auto 0;
+}
+
+.adm-login .adm-card {
+  padding: 26px 24px;
+}
+
+.adm-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1.5px solid #d9d2c2;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  margin-bottom: 12px;
+  background: #faf6ef;
+}
+
+.adm-input:focus {
+  outline: none;
+  border-color: #2438B8;
+}
+
+.adm-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2438B8;
+  color: #F7F1E5;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+
+.adm-btn:hover { background: #1c2c93; }
+
+.adm-btn.ghost {
+  background: transparent;
+  color: #2438B8;
+  border: 1.5px solid #2438B8;
+}
+
+.adm-btn.full { width: 100%; }
+
+.adm-soon {
+  opacity: 0.65;
+}
+
+.adm-soon .adm-badge {
+  display: inline-block;
+  background: #efe8d8;
+  color: #6b6455;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.adm-sql {
+  background: #161616;
+  color: #e8e1d2;
+  font-family: monospace;
+  font-size: 0.75rem;
+  padding: 12px;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre;
+  margin-top: 10px;
+}
