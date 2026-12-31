@@ -885,15 +885,20 @@ create policy "admin_write_progress" on public.progress
     }));
     const topMistakes = Object.entries(mistakesCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
-    const rowsHtml = users.map((u) => `
+    const rowsHtml = users.map((u) => {
+      const identity = u.pseudo
+        ? `<strong>${esc(u.pseudo)}</strong>${u.email ? ` <span class="muted small">${esc(u.email)}</span>` : ` <span class="muted small">(email pas encore synchronisé)</span>`}`
+        : `<strong>Élève ${esc(u.uid.slice(0, 8))}</strong> <span class="muted small">(pseudo et email apparaîtront dès que l'élève rouvrira l'app)</span>`;
+      return `
       <div class="adm-row" style="flex-wrap:wrap">
-        <span class="adm-row-title"><strong>${esc(u.pseudo || u.uid.slice(0, 8))}</strong>${u.email ? ` <span class="muted small">${esc(u.email)}</span>` : ""}<br />
+        <span class="adm-row-title">${identity}<br />
           <span class="muted small">${esc(u.level)} · ⚡ ${u.xp} XP · 🔥 ${u.streak} j · ✅ ${u.points} point(s) · 🎓 ${u.exams} bilan(x) · 📊 ${u.activities} activité(s) · ${u.mistakes.length} erreur(s) · vu ${esc(fmtDate(u.updated))}</span>
         </span>
         <span class="adm-row-actions">
-          <button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || u.uid.slice(0, 8))}">♻️ Réinitialiser</button>
+          <button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || "Élève " + u.uid.slice(0, 8))}">♻️ Réinitialiser</button>
         </span>
-      </div>`).join("");
+      </div>`;
+    }).join("");
 
     root().innerHTML = `
       ${card("👥 Comptes <span class=\"adm-badge\">" + users.length + " inscrit(s)</span>", `
