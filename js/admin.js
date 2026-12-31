@@ -9,6 +9,7 @@ window.Admin = (function () {
   let CONTENT = null;
   let dirty = false;
   let editing = null;
+  let accountsRows = [];
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -837,6 +838,143 @@ create policy "admin_write_progress" on public.progress
     try { return new Date(iso).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return "?"; }
   }
 
+  function bindResetButtons(scope) {
+    scope.querySelectorAll("[data-reset]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const uid = b.dataset.reset;
+        const name = b.dataset.name;
+        if (!confirm("Réinitialiser toute la progression de « " + name + " » ?\n(XP, points, erreurs → 0. Le compte est conservé.)")) return;
+        b.disabled = true;
+        const { error } = await client
+          .from("progress")
+          .upsert({ user_id: uid, data: blankState(), updated_at: new Date().toISOString() });
+        if (error) {
+          alert("Échec : " + (error.message || "erreur inconnue"));
+          b.disabled = false;
+        } else {
+          renderAccountsTab();
+        }
+      });
+    });
+  }
+
+  function exportAccountsCsv(users) {
+    const head = ["Pseudo", "Email", "Niveau", "XP", "Streak (jours)", "Points validés", "Bilans réussis", "Bilans passés", "Réussite moyenne (%)", "Activités", "Erreurs récentes", "Mots de vocabulaire", "Vu le"];
+    const lines = users.map((u) => {
+      const exams = Object.values(u.examsMap || {});
+      const pcts = exams.map((e) => Number(e && e.pct) || 0);
+      const avg = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : "";
+      const passed = pcts.filter((p) => p >= 80).length;
+      return [u.pseudo || "", u.email || "", u.level, u.xp, u.streak, u.points, passed, pcts.length, avg, u.activities, u.mistakes.length, Object.keys(u.srs || {}).length, fmtDate(u.updated)]
+        .map((v) => {
+          const s = String(v);
+          return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        })
+        .join(";");
+    });
+    const csv = "﻿" + head.join(";") + "\r\n" + lines.join("\r\n") + "\r\n";
+    try {
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "eleves-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    } catch (e) {
+      alert("Export impossible : " + (e.message || e));
+    }
+  }
+
+  function lessonTitle(lvl, order) {
+    try {
+      const list = (window.CONTENT && window.CONTENT.grammar) || [];
+      const g = list.find((p) => p.level === lvl && Number(p.order) === Number(order));
+      return g && g.title ? g.title : "Point " + order;
+    } catch (e) {
+      return "Point " + order;
+    }
+  }
+
+  function goalXpFor(minutes) {
+    return { 5: 30, 10: 60, 20: 120, 30: 200 }[minutes] || 60;
+  }
+
+  function renderStudentDetail(uid) {
+    const u = accountsRows.find((x) => x.uid === uid);
+    if (!u) {
+      renderAccountsTab();
+      return;
+    }
+    const exams = Object.entries(u.examsMap || {}).sort((a, b) => ((a[1] && a[1].at) || "").localeCompare((b[1] && b[1].at) || ""));
+    const lessonKeys = Object.keys(u.lessons || {}).sort();
+    const boxCounts = {};
+    Object.values(u.srs || {}).forEach((c) => {
+      const b = (c && c.box) || 1;
+      boxCounts[b] = (boxCounts[b] || 0) + 1;
+    });
+    const goal = goalXpFor(u.profile && u.profile.dailyMinutes);
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayXp = u.dailyXp && u.dailyXp.date === todayIso ? u.dailyXp.xp : 0;
+    const kpi = (icon, val, sub) => `<div class="adm-kpi"><p class="adm-desc" style="margin:0">${icon} ${val}<br /><span class="muted small">${sub}</span></p></div>`;
+
+    root().innerHTML = `
+      <p><button class="adm-btn ghost" id="adm-back-accounts">← Retour aux comptes</button></p>
+
+      ${card("👤 " + esc(u.pseudo || "Élève"), `
+        <p class="adm-desc">${u.email ? esc(u.email) : "email pas encore synchronisé"} · niveau ${esc(u.level)} · vu ${esc(fmtDate(u.updated))}</p>
+        <div class="adm-kpis" style="margin-top:10px">
+          ${kpi("⚡", u.xp, "XP")}
+          ${kpi("🔥", u.streak + " j", "streak")}
+          ${kpi("✅", u.points, "point(s) validé(s)")}
+          ${kpi("🎯", todayXp + " / " + goal, "XP aujourd'hui (objectif)")}
+          ${kpi("🎓", exams.length ? Math.round(exams.reduce((a, e) => a + (Number(e[1] && e[1].pct) || 0), 0) / exams.length) + "%" : "—", "réussite aux bilans")}
+          ${kpi("📚", Object.keys(u.srs || {}).length, "mot(s) de vocabulaire")}
+        </div>
+      `)}
+
+      ${card("🎓 Bilans", (exams.length
+        ? exams.map(([lvl, e]) => `<p class="adm-desc" style="margin:4px 0">${esc(lvl)} : ${Number(e && e.pct) || 0}% <span class="adm-badge">${(Number(e && e.pct) || 0) >= 80 ? "✅ réussi" : "à revoir"}</span> <span class="muted small">${esc(fmtDay((e && e.at) || ""))}</span></p>`).join("")
+        : '<p class="adm-desc">Aucun bilan passé.</p>'))}
+
+      ${card("✅ Points validés", (lessonKeys.length
+        ? lessonKeys.map((k) => {
+            const parts = String(k).split(":");
+            const lvl = parts[0] || "?";
+            const order = parts[1] || "0";
+            return `<p class="adm-desc" style="margin:4px 0">${esc(lvl)} · ${esc(lessonTitle(lvl, order))}</p>`;
+          }).join("")
+        : '<p class="adm-desc">Aucun point validé pour le moment.</p>'))}
+
+      ${card("📚 Vocabulaire", (() => {
+        const n = Object.keys(u.srs || {}).length;
+        const boxes = Object.keys(boxCounts).sort().map((b) => `boîte ${b} : ${boxCounts[b]}`).join(" · ");
+        const custom = (u.customWords || []).length;
+        return `<p class="adm-desc" style="margin:4px 0">${n} mot(s) en révision${boxes ? " (" + esc(boxes) + ")" : ""}</p>
+          <p class="adm-desc" style="margin:4px 0">${custom} mot(s) dans ses listes personnalisées</p>`;
+      })())}
+
+      ${card("📊 Activités par module", (() => {
+        const entries = Object.entries(u.stats || {}).filter((e) => e[1]);
+        return entries.length
+          ? entries.map(([m, n]) => `<p class="adm-desc" style="margin:4px 0">${esc(moduleLabel(m))} : ${n}</p>`).join("")
+          : '<p class="adm-desc">Aucune activité enregistrée.</p>';
+      })())}
+
+      ${card("📉 Erreurs (20 dernières)", (u.mistakes.length
+        ? u.mistakes.map((m) => `<p class="adm-desc" style="margin:4px 0"><span class="adm-badge">${esc((m && m.t) || "?")}</span> ${esc((m && m.d) || "?")} <span class="muted small">${esc(fmtDay((m && m.at) || ""))}</span></p>`).join("")
+        : '<p class="adm-desc">Aucune erreur enregistrée. 🎉</p>'))}
+
+      <p><button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || "Élève")}">♻️ Réinitialiser la progression de cet élève</button></p>
+    `;
+
+    const backBtn = document.getElementById("adm-back-accounts");
+    if (backBtn) backBtn.addEventListener("click", () => renderAccountsTab());
+    bindResetButtons(root());
+  }
+
   async function renderAccountsTab() {
     root().innerHTML = `<p class="adm-desc">⏳ Chargement des comptes…</p>`;
     let rows = null;
@@ -865,14 +1003,22 @@ create policy "admin_write_progress" on public.progress
           xp: d.xp || 0,
           streak: d.streak || 0,
           points: d.progress && d.progress.lessons ? Object.keys(d.progress.lessons).length : 0,
+          lessons: (d.progress && d.progress.lessons) || {},
+          examsMap: (d.progress && d.progress.exams) || {},
           exams: d.progress && d.progress.exams ? Object.keys(d.progress.exams).length : 0,
           mistakes: Array.isArray(d.mistakes) ? d.mistakes : [],
           activities: d.stats ? Object.values(d.stats).reduce((a, b) => a + (b || 0), 0) : 0,
+          stats: d.stats || {},
+          srs: d.srs || {},
+          customWords: Array.isArray(d.customWords) ? d.customWords : [],
+          profile: d.profile || {},
+          dailyXp: d.dailyXp || { date: "", xp: 0 },
           lastActivity: d.lastActivity || "",
           updated: r.updated_at,
         };
       })
       .sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+    accountsRows = users;
 
     const totalXp = users.reduce((a, u) => a + u.xp, 0);
     const totalPoints = users.reduce((a, u) => a + u.points, 0);
@@ -895,6 +1041,7 @@ create policy "admin_write_progress" on public.progress
           <span class="muted small">${esc(u.level)} · ⚡ ${u.xp} XP · 🔥 ${u.streak} j · ✅ ${u.points} point(s) · 🎓 ${u.exams} bilan(x) · 📊 ${u.activities} activité(s) · ${u.mistakes.length} erreur(s) · vu ${esc(fmtDate(u.updated))}</span>
         </span>
         <span class="adm-row-actions">
+          <button class="adm-mini" data-detail="${esc(u.uid)}">👤 Voir</button>
           <button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || "Élève " + u.uid.slice(0, 8))}">♻️ Réinitialiser</button>
         </span>
       </div>`;
@@ -907,6 +1054,7 @@ create policy "admin_write_progress" on public.progress
           <div class="adm-subcard" style="margin:0"><p class="adm-desc" style="margin:0">✅ Points validés (tous comptes)<br /><strong style="font-size:1.3rem">${totalPoints}</strong></p></div>
         </div>
         <p class="adm-desc" style="margin-top:10px">📊 Activités réalisées (total) : <strong>${totalActs}</strong></p>
+        <button class="adm-btn ghost" data-export="1" style="margin-top:10px">📥 Exporter en Excel (CSV)</button>
       `)}
 
       ${topMistakes.length ? card("📉 Erreurs les plus fréquentes", `
@@ -918,22 +1066,12 @@ create policy "admin_write_progress" on public.progress
       <p class="adm-desc">💡 La réinitialisation met la progression de l'élève à zéro dans le cloud ; elle prend effet à sa prochaine ouverture de l'app. Son pseudo et son compte sont conservés.</p>
     `;
 
-    root().querySelectorAll("[data-reset]").forEach((b) => {
-      b.addEventListener("click", async () => {
-        const uid = b.dataset.reset;
-        const name = b.dataset.name;
-        if (!confirm("Réinitialiser toute la progression de « " + name + " » ?\n(XP, points, erreurs → 0. Le compte est conservé.)")) return;
-        b.disabled = true;
-        const { error } = await client
-          .from("progress")
-          .upsert({ user_id: uid, data: blankState(), updated_at: new Date().toISOString() });
-        if (error) {
-          alert("Échec : " + (error.message || "erreur inconnue"));
-          b.disabled = false;
-        } else {
-          renderAccountsTab();
-        }
-      });
+    bindResetButtons(root());
+    root().querySelectorAll("[data-detail]").forEach((b) => {
+      b.addEventListener("click", () => renderStudentDetail(b.dataset.detail));
+    });
+    root().querySelectorAll("[data-export]").forEach((b) => {
+      b.addEventListener("click", () => exportAccountsCsv(accountsRows));
     });
   }
 
