@@ -807,6 +807,131 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
     });
   }
 
+  // ============ COMPTES ============
+
+  function blankState() {
+    return {
+      level: "A1", xp: 0, streak: 0, lastActiveDay: null,
+      stats: { quiz: 0, flashcards: 0, grammar: 0, listening: 0, reading: 0, dictation: 0 },
+      srs: {}, customWords: [], mistakes: [],
+      profile: { avatar: "🙂", objective: "", dailyMinutes: 10, themes: [], onboarded: false, aiIntroSeen: false, themeMode: "" },
+      progress: { lessons: {}, units: {}, exams: {} },
+      dailyXp: { date: "", xp: 0 }, lastActivity: "", updatedAt: 0
+    };
+  }
+
+  function progressSqlHint(err) {
+    return `
+      <p class="adm-msg err">Erreur : ${esc(err.message || err)}</p>
+      <p class="adm-desc" style="margin-top:8px">Pour voir les comptes, exécute ce SQL dans Supabase → SQL Editor (il autorise ton compte admin à lire la table des élèves) :</p>
+      <div class="adm-sql">drop policy if exists "admin_read_progress" on public.progress;
+create policy "admin_read_progress" on public.progress
+  for select using (auth.jwt() ->> 'email' = '${esc(ADMIN_SQL_EMAIL)}');
+drop policy if exists "admin_write_progress" on public.progress;
+create policy "admin_write_progress" on public.progress
+  for update using (auth.jwt() ->> 'email' = '${esc(ADMIN_SQL_EMAIL)}')
+  with check (auth.jwt() ->> 'email' = '${esc(ADMIN_SQL_EMAIL)}');</div>`;
+  }
+
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return "?"; }
+  }
+
+  async function renderAccountsTab() {
+    root().innerHTML = `<p class="adm-desc">⏳ Chargement des comptes…</p>`;
+    let rows = null;
+    let err = null;
+    try {
+      const res = await client.from("progress").select("user_id, data, updated_at");
+      if (res.error) throw res.error;
+      rows = res.data || [];
+    } catch (e) {
+      err = e;
+    }
+
+    if (err) {
+      root().innerHTML = card("👥 Comptes", progressSqlHint(err));
+      return;
+    }
+
+    const users = rows
+      .map((r) => {
+        const d = r.data || {};
+        return {
+          uid: r.user_id,
+          pseudo: d.pseudo || (d.profile && d.profile.pseudo) || (d.email ? d.email.split("@")[0] : ""),
+          email: d.email || "",
+          level: d.level || "?",
+          xp: d.xp || 0,
+          streak: d.streak || 0,
+          points: d.progress && d.progress.lessons ? Object.keys(d.progress.lessons).length : 0,
+          exams: d.progress && d.progress.exams ? Object.keys(d.progress.exams).length : 0,
+          mistakes: Array.isArray(d.mistakes) ? d.mistakes : [],
+          activities: d.stats ? Object.values(d.stats).reduce((a, b) => a + (b || 0), 0) : 0,
+          lastActivity: d.lastActivity || "",
+          updated: r.updated_at,
+        };
+      })
+      .sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+
+    const totalXp = users.reduce((a, u) => a + u.xp, 0);
+    const totalPoints = users.reduce((a, u) => a + u.points, 0);
+    const totalActs = users.reduce((a, u) => a + u.activities, 0);
+
+    const mistakesCount = {};
+    users.forEach((u) => u.mistakes.forEach((m) => {
+      const key = (m && m.d) ? String(m.d) : "?";
+      mistakesCount[key] = (mistakesCount[key] || 0) + 1;
+    }));
+    const topMistakes = Object.entries(mistakesCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+    const rowsHtml = users.map((u) => `
+      <div class="adm-row" style="flex-wrap:wrap">
+        <span class="adm-row-title"><strong>${esc(u.pseudo || u.uid.slice(0, 8))}</strong>${u.email ? ` <span class="muted small">${esc(u.email)}</span>` : ""}<br />
+          <span class="muted small">${esc(u.level)} · ⚡ ${u.xp} XP · 🔥 ${u.streak} j · ✅ ${u.points} point(s) · 🎓 ${u.exams} bilan(x) · 📊 ${u.activities} activité(s) · ${u.mistakes.length} erreur(s) · vu ${esc(fmtDate(u.updated))}</span>
+        </span>
+        <span class="adm-row-actions">
+          <button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || u.uid.slice(0, 8))}">♻️ Réinitialiser</button>
+        </span>
+      </div>`).join("");
+
+    root().innerHTML = `
+      ${card("👥 Comptes <span class=\"adm-badge\">" + users.length + " inscrit(s)</span>", `
+        <div class="adm-grid2">
+          <div class="adm-subcard" style="margin:0"><p class="adm-desc" style="margin:0">⚡ XP cumulés<br /><strong style="font-size:1.3rem">${totalXp}</strong></p></div>
+          <div class="adm-subcard" style="margin:0"><p class="adm-desc" style="margin:0">✅ Points validés (tous comptes)<br /><strong style="font-size:1.3rem">${totalPoints}</strong></p></div>
+        </div>
+        <p class="adm-desc" style="margin-top:10px">📊 Activités réalisées (total) : <strong>${totalActs}</strong></p>
+      `)}
+
+      ${topMistakes.length ? card("📉 Erreurs les plus fréquentes", `
+        ${topMistakes.map(([d, n], i) => `<p class="adm-desc" style="margin:4px 0">${i + 1}. ${esc(d)} <span class="adm-badge">${n}x</span></p>`).join("")}
+      `) : ""}
+
+      ${card("🔎 Détail par élève", rowsHtml || '<p class="adm-desc">Aucun compte inscrit pour le moment (ou aucune sauvegarde cloud encore synchronisée).</p>')}
+
+      <p class="adm-desc">💡 La réinitialisation met la progression de l'élève à zéro dans le cloud ; elle prend effet à sa prochaine ouverture de l'app. Son pseudo et son compte sont conservés.</p>
+    `;
+
+    root().querySelectorAll("[data-reset]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const uid = b.dataset.reset;
+        const name = b.dataset.name;
+        if (!confirm("Réinitialiser toute la progression de « " + name + " » ?\n(XP, points, erreurs → 0. Le compte est conservé.)")) return;
+        b.disabled = true;
+        const { error } = await client
+          .from("progress")
+          .upsert({ user_id: uid, data: blankState(), updated_at: new Date().toISOString() });
+        if (error) {
+          alert("Échec : " + (error.message || "erreur inconnue"));
+          b.disabled = false;
+        } else {
+          renderAccountsTab();
+        }
+      });
+    });
+  }
+
   // ============ SQUELETTE + ROUTAGE ============
 
   function tabBar() {
@@ -833,6 +958,7 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
     if (tab === "maintenance") await renderMaintenanceTab();
     else if (tab === "content") renderContentTab();
     else if (tab === "settings") renderSettingsTab();
+    else if (tab === "accounts") renderAccountsTab();
     else renderSoon();
   }
 

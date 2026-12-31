@@ -30,10 +30,14 @@ window.Sync = (function () {
     const uid = userId();
     if (!c || !uid || tableMissing || applyingRemote || !loaded) return false;
     const s = window.Storage.load();
+    const enriched = Object.assign({}, s, {
+      pseudo: window.Auth ? window.Auth.getPseudo() : "",
+      email: window.Auth ? window.Auth.getEmail() : ""
+    });
     try {
       const { error } = await c.from("progress").upsert({
         user_id: uid,
-        data: s,
+        data: enriched,
         updated_at: new Date().toISOString()
       });
       if (error) {
