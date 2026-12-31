@@ -849,7 +849,8 @@ create policy "admin_write_progress" on public.progress
           .from("progress")
           .upsert({ user_id: uid, data: blankState(), updated_at: new Date().toISOString() });
         if (error) {
-          alert("Échec : " + (error.message || "erreur inconnue"));
+          const msg = error.message || "erreur inconnue";
+          alert("Échec : " + msg + (/row-level security/i.test(msg) ? "\n\n💡 Il manque une règle d'accès admin dans Supabase : exécute le SQL « supabase-progress-admin.sql » complet dans le SQL Editor (il contient la règle d'insertion)." : ""));
           b.disabled = false;
         } else {
           renderAccountsTab();
