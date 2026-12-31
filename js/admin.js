@@ -14,7 +14,7 @@ window.Admin = (function () {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function root() { return document.getElementById("admin-root"); }
+  function root() { return document.getElementById("adm-tab-body") || document.getElementById("admin-root"); }
   function who(text) {
     const el = document.getElementById("admin-who");
     if (el) el.textContent = text;
