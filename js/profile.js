@@ -124,7 +124,7 @@ window.Profile = (function () {
         </div>
       </div>
 
-      ${(window.Auth.getEmail() || "").toLowerCase() === (((window.MAINTENANCE || {}).email) || "").toLowerCase() ? `
+      ${(window.MAINTENANCE && window.MAINTENANCE.matches && window.MAINTENANCE.matches(window.Auth.getEmail())) ? `
       <div class="pf-card">
         <h4>🎛️ Dashboard admin</h4>
         <div class="row-center" style="margin:6px 0 0">

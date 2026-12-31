@@ -195,7 +195,7 @@
   function maintenanceOn() {
     const m = window.MAINTENANCE;
     if (!m || !m.on) return false;
-    return (window.Auth.getEmail() || "").toLowerCase() !== String(m.email).toLowerCase();
+    return !m.matches(window.Auth.getEmail());
   }
 
   function renderMaintenance() {

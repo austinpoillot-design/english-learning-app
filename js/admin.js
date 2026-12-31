@@ -1,6 +1,10 @@
 window.Admin = (function () {
-  const ADMIN_EMAIL = ((window.MAINTENANCE && window.MAINTENANCE.email) || "").toLowerCase();
+  const ADMIN_SQL_EMAIL = "austin.poillot@icloud.com";
   let client = null;
+
+  function isAdminEmail(email) {
+    return !!(window.MAINTENANCE && window.MAINTENANCE.matches && window.MAINTENANCE.matches(email));
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -94,16 +98,16 @@ window.Admin = (function () {
 alter table public.app_settings enable row level security;
 create policy "app_settings_read" on public.app_settings for select using (true);
 create policy "app_settings_update" on public.app_settings
-  for update using (auth.jwt() ->> 'email' = '${esc(ADMIN_EMAIL)}')
-  with check (auth.jwt() ->> 'email' = '${esc(ADMIN_EMAIL)}');
+  for update using (auth.jwt() ->> 'email' = '${esc(ADMIN_SQL_EMAIL)}')
+  with check (auth.jwt() ->> 'email' = '${esc(ADMIN_SQL_EMAIL)}');
 create policy "app_settings_insert" on public.app_settings
-  for insert with check (auth.jwt() ->> 'email' = '${esc(ADMIN_EMAIL)}');
+  for insert with check (auth.jwt() ->> 'email' = '${esc(ADMIN_SQL_EMAIL)}');
 insert into public.app_settings (key, value)
 values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
   }
 
   async function renderDashboard() {
-    who("Connecté · " + ADMIN_EMAIL);
+    who("Connecté · Admin");
     let current = null;
     let loadErr = null;
     try {
@@ -114,7 +118,7 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
 
     root().innerHTML = `
       ${card(`🛠️ Maintenance <span class="adm-state ${current ? "on" : "off"}" id="adm-state">${current ? "● ACTIVÉE" : "○ DÉSACTIVÉE"}</span>`, `
-        <p class="adm-desc">Active la maintenance : tous les comptes sauf <strong>${esc(ADMIN_EMAIL)}</strong> voient l'écran de maintenance, et les visiteurs ne peuvent plus se connecter. Effet immédiat à la prochaine visite de chaque élève (aucun redéploiement).</p>
+        <p class="adm-desc">Active la maintenance : tous les comptes sauf <strong>ton compte admin</strong> voient l'écran de maintenance, et les visiteurs ne peuvent plus se connecter. Effet immédiat à la prochaine visite de chaque élève (aucun redéploiement).</p>
         <div class="adm-actions">
           <button class="adm-switch ${current ? "checked" : ""}" id="adm-switch" title="Basculer la maintenance"></button>
           <span class="muted small" id="adm-switch-label">${current ? "App fermée pour les élèves" : "App ouverte à tous"}</span>
@@ -171,7 +175,7 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
     const session = data && data.session;
     if (!session) return renderLogin();
     const email = (session.user.email || "").toLowerCase();
-    if (email !== ADMIN_EMAIL) return renderDenied(email);
+    if (!isAdminEmail(email)) return renderDenied(email);
     return renderDashboard();
   }
 

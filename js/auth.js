@@ -89,7 +89,7 @@ window.Auth = (function () {
   function maintenanceLocked() {
     const m = window.MAINTENANCE;
     if (!m || !m.on) return false;
-    return (getEmail() || "").toLowerCase() !== String(m.email).toLowerCase();
+    return !m.matches(getEmail());
   }
 
   function renderMaintenance() {
