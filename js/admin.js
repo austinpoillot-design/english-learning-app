@@ -29,8 +29,13 @@ window.Admin = (function () {
   function markDirty() { dirty = true; }
   function cloneContent() { CONTENT = JSON.parse(JSON.stringify(window.CONTENT)); }
 
+  function stripEmoji(s) {
+    try { return String(s).replace(/^[\s\p{Extended_Pictographic}\uFE0F\u200D]+/u, ""); }
+    catch (e) { return String(s); }
+  }
+
   function card(title, body, extraClass) {
-    return `<div class="adm-card ${extraClass || ""}"><h3>${title}</h3>${body}</div>`;
+    return `<div class="adm-card ${extraClass || ""}"><h3>${stripEmoji(title)}</h3>${body}</div>`;
   }
 
   // ============ AUTH ============
@@ -126,21 +131,22 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
     try { current = await readMaintenance(); } catch (err) { loadErr = err; }
 
     root().innerHTML = `
-      ${card(`🛠️ Maintenance <span class="adm-state ${current ? "on" : "off"}" id="adm-state">${current ? "● ACTIVÉE" : "○ DÉSACTIVÉE"}</span>`, `
-        <p class="adm-desc">Active la maintenance : tous les comptes sauf <strong>ton compte admin</strong> voient l'écran de maintenance, et les visiteurs ne peuvent plus se connecter. Effet immédiat à la prochaine visite de chaque élève (aucun redéploiement).</p>
-        <div class="adm-actions">
+      ${card("", `
+        <p class="adm-overline">Mode maintenance</p>
+        <div class="adm-switch-row">
+          <span class="adm-bigstate ${current ? "off" : "on"}">${current ? "App fermée pour les élèves" : "App ouverte à tous"}</span>
           <button class="adm-switch ${current ? "checked" : ""}" id="adm-switch" title="Basculer la maintenance"></button>
-          <span class="muted small" id="adm-switch-label">${current ? "App fermée pour les élèves" : "App ouverte à tous"}</span>
         </div>
         <div id="adm-maint-msg"></div>
         ${loadErr ? maintenanceSqlHint(loadErr) : ""}
       `)}
-      ${card("Quand la maintenance est active", `
-        <div class="adm-row"><span class="adm-row-title">Comptes élèves</span><span class="adm-row-title"><strong>Écran de maintenance</strong></span></div>
-        <div class="adm-row"><span class="adm-row-title">Visiteurs</span><span class="adm-row-title"><strong>Connexion impossible</strong></span></div>
-        <div class="adm-row"><span class="adm-row-title">Ton compte admin</span><span class="adm-row-title"><strong>Accès normal</strong></span></div>
-        <p class="adm-desc" style="margin-top:10px">Effet à la prochaine visite de chaque élève, sans redéploiement.</p>
-      `)}
+      <div class="adm-section">
+        <h4 class="adm-section-h">Quand la maintenance est active</h4>
+        <div class="adm-kv"><span>Comptes élèves</span><strong>Écran de maintenance</strong></div>
+        <div class="adm-kv"><span>Visiteurs</span><strong>Connexion impossible</strong></div>
+        <div class="adm-kv"><span>Ton compte admin</span><strong>Accès normal</strong></div>
+        <p class="adm-desc" style="margin:10px 0 0">Effet à la prochaine visite de chaque élève, sans redéploiement.</p>
+      </div>
     `;
     document.getElementById("adm-switch").addEventListener("click", () => toggleMaintenance(!current));
   }
@@ -184,7 +190,7 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
             <button class="adm-mini danger" data-act="del" data-lv="${lv}" data-order="${p.order}" title="Supprimer">🗑</button>
           </span>
         </div>`).join("");
-      return card(`📗 Niveau ${lv} <span class="adm-badge">${pts.length} point(s) · bilan : ${bilan.length} question(s)</span>`, `
+      return card(`Niveau ${lv} <span class="adm-badge">${pts.length} ${pts.length > 1 ? "points" : "point"} · bilan : ${bilan.length} ${bilan.length > 1 ? "questions" : "question"}</span>`, `
         ${rows || '<p class="adm-desc">Aucun point pour ce niveau.</p>'}
         <div class="adm-actions">
           <button class="adm-btn" data-act="add" data-lv="${lv}">➕ Ajouter un point</button>
@@ -969,7 +975,7 @@ create policy "admin_write_progress" on public.progress
     const goal = goalXpFor(u.profile && u.profile.dailyMinutes);
     const todayIso = new Date().toISOString().slice(0, 10);
     const todayXp = u.dailyXp && u.dailyXp.date === todayIso ? u.dailyXp.xp : 0;
-    const kpi = (icon, val, sub) => `<div class="adm-kpi"><p class="adm-desc" style="margin:0">${icon} ${val}<br /><span class="muted small">${sub}</span></p></div>`;
+    const kpi = (val, sub) => `<div class="adm-kpi"><p class="adm-kpi-num">${val}</p><p class="adm-kpi-lbl">${sub}</p></div>`;
 
     root().innerHTML = `
       <p><button class="adm-btn ghost" id="adm-back-accounts">← Retour aux comptes</button></p>
@@ -977,12 +983,12 @@ create policy "admin_write_progress" on public.progress
       ${card("👤 " + esc(u.pseudo || "Élève"), `
         <p class="adm-desc">${u.email ? esc(u.email) : "email pas encore synchronisé"} · niveau ${esc(u.level)} · vu ${esc(fmtDate(u.updated))}</p>
         <div class="adm-kpis" style="margin-top:10px">
-          ${kpi("⚡", u.xp, "XP")}
-          ${kpi("🔥", u.streak + " j", "streak")}
-          ${kpi("✅", u.points, "point(s) validé(s)")}
-          ${kpi("🎯", todayXp + " / " + goal, "XP aujourd'hui (objectif)")}
-          ${kpi("🎓", exams.length ? Math.round(exams.reduce((a, e) => a + (Number(e[1] && e[1].pct) || 0), 0) / exams.length) + "%" : "—", "réussite aux bilans")}
-          ${kpi("📚", Object.keys(u.srs || {}).length, "mot(s) de vocabulaire")}
+          ${kpi(u.xp, "XP")}
+          ${kpi(u.streak + " j", "streak")}
+          ${kpi(u.points, "points validés")}
+          ${kpi(todayXp + " / " + goal, "XP aujourd'hui (objectif)")}
+          ${kpi(exams.length ? Math.round(exams.reduce((a, e) => a + (Number(e[1] && e[1].pct) || 0), 0) / exams.length) + " %" : "—", "réussite aux bilans")}
+          ${kpi(Object.keys(u.srs || {}).length, "mots de vocabulaire")}
         </div>
       `)}
 
@@ -1081,39 +1087,42 @@ create policy "admin_write_progress" on public.progress
     const rowsHtml = users.map((u) => {
       const hasIdentity = !!(u.pseudo || u.email);
       const searchKey = ((u.pseudo || "") + " " + (u.email || "")).toLowerCase();
-      const identity = u.pseudo
-        ? `<strong>${esc(u.pseudo)}</strong>`
-        : `<strong>Élève ${esc(u.uid.slice(0, 8))}</strong>`;
+      const name = u.pseudo || "Élève " + u.uid.slice(0, 8);
       return `
-      <div class="adm-row" style="flex-wrap:wrap" data-search="${esc(searchKey)}">
-        <span class="adm-row-title">
-          ${identity} <span class="adm-badge">${esc(u.level)}</span>${hasIdentity ? "" : ` <span class="muted small">(pseudo et email apparaîtront dès que l'élève rouvrira l'app)</span>`}<br />
-          <span class="muted small">${u.xp} XP · streak ${u.streak} j · ${u.activities} activités · ${u.mistakes.length} erreurs</span><br />
-          <span class="muted small">Vu le ${esc(fmtDate(u.updated))}</span>
-        </span>
-        <span class="adm-row-actions">
-          <button class="adm-mini" data-detail="${esc(u.uid)}">Voir</button>
-          <button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || "Élève " + u.uid.slice(0, 8))}">Réinitialiser</button>
-        </span>
+      <div class="adm-student" data-search="${esc(searchKey)}">
+        <div class="adm-student-top">
+          <strong>${esc(name)}</strong>
+          <span class="adm-badge">${esc(u.level)}</span>
+        </div>
+        ${hasIdentity ? "" : '<p class="adm-muted-line">(pseudo et email apparaîtront dès que l\'élève rouvrira l\'app)</p>'}
+        <p class="adm-muted-line">${u.xp} XP · streak ${u.streak} j · ${u.activities} activités · ${u.mistakes.length} erreurs</p>
+        <p class="adm-muted-line">Vu le ${esc(fmtDate(u.updated))}</p>
+        <div class="adm-student-actions">
+          <button class="adm-txtbtn" data-detail="${esc(u.uid)}">Voir</button>
+          <button class="adm-txtbtn danger" data-reset="${esc(u.uid)}" data-name="${esc(name)}">Réinitialiser</button>
+        </div>
       </div>`;
     }).join("");
 
     root().innerHTML = `
-      ${card("👥 Comptes", `
+      <div class="adm-card">
         <div class="adm-kpis">
-          <div class="adm-kpi"><p class="adm-desc" style="margin:0"><strong style="font-size:1.35rem">${users.length}</strong><br /><span class="muted small">inscrits</span></p></div>
-          <div class="adm-kpi"><p class="adm-desc" style="margin:0"><strong style="font-size:1.35rem">${totalActs}</strong><br /><span class="muted small">activités</span></p></div>
+          <div class="adm-kpi"><p class="adm-kpi-num">${users.length}</p><p class="adm-kpi-lbl">inscrits</p></div>
+          <div class="adm-kpi"><p class="adm-kpi-num">${totalActs}</p><p class="adm-kpi-lbl">activités</p></div>
         </div>
-        <button class="adm-btn ghost" data-export="1" style="margin-top:12px">Export en CSV</button>
-      `)}
+        <div style="text-align:center;margin-top:8px"><button class="adm-txtbtn" data-export="1">Exporter en CSV</button></div>
+      </div>
 
-      ${card("🔎 Rechercher un élève", `
-        <input type="search" id="adm-search" class="adm-input" placeholder="Pseudo ou email" autocomplete="off" />
-      `)}
+      <div class="adm-section">
+        <h4 class="adm-section-h">Rechercher un élève</h4>
+        <input type="search" id="adm-search" class="adm-input" placeholder="Pseudo ou email" autocomplete="off" style="margin-bottom:0" />
+      </div>
 
-      ${card("Détail par élève", rowsHtml || '<p class="adm-desc">Aucun compte inscrit pour le moment (ou aucune sauvegarde cloud encore synchronisée).</p>')}
+      <div class="adm-card">
+        ${rowsHtml || '<p class="adm-desc" style="margin:0">Aucun compte inscrit pour le moment (ou aucune sauvegarde cloud encore synchronisée).</p>'}
+      </div>
 
-      <p class="adm-desc">💡 Réinitialiser remet la progression à zéro à la prochaine ouverture ; le compte est conservé.</p>
+      <p class="adm-desc">Réinitialiser remet la progression à zéro à la prochaine ouverture ; le compte est conservé.</p>
     `;
 
     const searchInput = document.getElementById("adm-search");
@@ -1262,34 +1271,35 @@ create policy "admin_write_progress" on public.progress
     const topDetails = Object.entries(mistDetailAgg).sort((a, b) => b[1] - a[1]).slice(0, 5);
     const totalMistakes = mistTypeEntries.reduce((a, e) => a + e[1], 0);
 
-    const kpi = (icon, val, sub) => `<div class="adm-kpi"><p class="adm-desc" style="margin:0">${icon} ${val}<br /><span class="muted small">${sub}</span></p></div>`;
+    const kpi = (val, sub) => `<div class="adm-kpi"><p class="adm-kpi-num">${val}</p><p class="adm-kpi-lbl">${sub}</p></div>`;
 
     root().innerHTML = `
-      ${card("📊 Vue d'ensemble", `<div class="adm-kpis">
-        ${kpi("👥", users.length, "élève(s) inscrit(s)")}
-        ${kpi("🟢", activeCount + " (" + pctOf(activeCount, users.length) + "%)", "actif(s) sur 7 jours")}
-        ${kpi("⚡", totalXp, "XP cumulés")}
-        ${kpi("✅", totalPoints, "point(s) validé(s)")}
-        ${kpi("🎓", examAvgPct === null ? "—" : examAvgPct + "%", "réussite moyenne aux bilans")}
-        ${kpi("🔥", streakAvg + " j", "streak moyen")}
-      </div>`)}
+      <div class="adm-kpis" style="margin-bottom:14px">
+        ${kpi(users.length, "élèves inscrits")}
+        ${kpi(activeCount + " (" + pctOf(activeCount, users.length) + " %)", "actifs sur 7 jours")}
+        ${kpi(totalXp, "XP cumulés")}
+        ${kpi(totalPoints, "points validés")}
+        ${kpi(streakAvg + " j", "streak moyen")}
+        ${kpi(examAvgPct === null ? "—" : examAvgPct + " %", "réussite aux bilans")}
+      </div>
 
       <div class="adm-charts">
         ${chartCard("📚 Activités par module", "st-ch-acts", fallbackList(actEntries, moduleLabel))}
         ${chartCard("📉 Erreurs par type", "st-ch-mist", fallbackList(mistTypeEntries, (t) => t))}
-        ${chartCard("📈 Taux de réussite aux bilans (%)", "st-ch-exams", examsList.length
-          ? examsList.map((e) => `<p class="adm-desc" style="margin:3px 0">${esc(e.level)} · ${esc(fmtDay(e.at))} : ${e.pct}%${e.pseudo ? " — " + esc(e.pseudo) : ""}</p>`).join("")
-          : '<p class="adm-desc" style="margin:3px 0">Aucun bilan passé pour le moment.</p>', true)}
         ${chartCard("⚡ XP par élève", "st-ch-xp", fallbackList(users.slice().sort((a, b) => b.xp - a.xp).slice(0, 10).map((u) => [u.pseudo || "Élève", u.xp]), (x) => x))}
       </div>
 
-      ${card("✅ Points validés par niveau", (levelOrder.length
-        ? levelOrder.map((l) => `<p class="adm-desc" style="margin:4px 0">${esc(l)} : ${pointsByLevel[l]} point(s) <span class="adm-badge">${pctOf(pointsByLevel[l], totalPoints)}%</span></p>`).join("")
+      ${card("Points validés par niveau", (levelOrder.length
+        ? levelOrder.map((l) => {
+            const pct = pctOf(pointsByLevel[l], totalPoints);
+            return `<div class="adm-kv"><span>${esc(l)} : ${pointsByLevel[l]} ${pointsByLevel[l] > 1 ? "points" : "point"}</span><strong>${pct} %</strong></div>
+              <div class="adm-bar"><span style="width:${pct}%"></span></div>`;
+          }).join("")
         : '<p class="adm-desc">Aucun point validé pour le moment.</p>'))}
 
-      ${card("📉 Top erreurs (détail)", (topDetails.length
-        ? topDetails.map(([d, n], i) => `<p class="adm-desc" style="margin:4px 0">${i + 1}. ${esc(d)} <span class="adm-badge">${n}x · ${pctOf(n, totalMistakes)}%</span></p>`).join("")
-        : '<p class="adm-desc">Aucune erreur enregistrée. 🎉</p>'))}
+      ${card("Top erreurs", (topDetails.length
+        ? topDetails.map(([d, n]) => `<div class="adm-kv"><span>${esc(d)}</span><strong>${n}×</strong></div>`).join("")
+        : '<p class="adm-desc">Aucune erreur enregistrée.</p>'))}
     `;
 
     await drawStatCharts({ actEntries, mistTypeEntries, examsList, users });
@@ -1328,29 +1338,6 @@ create policy "admin_write_progress" on public.progress
         type: "doughnut",
         data: { labels: A.mistTypeEntries.map((e) => e[0]), datasets: [{ data: A.mistTypeEntries.map((e) => e[1]), backgroundColor: CHART_COLORS }] },
         options: baseOpts,
-      });
-    }
-
-    if (A.examsList.length) {
-      mk("st-ch-exams", {
-        type: "line",
-        data: {
-          labels: A.examsList.map((e) => e.level + " · " + fmtDay(e.at)),
-          datasets: [{
-            label: "Réussite (%)",
-            data: A.examsList.map((e) => e.pct),
-            borderColor: "#2438B8",
-            backgroundColor: "rgba(36, 56, 184, 0.12)",
-            fill: true,
-            tension: 0.3,
-          }],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: { y: { min: 0, max: 100, ticks: { callback: (v) => v + "%" } } },
-          plugins: { legend: { display: false } },
-        },
       });
     }
 
@@ -1475,8 +1462,7 @@ create policy "admin_write_progress" on public.progress
     const rules = await fetchRules();
 
     root().innerHTML = `
-      ${card("🔔 Annonces push", `
-        <p class="adm-desc">📱 Appareils abonnés : <strong>${subsCount}</strong></p>
+      ${card(`Envoyer une annonce <span class="adm-badge">${subsCount} appareils</span>`, `
         <label class="adm-field"><span>Destinataire</span>
           <select id="push-target" class="adm-input">
             <option value="all">📢 Tous les élèves</option>
@@ -1490,10 +1476,10 @@ create policy "admin_write_progress" on public.progress
           <textarea id="push-body" class="adm-input" rows="3" maxlength="240" placeholder="Nouveau chapitre disponible : le passé composé ! 💪"></textarea>
         </label>
         <p class="adm-desc" id="push-result" style="min-height:1.2em"></p>
-        <button class="adm-btn" id="push-send">🚀 Envoyer l'annonce</button>
+        <button class="adm-btn full" id="push-send">Envoyer l'annonce</button>
       `)}
 
-      ${card("⏰ Notifications régulières", `
+      ${card("Notifications quotidiennes", `
         <p class="adm-desc">Envois automatiques chaque jour, personnalisés pour chaque élève (les variables {pseudo}, {xp}, {streak}, {level} sont remplacées par SES valeurs).</p>
         <button class="adm-btn ghost" id="rule-new" style="margin-bottom:8px">➕ Nouvelle notification quotidienne</button>
         <div id="rule-form-zone"></div>
@@ -1532,7 +1518,7 @@ create policy "admin_write_progress" on public.progress
         msg.textContent = "Échec : " + (e.message || e);
       }
       sendBtn.disabled = false;
-      sendBtn.textContent = "🚀 Envoyer l'annonce";
+      sendBtn.textContent = "Envoyer l'annonce";
     });
   }
 
@@ -1709,12 +1695,12 @@ create policy "admin_write_progress" on public.progress
 
   function tabBar() {
     const tabs = [
-      ["maintenance", "🛠️ Maintenance"],
-      ["content", "📚 Contenu"],
-      ["stats", "📊 Statistiques"],
-      ["accounts", "👥 Comptes"],
-      ["push", "🔔 Annonces"],
-      ["settings", "⚙️ Réglages"],
+      ["maintenance", "Maintenance"],
+      ["content", "Contenu"],
+      ["stats", "Statistiques"],
+      ["accounts", "Comptes"],
+      ["push", "Annonces"],
+      ["settings", "Réglages"],
     ];
     return `<div class="adm-tabs">${tabs.map(([id, label]) => `<button class="adm-tab ${tab === id ? "on" : ""}" data-tab="${id}">${label}</button>`).join("")}</div>`;
   }
