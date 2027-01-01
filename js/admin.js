@@ -135,6 +135,12 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
         <div id="adm-maint-msg"></div>
         ${loadErr ? maintenanceSqlHint(loadErr) : ""}
       `)}
+      ${card("Quand la maintenance est active", `
+        <div class="adm-row"><span class="adm-row-title">Comptes élèves</span><span class="adm-row-title"><strong>Écran de maintenance</strong></span></div>
+        <div class="adm-row"><span class="adm-row-title">Visiteurs</span><span class="adm-row-title"><strong>Connexion impossible</strong></span></div>
+        <div class="adm-row"><span class="adm-row-title">Ton compte admin</span><span class="adm-row-title"><strong>Accès normal</strong></span></div>
+        <p class="adm-desc" style="margin-top:10px">Effet à la prochaine visite de chaque élève, sans redéploiement.</p>
+      `)}
     `;
     document.getElementById("adm-switch").addEventListener("click", () => toggleMaintenance(!current));
   }
@@ -777,14 +783,21 @@ values ('maintenance', 'false'::jsonb) on conflict (key) do nothing;</div>`;
   function renderSettingsTab() {
     const saved = ghToken();
     root().innerHTML = `
-      ${card("⚙️ Token GitHub (publication en 1 clic)", `
-        <p class="adm-desc">Le token est stocké uniquement dans ce navigateur, jamais dans le code. Pour le créer : github.com → photo → Settings → Developer settings → Fine-grained tokens → Generate new token → <strong>Only select repositories</strong> (english-learning-app) → Permissions → <strong>Contents : Read and write</strong>.</p>
+      ${card("🔑 Token GitHub", `
         <input type="password" id="st-token" class="adm-input" placeholder="ghp_… ou github_pat_…" value="${esc(saved)}" autocomplete="off" />
         <div class="adm-actions">
-          <button class="adm-btn" id="st-save">💾 Enregistrer le token</button>
-          <button class="adm-btn ghost" id="st-test">🔍 Tester la connexion</button>
+          <button class="adm-btn" id="st-save">Enregistrer</button>
+          <button class="adm-btn ghost" id="st-test">Tester</button>
         </div>
         <div id="st-msg"></div>
+        <p class="adm-desc" style="margin-top:10px">Stocké uniquement dans ce navigateur, jamais dans le code.</p>
+      `)}
+      ${card("📘 Créer un token", `
+        <p class="adm-desc" style="margin:4px 0">1. github.com → photo → <strong>Settings</strong></p>
+        <p class="adm-desc" style="margin:4px 0">2. <strong>Developer settings</strong> → Fine-grained tokens</p>
+        <p class="adm-desc" style="margin:4px 0">3. <strong>Generate new token</strong></p>
+        <p class="adm-desc" style="margin:4px 0">4. Only select repositories : <strong>english-learning-app</strong></p>
+        <p class="adm-desc" style="margin:4px 0">5. Permissions → Contents : <strong>Read and write</strong></p>
       `)}
       ${card("ℹ️ Comment ça marche", `
         <p class="adm-desc">Le dashboard modifie une copie du contenu ici, dans ton navigateur. « Publier » envoie le fichier <code>js/data/content.js</code> sur GitHub, ce qui déclenche le redéploiement Cloudflare automatique (~30 s). Tant que tu n'as pas publié, l'app en ligne ne change pas.</p>
@@ -1063,51 +1076,53 @@ create policy "admin_write_progress" on public.progress
       .sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
     accountsRows = users;
 
-    const totalXp = users.reduce((a, u) => a + u.xp, 0);
-    const totalPoints = users.reduce((a, u) => a + u.points, 0);
     const totalActs = users.reduce((a, u) => a + u.activities, 0);
 
-    const mistakesCount = {};
-    users.forEach((u) => u.mistakes.forEach((m) => {
-      const key = (m && m.d) ? String(m.d) : "?";
-      mistakesCount[key] = (mistakesCount[key] || 0) + 1;
-    }));
-    const topMistakes = Object.entries(mistakesCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
-
     const rowsHtml = users.map((u) => {
+      const hasIdentity = !!(u.pseudo || u.email);
+      const searchKey = ((u.pseudo || "") + " " + (u.email || "")).toLowerCase();
       const identity = u.pseudo
-        ? `<strong>${esc(u.pseudo)}</strong>${u.email ? ` <span class="muted small">${esc(u.email)}</span>` : ` <span class="muted small">(email pas encore synchronisé)</span>`}`
-        : `<strong>Élève ${esc(u.uid.slice(0, 8))}</strong> <span class="muted small">(pseudo et email apparaîtront dès que l'élève rouvrira l'app)</span>`;
+        ? `<strong>${esc(u.pseudo)}</strong>`
+        : `<strong>Élève ${esc(u.uid.slice(0, 8))}</strong>`;
       return `
-      <div class="adm-row" style="flex-wrap:wrap">
-        <span class="adm-row-title">${identity}<br />
-          <span class="muted small">${esc(u.level)} · ⚡ ${u.xp} XP · 🔥 ${u.streak} j · ✅ ${u.points} point(s) · 🎓 ${u.exams} bilan(x) · 📊 ${u.activities} activité(s) · ${u.mistakes.length} erreur(s) · vu ${esc(fmtDate(u.updated))}</span>
+      <div class="adm-row" style="flex-wrap:wrap" data-search="${esc(searchKey)}">
+        <span class="adm-row-title">
+          ${identity} <span class="adm-badge">${esc(u.level)}</span>${hasIdentity ? "" : ` <span class="muted small">(pseudo et email apparaîtront dès que l'élève rouvrira l'app)</span>`}<br />
+          <span class="muted small">${u.xp} XP · streak ${u.streak} j · ${u.activities} activités · ${u.mistakes.length} erreurs</span><br />
+          <span class="muted small">Vu le ${esc(fmtDate(u.updated))}</span>
         </span>
         <span class="adm-row-actions">
-          <button class="adm-mini" data-detail="${esc(u.uid)}">👤 Voir</button>
-          <button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || "Élève " + u.uid.slice(0, 8))}">♻️ Réinitialiser</button>
+          <button class="adm-mini" data-detail="${esc(u.uid)}">Voir</button>
+          <button class="adm-mini danger" data-reset="${esc(u.uid)}" data-name="${esc(u.pseudo || "Élève " + u.uid.slice(0, 8))}">Réinitialiser</button>
         </span>
       </div>`;
     }).join("");
 
     root().innerHTML = `
-      ${card("👥 Comptes <span class=\"adm-badge\">" + users.length + " inscrit(s)</span>", `
-        <div class="adm-grid2">
-          <div class="adm-subcard" style="margin:0"><p class="adm-desc" style="margin:0">⚡ XP cumulés<br /><strong style="font-size:1.3rem">${totalXp}</strong></p></div>
-          <div class="adm-subcard" style="margin:0"><p class="adm-desc" style="margin:0">✅ Points validés (tous comptes)<br /><strong style="font-size:1.3rem">${totalPoints}</strong></p></div>
+      ${card("👥 Comptes", `
+        <div class="adm-kpis">
+          <div class="adm-kpi"><p class="adm-desc" style="margin:0"><strong style="font-size:1.35rem">${users.length}</strong><br /><span class="muted small">inscrits</span></p></div>
+          <div class="adm-kpi"><p class="adm-desc" style="margin:0"><strong style="font-size:1.35rem">${totalActs}</strong><br /><span class="muted small">activités</span></p></div>
         </div>
-        <p class="adm-desc" style="margin-top:10px">📊 Activités réalisées (total) : <strong>${totalActs}</strong></p>
-        <button class="adm-btn ghost" data-export="1" style="margin-top:10px">📥 Exporter en Excel (CSV)</button>
+        <button class="adm-btn ghost" data-export="1" style="margin-top:12px">Export en CSV</button>
       `)}
 
-      ${topMistakes.length ? card("📉 Erreurs les plus fréquentes", `
-        ${topMistakes.map(([d, n], i) => `<p class="adm-desc" style="margin:4px 0">${i + 1}. ${esc(d)} <span class="adm-badge">${n}x</span></p>`).join("")}
-      `) : ""}
+      ${card("🔎 Rechercher un élève", `
+        <input type="search" id="adm-search" class="adm-input" placeholder="Pseudo ou email" autocomplete="off" />
+      `)}
 
-      ${card("🔎 Détail par élève", rowsHtml || '<p class="adm-desc">Aucun compte inscrit pour le moment (ou aucune sauvegarde cloud encore synchronisée).</p>')}
+      ${card("Détail par élève", rowsHtml || '<p class="adm-desc">Aucun compte inscrit pour le moment (ou aucune sauvegarde cloud encore synchronisée).</p>')}
 
-      <p class="adm-desc">💡 La réinitialisation met la progression de l'élève à zéro dans le cloud ; elle prend effet à sa prochaine ouverture de l'app. Son pseudo et son compte sont conservés.</p>
+      <p class="adm-desc">💡 Réinitialiser remet la progression à zéro à la prochaine ouverture ; le compte est conservé.</p>
     `;
+
+    const searchInput = document.getElementById("adm-search");
+    if (searchInput) searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      root().querySelectorAll("[data-search]").forEach((r) => {
+        r.style.display = !q || r.dataset.search.indexOf(q) !== -1 ? "" : "none";
+      });
+    });
 
     bindResetButtons(root());
     root().querySelectorAll("[data-detail]").forEach((b) => {
@@ -1723,7 +1738,7 @@ create policy "admin_write_progress" on public.progress
   }
 
   function renderDashboard() {
-    who("Connecté · Admin" + (dirty ? " · ⚠️ modifications non publiées" : ""));
+    who("Connecté en tant qu'admin" + (dirty ? " · ⚠️ modifications non publiées" : ""));
     const r = root();
     r.innerHTML = `<div id="adm-tabs-holder">${tabBar()}</div><div id="adm-tab-body"></div>`;
     r.querySelectorAll("[data-tab]").forEach((b) => {
