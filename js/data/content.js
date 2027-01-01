@@ -3754,6 +3754,1740 @@ window.CONTENT = {
      "hint": "-ing après be"
     }
    ]
+  },
+  {
+   "level": "A2",
+   "order": 1,
+   "title": "Was, were",
+   "discovery": {
+    "text": "« Yesterday I was at home. My friends were at the cinema. It wasn’t a great day. »",
+    "prompt": "Pourquoi utilise-t-on was ici et were là ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Sujet",
+      "Affirmation",
+      "Négation",
+      "Question"
+     ],
+     "rows": [
+      [
+       "I, he, she, it",
+       "was",
+       "wasn’t",
+       "Was he…?"
+      ],
+      [
+       "you, we, they",
+       "were",
+       "weren’t",
+       "Were you…?"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Was et were sont le passé de be : « j’étais, j’ai été ».",
+    "points": [
+     "Question : le verbe passe devant le sujet. Where were you?",
+     "Réponse courte : Yes, I was. / No, they weren’t.",
+     "Naissance : I was born in 2010.",
+     "There was et there were signifient « il y avait »."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "I ___ tired last night.",
+     "answer": "was",
+     "hint": "sujet I"
+    },
+    {
+     "question": "They ___ in Rome in May.",
+     "answer": "were",
+     "hint": "pluriel"
+    },
+    {
+     "question": "Négation : She was late.",
+     "answer": "She wasn’t late",
+     "hint": "On ajoute not"
+    },
+    {
+     "question": "Question : You were at school.",
+     "answer": "Were you at school? Inversion",
+     "hint": ""
+    },
+    {
+     "question": "There ___ two cafés here.",
+     "answer": "were",
+     "hint": "deux cafés"
+    },
+    {
+     "question": "There ___ a lot of noise.",
+     "answer": "was",
+     "hint": "noise est indénombrable"
+    },
+    {
+     "question": "Traduis : « Je suis né en juin. »",
+     "answer": "I was born in June",
+     "hint": "Born s’emploie avec was"
+    },
+    {
+     "question": "___ was the film? It was great.",
+     "answer": "How",
+     "hint": "on demande un avis"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "He ___ ill yesterday.",
+     "options": [
+      "was",
+      "were",
+      "is"
+     ],
+     "answer": "was",
+     "hint": "he, passé"
+    },
+    {
+     "question": "We ___ happy.",
+     "options": [
+      "was",
+      "were",
+      "be"
+     ],
+     "answer": "were",
+     "hint": ""
+    },
+    {
+     "question": "___ you at the party?",
+     "options": [
+      "Was",
+      "Were",
+      "Did"
+     ],
+     "answer": "Were",
+     "hint": ""
+    },
+    {
+     "question": "It ___ cold, it was warm.",
+     "options": [
+      "wasn’t",
+      "weren’t",
+      "didn’t"
+     ],
+     "answer": "wasn’t",
+     "hint": ""
+    },
+    {
+     "question": "Was she there?",
+     "options": [
+      "Yes, she was",
+      "Yes, she did",
+      "Yes, she were"
+     ],
+     "answer": "Yes, she was",
+     "hint": ""
+    },
+    {
+     "question": "I ___ born in Lyon.",
+     "options": [
+      "am",
+      "was",
+      "did"
+     ],
+     "answer": "was",
+     "hint": ""
+    },
+    {
+     "question": "There ___ many people.",
+     "options": [
+      "was",
+      "were",
+      "is"
+     ],
+     "answer": "were",
+     "hint": "people est pluriel"
+    },
+    {
+     "question": "Where ___ your keys?",
+     "options": [
+      "was",
+      "were",
+      "did"
+     ],
+     "answer": "were",
+     "hint": "plusieurs clés"
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 2,
+   "title": "Le prétérit des verbes réguliers",
+   "discovery": {
+    "text": "« Last Saturday we visited a castle. We walked a lot and stopped for lunch. »",
+    "prompt": "Comment forme-t-on le passé de ces verbes ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Verbe",
+      "Règle",
+      "Passé"
+     ],
+     "rows": [
+      [
+       "play",
+       "+ ed",
+       "played"
+      ],
+      [
+       "live",
+       "+ d",
+       "lived"
+      ],
+      [
+       "study",
+       "consonne + y → ied",
+       "studied"
+      ],
+      [
+       "stop",
+       "consonne doublée + ed",
+       "stopped"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Le prétérit raconte une action terminée, à un moment passé : yesterday, last week, two days ago, in 2020.",
+    "points": [
+     "La forme est la même pour tous les sujets : I played, she played.",
+     "La terminaison se prononce /t/ (walked), /d/ (played) ou /id/ après t et d (wanted).",
+     "Ago se place après la durée : two years ago."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "work",
+     "answer": "worked",
+     "hint": "+ ed"
+    },
+    {
+     "question": "like",
+     "answer": "liked",
+     "hint": "le e est déjà là"
+    },
+    {
+     "question": "carry",
+     "answer": "carried",
+     "hint": "consonne + y"
+    },
+    {
+     "question": "enjoy",
+     "answer": "enjoyed",
+     "hint": "voyelle + y, on garde le y"
+    },
+    {
+     "question": "plan",
+     "answer": "planned",
+     "hint": "on double le n"
+    },
+    {
+     "question": "Yesterday she ___ (watch) a film.",
+     "answer": "watched",
+     "hint": "action terminée"
+    },
+    {
+     "question": "Traduis : « il y a trois jours »",
+     "answer": "three days ago",
+     "hint": ""
+    },
+    {
+     "question": "Dans visited, comment se prononce la fin ?",
+     "answer": "/id/",
+     "hint": "le verbe finit par t"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "arrive",
+     "options": [
+      "arriveed",
+      "arrived",
+      "arrivd"
+     ],
+     "answer": "arrived",
+     "hint": ""
+    },
+    {
+     "question": "try",
+     "options": [
+      "tryed",
+      "tried",
+      "trid"
+     ],
+     "answer": "tried",
+     "hint": ""
+    },
+    {
+     "question": "stop",
+     "options": [
+      "stoped",
+      "stopped",
+      "stopied"
+     ],
+     "answer": "stopped",
+     "hint": ""
+    },
+    {
+     "question": "We ___ football last Sunday.",
+     "options": [
+      "play",
+      "played",
+      "plays"
+     ],
+     "answer": "played",
+     "hint": ""
+    },
+    {
+     "question": "« la semaine dernière »",
+     "options": [
+      "last week",
+      "the week last",
+      "past week ago"
+     ],
+     "answer": "last week",
+     "hint": ""
+    },
+    {
+     "question": "I met him two years ___.",
+     "options": [
+      "ago",
+      "before",
+      "last"
+     ],
+     "answer": "ago",
+     "hint": ""
+    },
+    {
+     "question": "Quel verbe finit par /id/ ?",
+     "options": [
+      "looked",
+      "needed",
+      "called"
+     ],
+     "answer": "needed",
+     "hint": "il finit par d"
+    },
+    {
+     "question": "She ___ in London in 2020.",
+     "options": [
+      "lives",
+      "lived",
+      "living"
+     ],
+     "answer": "lived",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 3,
+   "title": "Les verbes irréguliers, questions et négation",
+   "discovery": {
+    "text": "« I went to Spain. I saw the sea. Did you go too? No, I didn’t. »",
+    "prompt": "Que deviennent les verbes go et see ici ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Base",
+      "Passé",
+      "Base",
+      "Passé"
+     ],
+     "rows": [
+      [
+       "go",
+       "went",
+       "buy",
+       "bought"
+      ],
+      [
+       "have",
+       "had",
+       "get",
+       "got"
+      ],
+      [
+       "see",
+       "saw",
+       "say",
+       "said"
+      ],
+      [
+       "eat",
+       "ate",
+       "find",
+       "found"
+      ],
+      [
+       "take",
+       "took",
+       "give",
+       "gave"
+      ],
+      [
+       "make",
+       "made",
+       "come",
+       "came"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Les verbes irréguliers changent de forme : ils s’apprennent par cœur, quelques-uns à la fois.",
+    "points": [
+     "Négation : didn’t + base. I didn’t see him.",
+     "Question : did + sujet + base. Did you eat?",
+     "Did porte déjà le passé : jamais Did you went?",
+     "Quand le mot interrogatif est sujet, pas de did : Who called?"
+    ]
+   },
+   "exercises": [
+    {
+     "question": "He ___ (go) home.",
+     "answer": "went",
+     "hint": ""
+    },
+    {
+     "question": "We ___ (eat) pizza.",
+     "answer": "ate",
+     "hint": ""
+    },
+    {
+     "question": "I ___ (buy) a bag.",
+     "answer": "bought",
+     "hint": ""
+    },
+    {
+     "question": "Négation : She took the bus.",
+     "answer": "She didn’t take the bus",
+     "hint": "Retour à la base"
+    },
+    {
+     "question": "Question : They came early.",
+     "answer": "Did they come early?",
+     "hint": ""
+    },
+    {
+     "question": "Corrige : Did you saw it?",
+     "answer": "Did you see it?",
+     "hint": ""
+    },
+    {
+     "question": "What ___ you do yesterday?",
+     "answer": "did",
+     "hint": "question au passé"
+    },
+    {
+     "question": "Réponds non : Did he find it?",
+     "answer": "No, he didn’t",
+     "hint": ""
+    }
+   ],
+   "quiz": [
+    {
+     "question": "see",
+     "options": [
+      "seed",
+      "saw",
+      "seen"
+     ],
+     "answer": "saw",
+     "hint": "prétérit"
+    },
+    {
+     "question": "give",
+     "options": [
+      "gived",
+      "gave",
+      "given"
+     ],
+     "answer": "gave",
+     "hint": ""
+    },
+    {
+     "question": "I didn’t ___ breakfast.",
+     "options": [
+      "had",
+      "have",
+      "has"
+     ],
+     "answer": "have",
+     "hint": ""
+    },
+    {
+     "question": "___ she call you?",
+     "options": [
+      "Did",
+      "Was",
+      "Does she did"
+     ],
+     "answer": "Did",
+     "hint": ""
+    },
+    {
+     "question": "They ___ a cake.",
+     "options": [
+      "maked",
+      "made",
+      "make did"
+     ],
+     "answer": "made",
+     "hint": ""
+    },
+    {
+     "question": "He ___ hello.",
+     "options": [
+      "said",
+      "sayed",
+      "say did"
+     ],
+     "answer": "said",
+     "hint": ""
+    },
+    {
+     "question": "Who ___ the window?",
+     "options": [
+      "broke",
+      "did broke",
+      "did break"
+     ],
+     "answer": "broke",
+     "hint": "who est sujet"
+    },
+    {
+     "question": "We ___ a good time.",
+     "options": [
+      "had",
+      "haved",
+      "has"
+     ],
+     "answer": "had",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 4,
+   "title": "Le prétérit continu",
+   "discovery": {
+    "text": "« I was having a shower when the phone rang. »",
+    "prompt": "Que se passait-il au moment où le téléphone a sonné ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Affirmation",
+      "Négation",
+      "Question"
+     ],
+     "rows": [
+      [
+       "was/were + verbe-ing",
+       "wasn’t/weren’t + verbe-ing",
+       "Was/Were + sujet + verbe-ing"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Il décrit une action en cours à un moment du passé.",
+    "points": [
+     "Action longue au continu, action courte au prétérit simple : I was reading when he arrived.",
+     "When introduit souvent l’action courte, while l’action longue.",
+     "Deux actions en parallèle : While I was cooking, she was working."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "At 8, I ___ (sleep).",
+     "answer": "was sleeping",
+     "hint": ""
+    },
+    {
+     "question": "They ___ (play) all afternoon.",
+     "answer": "were playing",
+     "hint": ""
+    },
+    {
+     "question": "She was walking when she ___ (fall).",
+     "answer": "fell",
+     "hint": "action courte"
+    },
+    {
+     "question": "___ I was studying, the lights went out.",
+     "answer": "While",
+     "hint": "action longue"
+    },
+    {
+     "question": "Négation : He was listening.",
+     "answer": "He wasn’t listening",
+     "hint": ""
+    },
+    {
+     "question": "Question : You were waiting.",
+     "answer": "Were you waiting?",
+     "hint": ""
+    },
+    {
+     "question": "What ___ you doing at noon?",
+     "answer": "were",
+     "hint": "avec you"
+    },
+    {
+     "question": "Traduis : « Il pleuvait. »",
+     "answer": "It was raining",
+     "hint": ""
+    }
+   ],
+   "quiz": [
+    {
+     "question": "I ___ TV when you called.",
+     "options": [
+      "watched",
+      "was watching",
+      "am watching"
+     ],
+     "answer": "was watching",
+     "hint": ""
+    },
+    {
+     "question": "We ___ running.",
+     "options": [
+      "was",
+      "were",
+      "did"
+     ],
+     "answer": "were",
+     "hint": ""
+    },
+    {
+     "question": "He was cooking when I ___ in.",
+     "options": [
+      "came",
+      "was coming",
+      "come"
+     ],
+     "answer": "came",
+     "hint": ""
+    },
+    {
+     "question": "run",
+     "options": [
+      "runing",
+      "running",
+      "runeing"
+     ],
+     "answer": "running",
+     "hint": ""
+    },
+    {
+     "question": "___ she was reading, I slept.",
+     "options": [
+      "While",
+      "During",
+      "Ago"
+     ],
+     "answer": "While",
+     "hint": ""
+    },
+    {
+     "question": "___ they working?",
+     "options": [
+      "Did",
+      "Were",
+      "Was"
+     ],
+     "answer": "Were",
+     "hint": ""
+    },
+    {
+     "question": "The sun ___ .",
+     "options": [
+      "was shining",
+      "were shining",
+      "shining"
+     ],
+     "answer": "was shining",
+     "hint": ""
+    },
+    {
+     "question": "What happened ___ you were away?",
+     "options": [
+      "while",
+      "ago",
+      "last"
+     ],
+     "answer": "while",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 5,
+   "title": "Going to et présent continu pour le futur",
+   "discovery": {
+    "text": "« This summer I**’m going to learn** to surf. On Friday I**’m meeting** Sam. »",
+    "prompt": "Comment parle-t-on du futur dans ces phrases ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Emploi",
+      "Forme",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "intention",
+       "be going to + base",
+       "I’m going to study."
+      ],
+      [
+       "indice visible",
+       "be going to + base",
+       "It’s going to rain."
+      ],
+      [
+       "rendez-vous fixé",
+       "be + verbe-ing",
+       "We’re leaving at 6."
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Going to exprime ce que l’on a l’intention de faire, ou ce que l’on voit venir. Le présent continu annonce un projet déjà organisé.",
+    "points": [
+     "Négation : I’m not going to wait.",
+     "Question : Are you going to come?",
+     "Repères : tonight, tomorrow, next week."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "I ___ going to cook.",
+     "answer": "am",
+     "hint": ""
+    },
+    {
+     "question": "She is going to ___ (visit) Rome.",
+     "answer": "visit",
+     "hint": "base"
+    },
+    {
+     "question": "Look at those clouds! It ___ (rain).",
+     "answer": "is going to rain",
+     "hint": "indice visible"
+    },
+    {
+     "question": "Négation : They are going to move.",
+     "answer": "They aren’t going to move",
+     "hint": ""
+    },
+    {
+     "question": "Question : He is going to drive.",
+     "answer": "Is he going to drive?",
+     "hint": ""
+    },
+    {
+     "question": "I ___ (see) the dentist at 3 tomorrow.",
+     "answer": "am seeing",
+     "hint": "rendez-vous"
+    },
+    {
+     "question": "What are you going to ___ tonight?",
+     "answer": "do",
+     "hint": "base"
+    },
+    {
+     "question": "Traduis : « Nous allons déménager. »",
+     "answer": "We are going to move",
+     "hint": ""
+    }
+   ],
+   "quiz": [
+    {
+     "question": "He ___ going to help.",
+     "options": [
+      "is",
+      "are",
+      "will"
+     ],
+     "answer": "is",
+     "hint": ""
+    },
+    {
+     "question": "We are going ___ a car.",
+     "options": [
+      "buy",
+      "to buy",
+      "buying"
+     ],
+     "answer": "to buy",
+     "hint": ""
+    },
+    {
+     "question": "___ you going to stay?",
+     "options": [
+      "Do",
+      "Are",
+      "Will"
+     ],
+     "answer": "Are",
+     "hint": ""
+    },
+    {
+     "question": "Careful! You ___ fall.",
+     "options": [
+      "are going to",
+      "go to",
+      "are going"
+     ],
+     "answer": "are going to",
+     "hint": ""
+    },
+    {
+     "question": "I’m ___ Tom at 5, it’s arranged.",
+     "options": [
+      "meet",
+      "meeting",
+      "met"
+     ],
+     "answer": "meeting",
+     "hint": ""
+    },
+    {
+     "question": "She ___ going to come.",
+     "options": [
+      "isn’t",
+      "doesn’t",
+      "don’t"
+     ],
+     "answer": "isn’t",
+     "hint": ""
+    },
+    {
+     "question": "« la semaine prochaine »",
+     "options": [
+      "next week",
+      "the next week ago",
+      "last week"
+     ],
+     "answer": "next week",
+     "hint": ""
+    },
+    {
+     "question": "They are going to ___ tennis.",
+     "options": [
+      "play",
+      "playing",
+      "played"
+     ],
+     "answer": "play",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 6,
+   "title": "Will",
+   "discovery": {
+    "text": "« The phone is ringing. I**’ll** answer it! I think it will be Grandma. »",
+    "prompt": "Quand utilise-t-on will ici ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Affirmation",
+      "Négation",
+      "Question"
+     ],
+     "rows": [
+      [
+       "will (’ll) + base",
+       "won’t + base",
+       "Will + sujet + base?"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Will sert pour une décision prise sur le moment, une prévision, une promesse ou une offre d’aide.",
+    "points": [
+     "Même forme pour tous les sujets, sans s ni to.",
+     "Avis : I think it will…, I don’t think he will…",
+     "Après if ou when, on met le présent : If it rains, I will stay.",
+     "Intention déjà décidée : plutôt going to."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "I’m thirsty. I ___ get some water.",
+     "answer": "will",
+     "hint": "décision immédiate"
+    },
+    {
+     "question": "She will ___ (be) famous.",
+     "answer": "be",
+     "hint": "base"
+    },
+    {
+     "question": "Négation : I will forget.",
+     "answer": "I won’t forget",
+     "hint": "Will not devient won’t"
+    },
+    {
+     "question": "Question : You will help me.",
+     "answer": "Will you help me?",
+     "hint": ""
+    },
+    {
+     "question": "That bag is heavy. I ___ carry it.",
+     "answer": "will",
+     "hint": "offre"
+    },
+    {
+     "question": "If you ___ (call), I will answer.",
+     "answer": "call",
+     "hint": "présent après if"
+    },
+    {
+     "question": "Traduis : « Je te promets que je viendrai. »",
+     "answer": "I promise I will come",
+     "hint": ""
+    },
+    {
+     "question": "Réponds non : Will it snow?",
+     "answer": "No, it won’t",
+     "hint": ""
+    }
+   ],
+   "quiz": [
+    {
+     "question": "I think she ___ win.",
+     "options": [
+      "will",
+      "is",
+      "does"
+     ],
+     "answer": "will",
+     "hint": "prévision"
+    },
+    {
+     "question": "He will ___ late.",
+     "options": [
+      "is",
+      "be",
+      "being"
+     ],
+     "answer": "be",
+     "hint": ""
+    },
+    {
+     "question": "Forme courte de will not :",
+     "options": [
+      "willn’t",
+      "won’t",
+      "wouldn’t"
+     ],
+     "answer": "won’t",
+     "hint": ""
+    },
+    {
+     "question": "___ you open the door?",
+     "options": [
+      "Will",
+      "Are",
+      "Do going"
+     ],
+     "answer": "Will",
+     "hint": ""
+    },
+    {
+     "question": "If it is sunny, we ___ out.",
+     "options": [
+      "will go",
+      "will going",
+      "goes"
+     ],
+     "answer": "will go",
+     "hint": ""
+    },
+    {
+     "question": "When I ___ home, I will call.",
+     "options": [
+      "get",
+      "will get",
+      "got"
+     ],
+     "answer": "get",
+     "hint": ""
+    },
+    {
+     "question": "Don’t worry, I ___ tell anyone.",
+     "options": [
+      "won’t",
+      "don’t",
+      "am not"
+     ],
+     "answer": "won’t",
+     "hint": "promesse"
+    },
+    {
+     "question": "The door bell! I ___ go.",
+     "options": [
+      "’ll",
+      "am",
+      "going"
+     ],
+     "answer": "’ll",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 7,
+   "title": "Comparatifs et superlatifs",
+   "discovery": {
+    "text": "« A train is faster than a bike. A plane is the fastest. »",
+    "prompt": "Comment compare-t-on ces trois moyens de transport ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Adjectif",
+      "Comparatif",
+      "Superlatif"
+     ],
+     "rows": [
+      [
+       "tall",
+       "taller than",
+       "the tallest"
+      ],
+      [
+       "big",
+       "bigger than",
+       "the biggest"
+      ],
+      [
+       "happy",
+       "happier than",
+       "the happiest"
+      ],
+      [
+       "expensive",
+       "more expensive than",
+       "the most expensive"
+      ],
+      [
+       "good",
+       "better than",
+       "the best"
+      ],
+      [
+       "bad",
+       "worse than",
+       "the worst"
+      ],
+      [
+       "far",
+       "further than",
+       "the furthest"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Le comparatif compare deux éléments, le superlatif désigne le premier d’un groupe.",
+    "points": [
+     "Adjectif court : -er et -est. Adjectif long : more et the most.",
+     "Égalité : as tall as ; infériorité : not as tall as.",
+     "Après un superlatif, on dit in pour un lieu ou un groupe : the best in the class."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "cold",
+     "answer": "colder",
+     "hint": "adjectif court"
+    },
+    {
+     "question": "hot",
+     "answer": "hotter",
+     "hint": "on double le t"
+    },
+    {
+     "question": "easy",
+     "answer": "easier",
+     "hint": "y devient i"
+    },
+    {
+     "question": "interesting",
+     "answer": "more interesting",
+     "hint": "adjectif long"
+    },
+    {
+     "question": "Ann is ___ (tall) than me.",
+     "answer": "taller",
+     "hint": ""
+    },
+    {
+     "question": "It is the ___ (good) day.",
+     "answer": "best",
+     "hint": "irrégulier"
+    },
+    {
+     "question": "Traduis : « aussi grand que »",
+     "answer": "as big as",
+     "hint": ""
+    },
+    {
+     "question": "She is the youngest ___ her family.",
+     "answer": "in",
+     "hint": "groupe"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "A car is ___ than a bike.",
+     "options": [
+      "fast",
+      "faster",
+      "more fast"
+     ],
+     "answer": "faster",
+     "hint": ""
+    },
+    {
+     "question": "This is ___ film of the year.",
+     "options": [
+      "the worst",
+      "the baddest",
+      "worse"
+     ],
+     "answer": "the worst",
+     "hint": ""
+    },
+    {
+     "question": "Gold is ___ expensive than iron.",
+     "options": [
+      "more",
+      "most",
+      "much as"
+     ],
+     "answer": "more",
+     "hint": ""
+    },
+    {
+     "question": "big",
+     "options": [
+      "biger",
+      "bigger",
+      "more big"
+     ],
+     "answer": "bigger",
+     "hint": ""
+    },
+    {
+     "question": "He is ___ old as me.",
+     "options": [
+      "as",
+      "so than",
+      "more"
+     ],
+     "answer": "as",
+     "hint": ""
+    },
+    {
+     "question": "Everest is the ___ mountain.",
+     "options": [
+      "higher",
+      "highest",
+      "most high"
+     ],
+     "answer": "highest",
+     "hint": ""
+    },
+    {
+     "question": "My marks are better ___ yours.",
+     "options": [
+      "than",
+      "that",
+      "as"
+     ],
+     "answer": "than",
+     "hint": ""
+    },
+    {
+     "question": "« le plus heureux »",
+     "options": [
+      "the happiest",
+      "the most happy",
+      "happier"
+     ],
+     "answer": "the happiest",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 8,
+   "title": "Dénombrables et quantités",
+   "discovery": {
+    "text": "« How much milk is there? Not much. And how many eggs? A few. »",
+    "prompt": "Quelle est la différence entre much et many ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Quantité",
+      "Dénombrable",
+      "Indénombrable"
+     ],
+     "rows": [
+      [
+       "beaucoup",
+       "many, a lot of",
+       "much, a lot of"
+      ],
+      [
+       "un peu",
+       "a few",
+       "a little"
+      ],
+      [
+       "combien",
+       "how many",
+       "how much"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Un nom dénombrable se compte (one apple), un nom indénombrable non (water, money, bread, information, advice).",
+    "points": [
+     "Les indénombrables n’ont ni pluriel ni a/an.",
+     "Much et many servent surtout aux questions et négations ; a lot of aux affirmations.",
+     "Pour compter, on ajoute un contenant : a glass of water, a piece of advice.",
+     "Too much / too many = trop ; enough = assez."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "How ___ sugar?",
+     "answer": "much",
+     "hint": "indénombrable"
+    },
+    {
+     "question": "How ___ friends?",
+     "answer": "many",
+     "hint": "dénombrable"
+    },
+    {
+     "question": "I have ___ money, not much.",
+     "answer": "a little",
+     "hint": ""
+    },
+    {
+     "question": "There are ___ chairs, three or four.",
+     "answer": "a few",
+     "hint": ""
+    },
+    {
+     "question": "Corrige : an information",
+     "answer": "some information",
+     "hint": "indénombrable"
+    },
+    {
+     "question": "We have a lot ___ work.",
+     "answer": "of",
+     "hint": "a lot of"
+    },
+    {
+     "question": "a ___ of bread",
+     "answer": "piece",
+     "hint": "pour compter"
+    },
+    {
+     "question": "Traduis : « trop de voitures »",
+     "answer": "too many cars",
+     "hint": ""
+    }
+   ],
+   "quiz": [
+    {
+     "question": "How ___ water do you drink?",
+     "options": [
+      "much",
+      "many",
+      "few"
+     ],
+     "answer": "much",
+     "hint": ""
+    },
+    {
+     "question": "There aren’t ___ shops.",
+     "options": [
+      "much",
+      "many",
+      "little"
+     ],
+     "answer": "many",
+     "hint": ""
+    },
+    {
+     "question": "Lequel est indénombrable ?",
+     "options": [
+      "apple",
+      "money",
+      "coin"
+     ],
+     "answer": "money",
+     "hint": ""
+    },
+    {
+     "question": "I need ___ advice.",
+     "options": [
+      "an",
+      "some",
+      "a few"
+     ],
+     "answer": "some",
+     "hint": ""
+    },
+    {
+     "question": "Just ___ salt, please.",
+     "options": [
+      "a little",
+      "a few",
+      "many"
+     ],
+     "answer": "a little",
+     "hint": ""
+    },
+    {
+     "question": "She has ___ books.",
+     "options": [
+      "a lot of",
+      "much",
+      "a little"
+     ],
+     "answer": "a lot of",
+     "hint": ""
+    },
+    {
+     "question": "a ___ of water",
+     "options": [
+      "glass",
+      "piece of",
+      "slice"
+     ],
+     "answer": "glass",
+     "hint": ""
+    },
+    {
+     "question": "We don’t have ___ time.",
+     "options": [
+      "enough",
+      "many",
+      "a few"
+     ],
+     "answer": "enough",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 9,
+   "title": "Must, have to, should, could",
+   "discovery": {
+    "text": "« You must wear a helmet. You should drink water. You don’t have to run. »",
+    "prompt": "Que expriment must, should et could ici ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Modal",
+      "Sens",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "must",
+       "obligation",
+       "You must stop."
+      ],
+      [
+       "have to",
+       "obligation imposée",
+       "I have to work."
+      ],
+      [
+       "mustn’t",
+       "interdiction",
+       "You mustn’t smoke."
+      ],
+      [
+       "don’t have to",
+       "pas nécessaire",
+       "You don’t have to pay."
+      ],
+      [
+       "should",
+       "conseil",
+       "You should rest."
+      ],
+      [
+       "could",
+       "capacité passée, demande polie",
+       "Could you help?"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Must, should et could sont suivis de la base, sans to ni s.",
+    "points": [
+     "Have to se conjugue : she has to, do you have to?, I had to.",
+     "Piège : mustn’t interdit, don’t have to laisse le choix.",
+     "Should adoucit : You shouldn’t worry."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "You look tired. You ___ sleep.",
+     "answer": "should",
+     "hint": "conseil"
+    },
+    {
+     "question": "It’s forbidden: you ___ park here.",
+     "answer": "mustn’t",
+     "hint": ""
+    },
+    {
+     "question": "It’s free: you ___ pay.",
+     "answer": "don’t have to",
+     "hint": ""
+    },
+    {
+     "question": "She ___ to get up early.",
+     "answer": "has",
+     "hint": "3e personne"
+    },
+    {
+     "question": "When I was five, I ___ swim.",
+     "answer": "could",
+     "hint": "capacité passée"
+    },
+    {
+     "question": "Demande poliment de répéter.",
+     "answer": "Could you repeat, please?",
+     "hint": ""
+    },
+    {
+     "question": "Corrige : He must to go.",
+     "answer": "He must go",
+     "hint": ""
+    },
+    {
+     "question": "Traduis : « Tu ne devrais pas crier. »",
+     "answer": "You shouldn’t shout",
+     "hint": ""
+    }
+   ],
+   "quiz": [
+    {
+     "question": "You ___ see a doctor.",
+     "options": [
+      "should",
+      "should to",
+      "shoulds"
+     ],
+     "answer": "should",
+     "hint": ""
+    },
+    {
+     "question": "Students ___ use phones in exams.",
+     "options": [
+      "mustn’t",
+      "don’t have to",
+      "couldn’t to"
+     ],
+     "answer": "mustn’t",
+     "hint": "interdit"
+    },
+    {
+     "question": "Tomorrow is Sunday, I ___ get up.",
+     "options": [
+      "mustn’t",
+      "don’t have to",
+      "can’t to"
+     ],
+     "answer": "don’t have to",
+     "hint": ""
+    },
+    {
+     "question": "He ___ to wear a uniform.",
+     "options": [
+      "has",
+      "must",
+      "should"
+     ],
+     "answer": "has",
+     "hint": ""
+    },
+    {
+     "question": "___ you help me, please?",
+     "options": [
+      "Could",
+      "Should to",
+      "Must to"
+     ],
+     "answer": "Could",
+     "hint": ""
+    },
+    {
+     "question": "Yesterday I ___ to walk home.",
+     "options": [
+      "had",
+      "must",
+      "have"
+     ],
+     "answer": "had",
+     "hint": ""
+    },
+    {
+     "question": "___ she have to work?",
+     "options": [
+      "Does",
+      "Has",
+      "Must"
+     ],
+     "answer": "Does",
+     "hint": ""
+    },
+    {
+     "question": "We must ___ quiet.",
+     "options": [
+      "be",
+      "to be",
+      "being"
+     ],
+     "answer": "be",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "order": 10,
+   "title": "Pronoms compléments et prépositions de temps",
+   "discovery": {
+    "text": "« I see him on Mondays and he calls me at night. »",
+    "prompt": "Observe les petits mots : him, me, at, on, in. À quoi servent-ils ?"
+   },
+   "tables": [
+    {
+     "headers": [
+      "Sujet",
+      "Complément"
+     ],
+     "rows": [
+      [
+       "I",
+       "me"
+      ],
+      [
+       "you",
+       "you"
+      ],
+      [
+       "he, she, it",
+       "him, her, it"
+      ],
+      [
+       "we",
+       "us"
+      ],
+      [
+       "they",
+       "them"
+      ],
+      [
+       "Préposition",
+       "Emploi"
+      ],
+      [
+       "at",
+       "heure, night, the weekend"
+      ],
+      [
+       "on",
+       "jour, date"
+      ],
+      [
+       "in",
+       "mois, année, saison, the morning"
+      ]
+     ]
+    }
+   ],
+   "lesson": {
+    "intro": "Le pronom complément se place après le verbe ou la préposition : I like him, come with us.",
+    "points": [
+     "Pas de préposition devant last, next, this, every : see you next Monday.",
+     "On Monday morning : le jour l’emporte.",
+     "For indique une durée (for two hours), during une période (during the film)."
+    ]
+   },
+   "exercises": [
+    {
+     "question": "Call ___ (I).",
+     "answer": "me",
+     "hint": ""
+    },
+    {
+     "question": "I know ___ (they).",
+     "answer": "them",
+     "hint": ""
+    },
+    {
+     "question": "This is for ___ (she).",
+     "answer": "her",
+     "hint": "après une préposition"
+    },
+    {
+     "question": "___ 7 o’clock",
+     "answer": "at",
+     "hint": "heure"
+    },
+    {
+     "question": "___ 12th May",
+     "answer": "on",
+     "hint": "date"
+    },
+    {
+     "question": "___ winter",
+     "answer": "in",
+     "hint": "saison"
+    },
+    {
+     "question": "Corrige : in next week",
+     "answer": "next week",
+     "hint": ""
+    },
+    {
+     "question": "I lived there ___ three years.",
+     "answer": "for",
+     "hint": "durée"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Look at ___.",
+     "options": [
+      "we",
+      "us",
+      "our"
+     ],
+     "answer": "us",
+     "hint": ""
+    },
+    {
+     "question": "Give ___ the book.",
+     "options": [
+      "he",
+      "him",
+      "his"
+     ],
+     "answer": "him",
+     "hint": ""
+    },
+    {
+     "question": "___ Friday",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "answer": "on",
+     "hint": ""
+    },
+    {
+     "question": "___ 2019",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "answer": "in",
+     "hint": ""
+    },
+    {
+     "question": "___ night",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "answer": "at",
+     "hint": ""
+    },
+    {
+     "question": "___ the evening",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "answer": "in",
+     "hint": ""
+    },
+    {
+     "question": "« chaque jour »",
+     "options": [
+      "every day",
+      "in every day",
+      "on every day"
+     ],
+     "answer": "every day",
+     "hint": ""
+    },
+    {
+     "question": "She slept ___ the lesson.",
+     "options": [
+      "during",
+      "for",
+      "at"
+     ],
+     "answer": "during",
+     "hint": ""
+    }
+   ]
   }
  ],
  "bilans": {
@@ -3857,6 +5591,108 @@ window.CONTENT = {
     ],
     "answer": "is singing",
     "hint": "action en cours"
+   }
+  ],
+  "A2": [
+   {
+    "question": "Where ___ you yesterday?",
+    "options": [
+     "was",
+     "were",
+     "did"
+    ],
+    "answer": "were",
+    "hint": ""
+   },
+   {
+    "question": "I ___ him last night.",
+    "options": [
+     "see",
+     "saw",
+     "seen"
+    ],
+    "answer": "saw",
+    "hint": ""
+   },
+   {
+    "question": "I was reading when she ___.",
+    "options": [
+     "called",
+     "was call",
+     "calls"
+    ],
+    "answer": "called",
+    "hint": ""
+   },
+   {
+    "question": "Look! He ___ jump.",
+    "options": [
+     "is going to",
+     "will to",
+     "goes to"
+    ],
+    "answer": "is going to",
+    "hint": ""
+   },
+   {
+    "question": "I’m sure you ___ pass.",
+    "options": [
+     "will",
+     "are",
+     "do"
+    ],
+    "answer": "will",
+    "hint": ""
+   },
+   {
+    "question": "This bag is ___ than that one.",
+    "options": [
+     "heavier",
+     "more heavy",
+     "heaviest"
+    ],
+    "answer": "heavier",
+    "hint": ""
+   },
+   {
+    "question": "How ___ money have you got?",
+    "options": [
+     "much",
+     "many",
+     "few"
+    ],
+    "answer": "much",
+    "hint": ""
+   },
+   {
+    "question": "You ___ touch that, it’s dangerous.",
+    "options": [
+     "mustn’t",
+     "don’t have to",
+     "should"
+    ],
+    "answer": "mustn’t",
+    "hint": ""
+   },
+   {
+    "question": "Did she ___ the exam?",
+    "options": [
+     "pass",
+     "passed",
+     "passes"
+    ],
+    "answer": "pass",
+    "hint": ""
+   },
+   {
+    "question": "My birthday is ___ July.",
+    "options": [
+     "in",
+     "on",
+     "at"
+    ],
+    "answer": "in",
+    "hint": ""
    }
   ]
  },
